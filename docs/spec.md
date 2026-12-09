@@ -2,7 +2,7 @@
 
 ## 范围
 
-针对公开 GitHub Issue 生成分类、疑似重复对象、相关文件、待补信息和回复草稿。主仓库为 Pydantic 和 Vite，跨仓库留出为 mypy。当前总预算 `IA_BUDGET_CNY=300`，实验参数以[配置](../configs/experiment.json)为准。
+针对公开 GitHub Issue 生成分类、疑似重复对象、相关文件、待补信息和回复草稿。主仓库为 Pydantic 和 Vite，跨仓库留出为 mypy。当前总预算 `IA_BUDGET_CNY=20`，实验参数以[配置](../configs/experiment.json)为准。
 
 ## 组件与约束
 

@@ -4,7 +4,8 @@ import json
 import os
 import sqlite3
 from hashlib import sha256
-from time import monotonic
+from threading import RLock
+from time import monotonic, sleep
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -19,6 +20,10 @@ class BudgetLimit(RuntimeError):
 
 class ReconciliationRequired(RuntimeError):
     pass
+
+
+_accounting = RLock()
+_inflight = set()
 
 
 def input_bound(payload):
@@ -54,7 +59,8 @@ class Bailian:
         if not 0 < self.cap <= config["budget"]["IA_BUDGET_CNY"]:
             raise ValueError("Invalid IA_BUDGET_CNY.")
         self.send = send or self.request
-        self.db = sqlite3.connect(data_dir / "model-ledger.sqlite", timeout=10)
+        self.db_path = (data_dir / "model-ledger.sqlite").resolve()
+        self.db = sqlite3.connect(self.db_path, timeout=20, check_same_thread=False)
         self.db.execute("""CREATE TABLE IF NOT EXISTS agent_calls (
           run TEXT, turn INTEGER, payload_sha TEXT NOT NULL, state TEXT NOT NULL, cny_ceiling REAL NOT NULL,
           usage_json TEXT, result_json TEXT, elapsed REAL, request_id TEXT, PRIMARY KEY(run,turn))""")
@@ -75,9 +81,13 @@ class Bailian:
         fingerprint = sha256(canonical(payload)).hexdigest()
         bound = input_bound(payload)
         reserve = charge(self.model, bound, payload["max_tokens"])
-        with self.db:
+        key = self.db_path, run, turn
+        with _accounting, self.db:
             self.db.execute("BEGIN IMMEDIATE")
-            if self.db.execute("SELECT 1 FROM agent_calls WHERE state!='done' LIMIT 1").fetchone():
+            unresolved = self.db.execute(
+                "SELECT run,turn,state FROM agent_calls WHERE state!='done'"
+            ).fetchall()
+            if any(state != "reserved" or (self.db_path, r, t) not in _inflight for r, t, state in unresolved):
                 raise ReconciliationRequired("An agent call has unresolved usage or a changed snapshot.")
             if (
                 self.db.execute("SELECT 1 FROM sqlite_master WHERE name='bailian_probes'").fetchone()
@@ -88,6 +98,8 @@ class Bailian:
                 "SELECT payload_sha, result_json FROM agent_calls WHERE run=? AND turn=?", (run, turn)
             ).fetchone()
             if row:
+                if key in _inflight:
+                    raise ReconciliationRequired("The same issue and turn already have a live request.")
                 if row[0] != fingerprint:
                     raise ReconciliationRequired("Replay would use a different request at the same turn.")
                 return json.loads(row[1])
@@ -97,16 +109,37 @@ class Bailian:
                 "INSERT INTO agent_calls(run,turn,payload_sha,state,cny_ceiling) VALUES (?,?,?,'reserved',?)",
                 (run, turn, fingerprint, reserve),
             )
+            _inflight.add(key)
+        try:
+            return self.complete(run, turn, payload, timeout, bound, reserve)
+        finally:
+            with _accounting:
+                _inflight.discard(key)
+
+    def complete(self, run, turn, payload, timeout, bound, reserve):
         started = monotonic()
         try:
-            reply = self.send(payload, timeout)
+            for attempt in range(4):
+                try:
+                    reply = self.send(payload, max(0.1, timeout - (monotonic() - started)))
+                    break
+                except HTTPError as rejection:
+                    pause = min(10, 2**attempt)
+                    if rejection.code != 429 or attempt == 3 or monotonic() - started + pause + 1 >= timeout:
+                        raise
+                    sleep(pause)
         except HTTPError as error:
             if error.code in (400, 401, 403, 404, 422, 429):
-                with self.db:
+                with _accounting, self.db:
                     self.db.execute("DELETE FROM agent_calls WHERE run=? AND turn=?", (run, turn))
             raise
-        elapsed = monotonic() - started
+        with _accounting:
+            return self.accept(run, turn, payload, reply, monotonic() - started, bound, reserve)
+
+    def accept(self, run, turn, payload, reply, elapsed, bound, reserve):
         try:
+            if self.db.execute("SELECT 1 FROM agent_calls WHERE state='model_changed' LIMIT 1").fetchone():
+                raise ModelChanged("A concurrent request observed a model change.")
             verify_response(self.model, reply, self.lock)
         except ModelChanged:
             with self.db:

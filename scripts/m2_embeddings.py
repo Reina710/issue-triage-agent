@@ -5,7 +5,7 @@ import sqlite3
 from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import NamedTemporaryFile
-from threading import Timer
+from threading import Lock, Timer
 from time import monotonic
 from urllib.request import urlopen
 
@@ -59,13 +59,22 @@ class Encoder:
             str(folder / "model_quantized.onnx"), options, providers=["CPUExecutionProvider"]
         )
         self.output_name = self.session.get_outputs()[0].name
-        self.db = sqlite3.connect(folder / f"vectors-{REVISION}-cls64.sqlite")
+        self.guard = Lock()
+        self.db = sqlite3.connect(folder / f"vectors-{REVISION}-cls64.sqlite", check_same_thread=False)
         self.db.execute("CREATE TABLE IF NOT EXISTS vectors (id BLOB PRIMARY KEY, value BLOB NOT NULL)")
 
     def close(self):
         self.db.close()
 
     def vectors(self, texts, deadline=None):
+        if not self.guard.acquire(timeout=max(0, deadline - monotonic()) if deadline is not None else -1):
+            raise TimeoutError("Embedding deadline reached.")
+        try:
+            return self._vectors(texts, deadline)
+        finally:
+            self.guard.release()
+
+    def _vectors(self, texts, deadline):
         import numpy as np
         import onnxruntime as ort
 

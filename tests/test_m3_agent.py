@@ -183,3 +183,35 @@ class BillingTests(unittest.TestCase):
         self.assertEqual(
             client.db.execute("SELECT state,result_json FROM agent_calls").fetchone(), ("model_changed", None)
         )
+
+    def test_concurrent_requests_share_reservations_and_never_double_charge(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+
+        barrier = Barrier(2)
+
+        def together(payload, timeout):
+            barrier.wait(timeout=4)
+            return self.reply(payload, timeout)
+
+        client = self.new_client(together)
+        with ThreadPoolExecutor(2) as workers:
+            futures = [workers.submit(client.call, name, 1, self.payload, 5) for name in ("a", "b")]
+            results = [f.result() for f in futures]
+        self.assertAlmostEqual(ledger_total(client.db), sum(r["cny_ceiling"] for r in results))
+        self.assertEqual(
+            client.db.execute("SELECT count(*) FROM agent_calls WHERE state='done'").fetchone()[0], 2
+        )
+
+    def test_incremental_bound_reuses_the_metered_prefix(self):
+        from m3_agent import incremental_bound
+        from m3_bailian import input_bound
+
+        payload = {
+            **self.payload,
+            "messages": [{"role": "user", "content": "z" * 9000}, {"role": "tool", "content": "new"}],
+        }
+        bound = incremental_bound(payload, (1, 2100))
+        self.assertGreater(bound, 2100)
+        self.assertLess(bound, 3000)
+        self.assertEqual(incremental_bound(payload, None), input_bound(payload))

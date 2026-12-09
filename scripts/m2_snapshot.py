@@ -8,6 +8,7 @@ from bisect import bisect_left
 from functools import lru_cache
 from pathlib import Path, PurePosixPath
 from tempfile import TemporaryDirectory
+from threading import Lock
 from time import monotonic
 
 from m2_search import check_time, hybrid, terms
@@ -15,6 +16,7 @@ from m2_search import check_time, hybrid, terms
 CODE = {".py", ".pyi", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts", ".vue"}
 DOC = {".md", ".mdx", ".rst", ".txt"}
 MAX_BLOB = 512 * 1024
+PARSE_LOCK = Lock()
 
 
 def safe_path(path):
@@ -67,7 +69,8 @@ def symbol_line(path, content, query, deadline):
     parser = parser_for(path.suffix)
     if parser is None:
         return None
-    nodes = [parser.parse(content).root_node]
+    with PARSE_LOCK:
+        nodes = [parser.parse(content).root_node]
     while nodes:
         check_time(deadline)
         node = nodes.pop()

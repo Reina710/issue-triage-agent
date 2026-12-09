@@ -53,7 +53,7 @@ python scripts/m1_audit_score.py reviewed.csv --data-dir .local/m1
 
 dev 中 37 条创建于快照公开上架日前，命中 0 条。其余 13 条创建于上架日后，其中 2 条命中了修复文件路径。独立时间组的全部 50 条都创建于上架日后。仅凭标题也可能推断出相关文件，本次结果不足以认定模型在训练时见过这些 Issue。
 
-百炼返回的用量合计为输入 10,707 token、输出 3,212 token，缓存命中为 0 token。按北京刊例价，dev 组券前费用为 0.0023216 元，时间组为 0.0023894 元，合计 **0.004711 元**，按此上界计入 300 元预算。优惠券抵扣和实际现金支出以账号账单为准。M3 完成后的 30 条分诊试跑将另行测算单条成本。 [模型定价](https://help.aliyun.com/zh/model-studio/qwen3-7-flash) · [账单与优惠券](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
+百炼返回的用量合计为输入 10,707 token、输出 3,212 token，缓存命中为 0 token。按北京刊例价，dev 组券前费用为 0.0023216 元，时间组为 0.0023894 元，合计 **0.004711 元**，按此上界计入项目累计预算。优惠券抵扣和实际现金支出以账号账单为准。M3 完成后的 30 条分诊试跑将另行测算单条成本。 [模型定价](https://help.aliyun.com/zh/model-studio/qwen3-7-flash) · [账单与优惠券](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
 
 持有本地冻结清单、快照记录与用量账本时，可离线重新生成聚合结果。
 

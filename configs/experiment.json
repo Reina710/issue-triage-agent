@@ -47,7 +47,7 @@
     "finish_reserve_tokens": 6500
   },
   "budget": {
-    "IA_BUDGET_CNY": 300,
+    "IA_BUDGET_CNY": 20,
     "post_m3_pilot_issues": 30
   }
 }

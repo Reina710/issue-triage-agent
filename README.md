@@ -31,7 +31,7 @@ python scripts/m1_probe.py --data-dir .local/m1
 
 已有本地探测账本时，使用 `--report-only` 可离线核对冻结清单并重新汇总命中率、置信区间和费用。 [M1 实测结果](docs/m1-contamination.json)
 
-项目按券前刊例价控制 300 元总预算。账号实际抵扣金额取决于券的适用商品、付费方式及有效期，以阿里云账单为准。 [百炼账单与抵扣说明](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
+项目按券前刊例价控制累计 20 元总预算。账号实际抵扣金额取决于券的适用商品、付费方式及有效期，以阿里云账单为准。 [百炼账单与抵扣说明](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
 
 ## M0 复核
 
