@@ -1,0 +1,30 @@
+{
+  "status": "m1",
+  "labels": ["bug", "feature", "question", "docs", "duplicate", "invalid_or_wontfix"],
+  "repositories": {
+    "pydantic/pydantic": {
+      "bug": ["bug V1", "bug V2"],
+      "feature": ["feature request"],
+      "question": ["question"],
+      "docs": ["documentation"],
+      "duplicate": ["duplicate"],
+      "invalid_or_wontfix": []
+    },
+    "vitejs/vite": {
+      "bug": ["regression", "p2-edge-case", "p3-minor-bug", "p5-urgent"],
+      "feature": ["enhancement", "p2-to-be-discussed", "p3-significant"],
+      "question": [],
+      "docs": ["documentation"],
+      "duplicate": ["duplicate"],
+      "invalid_or_wontfix": ["invalid", "wontfix"]
+    },
+    "python/mypy": {
+      "bug": ["bug", "crash", "false-positive"],
+      "feature": ["feature"],
+      "question": ["question"],
+      "docs": ["documentation"],
+      "duplicate": [],
+      "invalid_or_wontfix": []
+    }
+  }
+}

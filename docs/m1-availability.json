@@ -1,0 +1,104 @@
+{
+  "repositories": {
+    "pydantic/pydantic": {
+      "closed": 14,
+      "descriptive_only": [
+        "label",
+        "duplicate",
+        "files"
+      ],
+      "duplicate_matched_negative": 0,
+      "duplicate_positive": 1,
+      "duplicate_signaled": 1,
+      "files_available": 4,
+      "label_available": 6,
+      "label_gold_counts": {
+        "bug": 4,
+        "duplicate": 1,
+        "feature": 1
+      },
+      "label_selected": 6,
+      "macro_f1_excluded": [
+        "bug",
+        "docs",
+        "duplicate",
+        "feature",
+        "invalid_or_wontfix",
+        "question"
+      ],
+      "merged_repairs": 7,
+      "missing_closure": 0,
+      "unique_selected": 7,
+      "with_initial_body": 12,
+      "withheld_for_time_probe": 25
+    },
+    "python/mypy": {
+      "closed": 17,
+      "descriptive_only": [
+        "label",
+        "duplicate",
+        "files",
+        "repo_size"
+      ],
+      "duplicate_matched_negative": 3,
+      "duplicate_positive": 4,
+      "duplicate_signaled": 4,
+      "files_available": 2,
+      "label_available": 10,
+      "label_gold_counts": {
+        "bug": 6,
+        "duplicate": 4
+      },
+      "label_selected": 10,
+      "macro_f1_excluded": [
+        "bug",
+        "docs",
+        "duplicate",
+        "feature",
+        "invalid_or_wontfix",
+        "question"
+      ],
+      "merged_repairs": 2,
+      "missing_closure": 0,
+      "unique_selected": 10,
+      "with_initial_body": 13,
+      "withheld_for_time_probe": 0
+    },
+    "vitejs/vite": {
+      "closed": 19,
+      "descriptive_only": [
+        "label",
+        "duplicate",
+        "files"
+      ],
+      "duplicate_matched_negative": 0,
+      "duplicate_positive": 1,
+      "duplicate_signaled": 1,
+      "files_available": 6,
+      "label_available": 6,
+      "label_gold_counts": {
+        "bug": 4,
+        "docs": 1,
+        "duplicate": 1
+      },
+      "label_selected": 6,
+      "macro_f1_excluded": [
+        "bug",
+        "docs",
+        "duplicate",
+        "feature",
+        "invalid_or_wontfix",
+        "question"
+      ],
+      "merged_repairs": 6,
+      "missing_closure": 0,
+      "unique_selected": 8,
+      "with_initial_body": 13,
+      "withheld_for_time_probe": 25
+    }
+  },
+  "window": [
+    "2026-10-18T00:00:00Z",
+    "2026-12-09T02:00:00Z"
+  ]
+}

@@ -2,7 +2,20 @@
 
 一个面向公开 GitHub 仓库的 Issue 分诊研究项目。输入新 Issue 的标题和正文，目标是给出候选分类、疑似重复 Issue、相关源文件、待补信息和回复草稿，并为关键判断附上证据。
 
-当前里程碑为 **M0（仓库与选型）**。仓库包含技术规范、候选仓库统计和标签映射草案。分诊 Agent、数据管线和 GitHub App 将在后续里程碑实现。
+当前里程碑为 **M1（数据管线与复核）**。主仓库为 Pydantic 和 Vite，跨仓库留出为 mypy。分诊 Agent 和 GitHub App 留待后续里程碑。
+
+## M1 数据与复核
+
+- [数据报告](docs/data-report.md)
+- [时间窗、分层与留出规则](docs/splits.md)
+- [实验配置](configs/experiment.json)与[生效标签映射](configs/label_map/selected.json)
+
+设置环境变量 `GH_TOKEN` 或 `GITHUB_TOKEN` 后，在项目根目录运行以下命令。第一条只产出留出候选统计，第二条同时生成 dev、留出清单和作者标注包。API 缓存和清单默认存于本地忽略目录。
+
+```bash
+python scripts/m1_dataset.py --mode availability
+python scripts/m1_dataset.py --mode build
+```
 
 ## M0 复核
 

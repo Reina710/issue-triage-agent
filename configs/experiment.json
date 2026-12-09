@@ -1,0 +1,41 @@
+{
+  "repositories": {
+    "main": ["pydantic/pydantic", "vitejs/vite"],
+    "heldout_repo": "python/mypy"
+  },
+  "model": {
+    "provider": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "api_model": "deepseek-flash",
+    "expected_release": "DeepSeek-V4.1-Flash-1017",
+    "released_on": "2026-10-17",
+    "release_source": "https://api-docs.deepseek.com/news/news261017/",
+    "temperature": 0,
+    "thinking": "disabled",
+    "pricing_cny_per_million_peak": {
+      "uncached_input": 2,
+      "output": 8,
+      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "checked_on": "2026-12-09"
+    }
+  },
+  "data": {
+    "dev_from": "2026-01-01T00:00:00Z",
+    "heldout_from": "2026-10-18T00:00:00Z",
+    "freeze_at": "2026-12-09T02:00:00Z",
+    "seed": "ia-m1-v1",
+    "label_min": 150,
+    "duplicate_min": 40,
+    "file_min": 100,
+    "heldout_repo_min_unique": 200,
+    "macro_f1_min_gold": 20,
+    "dev_audit": 100,
+    "dev_ablation": 200,
+    "dev_probe": 50,
+    "time_probe": 50
+  },
+  "budget": {
+    "IA_BUDGET_CNY": 300,
+    "post_m3_pilot_issues": 30
+  }
+}
