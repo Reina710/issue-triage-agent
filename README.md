@@ -8,6 +8,8 @@
 
 可选的 Python 夹具按 Issue 创建时间锁定依赖。Pydantic 2.12.4 的固定夹具已通过实际容器隔离测试。 [M3b 验收记录](docs/m3b-sandbox.md)
 
+可从同一入口运行单次调用、固定工作流和检索直出三种基线。检索直出已完成 472 条开发样本，费用为零。 [M4 基线及开发集实测](docs/m4-baselines.md)
+
 ## M1 数据与复核
 
 - [数据报告](docs/data-report.md)

@@ -1,0 +1,136 @@
+{
+  "n": 472,
+  "label": {
+    "macro_f1": 0.435008,
+    "classes": {
+      "bug": {
+        "gold": 135,
+        "predicted": 129,
+        "precision": 0.751938,
+        "recall": 0.718519,
+        "f1": 0.734848,
+        "in_macro": true
+      },
+      "feature": {
+        "gold": 13,
+        "predicted": 17,
+        "precision": 0.294118,
+        "recall": 0.384615,
+        "f1": 0.333333,
+        "in_macro": false
+      },
+      "question": {
+        "gold": 0,
+        "predicted": 55,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "in_macro": false
+      },
+      "docs": {
+        "gold": 30,
+        "predicted": 14,
+        "precision": 0.785714,
+        "recall": 0.366667,
+        "f1": 0.5,
+        "in_macro": true
+      },
+      "duplicate": {
+        "gold": 50,
+        "predicted": 7,
+        "precision": 0.285714,
+        "recall": 0.04,
+        "f1": 0.070175,
+        "in_macro": true
+      },
+      "invalid_or_wontfix": {
+        "gold": 0,
+        "predicted": 6,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "in_macro": false
+      }
+    }
+  },
+  "duplicate_recall_at_5": {
+    "n": 35,
+    "hits": 13,
+    "rate": 0.371429,
+    "wilson_95": [
+      0.231658,
+      0.536631
+    ],
+    "issue_bootstrap_95": [
+      0.228571,
+      0.542857
+    ]
+  },
+  "mrr_at_5": 0.259048,
+  "mrr_issue_bootstrap_95": [
+    0.134286,
+    0.394286
+  ],
+  "duplicate_false_positive_rate": {
+    "n": 422,
+    "hits": 422,
+    "rate": 1,
+    "wilson_95": [
+      0.990979,
+      1.0
+    ],
+    "issue_bootstrap_95": [
+      1.0,
+      1.0
+    ]
+  },
+  "file_hit_at_5": {
+    "n": 138,
+    "hits": 0,
+    "rate": 0,
+    "wilson_95": [
+      0.0,
+      0.027083
+    ],
+    "issue_bootstrap_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "needs_info_agreement": {
+    "n": 0,
+    "hits": 0,
+    "rate": null
+  },
+  "mean_cny_ceiling": 0.0,
+  "mean_seconds": 0.263,
+  "mean_model_calls": 0,
+  "budget_exhausted": {
+    "n": 472,
+    "hits": 0,
+    "rate": 0,
+    "wilson_95": [
+      0.0,
+      0.008073
+    ],
+    "issue_bootstrap_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "ungrounded": {
+    "n": 472,
+    "hits": 0,
+    "rate": 0,
+    "wilson_95": [
+      0.0,
+      0.008073
+    ],
+    "issue_bootstrap_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "partition": "dev",
+  "manifest_sha256": "5fee1bdfb86fea4d7a935f199482cb8751dc424009f4864fb238138fa11de85b"
+}
