@@ -1,0 +1,197 @@
+{
+  "collected_at": "2026-12-09T02:54:58+00:00",
+  "repos": [
+    {
+      "repo": "pytest-dev/pytest",
+      "html_url": "https://github.com/pytest-dev/pytest",
+      "language": "Python",
+      "stargazers_count": 14951,
+      "pushed_at": "2026-12-06T07:03:03Z",
+      "default_branch": "main",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [
+        "closed as duplicate"
+      ],
+      "queries": {
+        "closed": "repo:pytest-dev/pytest is:issue is:closed",
+        "open": "repo:pytest-dev/pytest is:issue is:open",
+        "labeled": "repo:pytest-dev/pytest is:issue is:closed has:label",
+        "duplicate": "repo:pytest-dev/pytest is:issue is:closed (status:duplicate OR label:\"closed as duplicate\")",
+        "linked_pr": "repo:pytest-dev/pytest is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 5787,
+        "open": 690,
+        "labeled": 4352,
+        "duplicate": 44,
+        "linked_pr": 1084
+      }
+    },
+    {
+      "repo": "pydantic/pydantic",
+      "html_url": "https://github.com/pydantic/pydantic",
+      "language": "Python",
+      "stargazers_count": 29928,
+      "pushed_at": "2026-12-08T11:48:58Z",
+      "default_branch": "main",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [
+        "duplicate"
+      ],
+      "queries": {
+        "closed": "repo:pydantic/pydantic is:issue is:closed",
+        "open": "repo:pydantic/pydantic is:issue is:open",
+        "labeled": "repo:pydantic/pydantic is:issue is:closed has:label",
+        "duplicate": "repo:pydantic/pydantic is:issue is:closed (status:duplicate OR label:\"duplicate\")",
+        "linked_pr": "repo:pydantic/pydantic is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 5288,
+        "open": 568,
+        "labeled": 4814,
+        "duplicate": 231,
+        "linked_pr": 1718
+      }
+    },
+    {
+      "repo": "python/mypy",
+      "html_url": "https://github.com/python/mypy",
+      "language": "Python",
+      "stargazers_count": 20757,
+      "pushed_at": "2026-12-07T04:42:06Z",
+      "default_branch": "master",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [],
+      "queries": {
+        "closed": "repo:python/mypy is:issue is:closed",
+        "open": "repo:python/mypy is:issue is:open",
+        "labeled": "repo:python/mypy is:issue is:closed has:label",
+        "duplicate": "repo:python/mypy is:issue is:closed status:duplicate",
+        "linked_pr": "repo:python/mypy is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 9566,
+        "open": 2712,
+        "labeled": 7461,
+        "duplicate": 124,
+        "linked_pr": 2504
+      }
+    },
+    {
+      "repo": "sphinx-doc/sphinx",
+      "html_url": "https://github.com/sphinx-doc/sphinx",
+      "language": "Python",
+      "stargazers_count": 8117,
+      "pushed_at": "2026-12-07T03:45:21Z",
+      "default_branch": "master",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [
+        "closed:duplicate"
+      ],
+      "queries": {
+        "closed": "repo:sphinx-doc/sphinx is:issue is:closed",
+        "open": "repo:sphinx-doc/sphinx is:issue is:open",
+        "labeled": "repo:sphinx-doc/sphinx is:issue is:closed has:label",
+        "duplicate": "repo:sphinx-doc/sphinx is:issue is:closed (status:duplicate OR label:\"closed:duplicate\")",
+        "linked_pr": "repo:sphinx-doc/sphinx is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 6537,
+        "open": 1051,
+        "labeled": 5896,
+        "duplicate": 220,
+        "linked_pr": 584
+      }
+    },
+    {
+      "repo": "vitejs/vite",
+      "html_url": "https://github.com/vitejs/vite",
+      "language": "TypeScript",
+      "stargazers_count": 84553,
+      "pushed_at": "2026-12-08T16:21:50Z",
+      "default_branch": "main",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [
+        "duplicate"
+      ],
+      "queries": {
+        "closed": "repo:vitejs/vite is:issue is:closed",
+        "open": "repo:vitejs/vite is:issue is:open",
+        "labeled": "repo:vitejs/vite is:issue is:closed has:label",
+        "duplicate": "repo:vitejs/vite is:issue is:closed (status:duplicate OR label:\"duplicate\")",
+        "linked_pr": "repo:vitejs/vite is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 8471,
+        "open": 504,
+        "labeled": 7733,
+        "duplicate": 459,
+        "linked_pr": 2212
+      }
+    },
+    {
+      "repo": "vitest-dev/vitest",
+      "html_url": "https://github.com/vitest-dev/vitest",
+      "language": "TypeScript",
+      "stargazers_count": 17728,
+      "pushed_at": "2026-12-08T17:54:27Z",
+      "default_branch": "main",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [],
+      "queries": {
+        "closed": "repo:vitest-dev/vitest is:issue is:closed",
+        "open": "repo:vitest-dev/vitest is:issue is:open",
+        "labeled": "repo:vitest-dev/vitest is:issue is:closed has:label",
+        "duplicate": "repo:vitest-dev/vitest is:issue is:closed status:duplicate",
+        "linked_pr": "repo:vitest-dev/vitest is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 4223,
+        "open": 398,
+        "labeled": 3142,
+        "duplicate": 44,
+        "linked_pr": 1900
+      }
+    },
+    {
+      "repo": "vuejs/core",
+      "html_url": "https://github.com/vuejs/core",
+      "language": "TypeScript",
+      "stargazers_count": 55310,
+      "pushed_at": "2026-12-09T02:42:04Z",
+      "default_branch": "main",
+      "private": false,
+      "archived": false,
+      "has_issues": true,
+      "duplicate_labels": [
+        "duplicate"
+      ],
+      "queries": {
+        "closed": "repo:vuejs/core is:issue is:closed",
+        "open": "repo:vuejs/core is:issue is:open",
+        "labeled": "repo:vuejs/core is:issue is:closed has:label",
+        "duplicate": "repo:vuejs/core is:issue is:closed (status:duplicate OR label:\"duplicate\")",
+        "linked_pr": "repo:vuejs/core is:issue is:closed linked:pr"
+      },
+      "counts": {
+        "closed": 5681,
+        "open": 547,
+        "labeled": 2052,
+        "duplicate": 78,
+        "linked_pr": 1626
+      }
+    }
+  ]
+}

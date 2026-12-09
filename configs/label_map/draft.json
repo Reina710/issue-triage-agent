@@ -1,0 +1,69 @@
+{
+  "status": "draft",
+  "labels": [
+    "bug",
+    "feature",
+    "question",
+    "docs",
+    "duplicate",
+    "invalid_or_wontfix"
+  ],
+  "repositories": {
+    "pytest-dev/pytest": {
+      "bug": ["type: bug", "type: regression"],
+      "feature": ["type: enhancement"],
+      "question": ["type: question"],
+      "docs": ["type: docs"],
+      "duplicate": ["closed as duplicate"],
+      "invalid_or_wontfix": ["invalid"]
+    },
+    "pydantic/pydantic": {
+      "bug": ["bug V1", "bug V2"],
+      "feature": ["feature request"],
+      "question": ["question"],
+      "docs": ["documentation"],
+      "duplicate": ["duplicate"],
+      "invalid_or_wontfix": []
+    },
+    "python/mypy": {
+      "bug": ["bug", "crash", "false-positive"],
+      "feature": ["feature"],
+      "question": ["question"],
+      "docs": ["documentation"],
+      "duplicate": [],
+      "invalid_or_wontfix": []
+    },
+    "sphinx-doc/sphinx": {
+      "bug": ["type:bug", "type:regression"],
+      "feature": ["type:enhancement"],
+      "question": ["type:question"],
+      "docs": ["type:docs"],
+      "duplicate": ["closed:duplicate"],
+      "invalid_or_wontfix": ["closed:invalid", "closed:wontfix"]
+    },
+    "vitejs/vite": {
+      "bug": ["regression", "p3-minor-bug"],
+      "feature": ["enhancement"],
+      "question": [],
+      "docs": ["documentation"],
+      "duplicate": ["duplicate"],
+      "invalid_or_wontfix": ["invalid", "wontfix"]
+    },
+    "vitest-dev/vitest": {
+      "bug": ["p3-minor-bug"],
+      "feature": ["enhancement"],
+      "question": [],
+      "docs": ["documentation"],
+      "duplicate": [],
+      "invalid_or_wontfix": []
+    },
+    "vuejs/core": {
+      "bug": [":lady_beetle:  bug", "regression", ":hammer: p3-minor-bug"],
+      "feature": [":sparkles: feature request"],
+      "question": [],
+      "docs": [],
+      "duplicate": ["duplicate"],
+      "invalid_or_wontfix": ["invalid", "wontfix"]
+    }
+  }
+}

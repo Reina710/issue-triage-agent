@@ -1,0 +1,11 @@
+.env
+.env.*
+.local/
+/data/
+/artifacts/
+/traces/
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
