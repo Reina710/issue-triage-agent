@@ -91,6 +91,8 @@ def evidence_from(result):
 
 
 def check_finish(args, refs, as_of):
+    from delivery import bounded_evidence
+
     if not FINISH_VALIDATOR.is_valid(args) or args["as_of"] != as_of:
         return conservative(), ["Invalid finish fields or time scope"], 0
     answer = {name: deepcopy(args[name]) for name in FIELDS}
@@ -124,6 +126,7 @@ def check_finish(args, refs, as_of):
         answer["missing_info"] = ["Affected version and expected behaviour"]
     if problems:
         answer["reply_draft"] = "The available evidence needs maintainer review before confirming the triage."
+    answer, _ = bounded_evidence(answer)
     return answer, list(dict.fromkeys(problems)), removed
 
 

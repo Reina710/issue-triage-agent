@@ -133,6 +133,7 @@ def main():
             ROOT / "scripts/model_identity.py",
             ROOT / "scripts/m1_gold.py",
             ROOT / "scripts/m1_probe.py",
+            ROOT / "scripts/delivery.py",
         ]
         contract = {
             "model": config["model"],

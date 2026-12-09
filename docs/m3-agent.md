@@ -25,6 +25,10 @@ M1 到 M3 共 26 项测试通过，另有 4 个参数子例。模拟模型覆盖
 
 已确认券前费用合计 0.09003948 元，平均每条 0.003001316 元。有一次连接在响应前超时，按全额预留计入后，复测费用最多 0.09200388 元。该条恢复时复用已确认的前 5 轮，报告耗时以恢复后的执行为准。 [逐条费用](m3-retest-costs.json)
 
+正式评测结束后，主循环直接返回的单条结果也接入同一引用上限。合并证据超过 16 项时先保留每个候选的依据，再按原顺序保留可选引用。该处理与开发集和留出集的交付规则一致。登记时的模型调用、候选和轨迹保存在实验版本中。 [评测版本](https://github.com/Reina710/issue-triage-agent/tree/6a41040) · [开发集核验](m5-verification.json)
+
+用原始百炼函数调用与各自的工具证据离线回放了 1,276 条以 `finish` 结束的 Agent 及消融轨迹，主循环直接返回的答案与登记交付结果逐条相同，其中包含原先可选引用过长的全部 3 条。
+
 ```bash
 python -m pytest -q tests/test_m1.py tests/test_bailian_probe.py tests/test_m2_tools.py tests/test_m3_agent.py
 python scripts/m3_pilot.py --m1-dir .local/m1 --m2-dir .local/m2 --pilot-dir .local/m3

@@ -58,7 +58,7 @@ def main():
     hashes = source_hashes()
     if retest["contract"]["runner"] != config["runner"] or retest["contract"]["model"] != config["model"]:
         raise ValueError("The measured runner differs from the accepted pilot.")
-    accounting_changes = verify_sources(ROOT, retest, hashes)
+    reviewed_changes = verify_sources(ROOT, retest, hashes)
     files = [a.m1_dir / "inputs/dev.json"]
     for repo in config["repositories"]["main"]:
         slug = repo.replace("/", "_")
@@ -75,7 +75,7 @@ def main():
         "ablation_sha256": checksum(a.m1_dir / "manifests/dev_ablation.json"),
         "dev_sha256": checksum(a.m1_dir / "manifests/dev.json"),
         "pilot": retest["run_id"],
-        "reviewed_accounting_changes": accounting_changes,
+        "reviewed_pilot_changes": reviewed_changes,
         "unacknowledged_transport": "Keep full fee ceiling, score the conservative operational fallback, report separately.",
     }
     namespace = study_lock(a.study_dir, contract)

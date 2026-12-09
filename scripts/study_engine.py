@@ -52,6 +52,7 @@ def source_hashes():
         "pilot_compat.py",
         "study_transport.py",
         "transport_accounting.py",
+        "delivery.py",
     ]
     paths = [ROOT / "scripts" / n for n in names]
     paths += sorted((ROOT / "scripts").glob("m2_*.py")) + sorted((ROOT / "scripts").glob("m3_*.py"))

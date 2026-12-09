@@ -16,6 +16,8 @@
 
 在项目根目录安装 `requirements.txt` 并设置北京地域的 `DASHSCOPE_API_KEY`。下列命令分别核对复测、运行开发集、验证全部轨迹及生成报告。各私有目录分别存放 M1 冻结数据、M2 历史索引和 M3 复测结果。
 
+本次 M5/M6 的代码和报告共同固定在提交 `6a41040`。核对这次历史实验时使用该版本。项目主分支随后把相同的引用裁剪规则前移至主循环的返回位置。 [冻结代码与报告](https://github.com/Reina710/issue-triage-agent/tree/6a41040)
+
 ```bash
 python scripts/verify_retest.py --retest-dir .local/m3-retest --first-billing docs/m3-pilot-costs.json --billing docs/m3-retest-costs.json
 python scripts/measured_study.py dev --m1-dir .local/m1 --m2-dir .local/m2 --retest-dir .local/m3-retest --study-dir .local/m5 --workers 8

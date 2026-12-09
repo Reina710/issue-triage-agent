@@ -9,7 +9,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from m2_tools import Tools
-from m3_agent import Runner, check_finish, conservative
+from m3_agent import FINISH_VALIDATOR, Runner, check_finish, conservative
 from m3_bailian import Bailian, BudgetLimit, ReconciliationRequired, ledger_total
 from model_identity import ModelChanged
 
@@ -57,6 +57,36 @@ class StandIn:
 
 
 class LoopTests(unittest.TestCase):
+    def test_live_run_preserves_required_candidates_within_reference_limit(self):
+        class TwoSearches(StandIn):
+            def call(self, name, args, deadline):
+                start = 1 if args["query"] == "first" else 11
+                return {
+                    "ok": True,
+                    "data": {"hits": [{"issue": n, "ref": f"issue#{n}"} for n in range(start, start + 10)]},
+                }
+
+        self.tools = TwoSearches()
+        candidates = [{"issue": n, "evidence": f"issue#{n}"} for n in (19, 20)]
+        result, client = self.run_agent(
+            [
+                call("search_issues", {"query": "first", "as_of": NOW, "limit": 10}),
+                call("search_issues", {"query": "second", "as_of": NOW, "limit": 10}),
+                call(
+                    "finish",
+                    finish(duplicates=candidates, evidence_refs=[f"issue#{n}" for n in range(1, 17)]),
+                ),
+            ]
+        )
+        self.assertTrue(FINISH_VALIDATOR.is_valid({"as_of": NOW, **result["answer"]}))
+        self.assertEqual(result["answer"]["duplicates"], candidates)
+        self.assertEqual(
+            result["answer"]["evidence_refs"], ["issue#19", "issue#20", *[f"issue#{n}" for n in range(1, 15)]]
+        )
+        self.assertEqual(
+            (len(client.payloads), result["ungrounded"], result["self_check_retries"]), (3, 0, 0)
+        )
+
     def setUp(self):
         tmp = TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
