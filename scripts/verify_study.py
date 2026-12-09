@@ -11,6 +11,7 @@ from contextlib import closing
 from m1_probe import load
 from m1_github import write_json
 from m3_agent import FINISH_VALIDATOR, check_finish, evidence_from
+from delivery import bounded_evidence
 from m5_dev_study import allowed_partitions
 from study_engine import ABLATIONS, MAIN, ROOT
 from study_report import at_deadline, bill
@@ -86,9 +87,18 @@ def verify_runs(folder, assignments, rows, m1, config, retest=None):
                     counts["checked_tool_blobs"] += 1
                 if method != "B0":
                     _, _, removed = check_finish(answer, refs, as_of)
-                    _, _, original_removed = check_finish({"as_of": as_of, **raw["answer"]}, refs, as_of)
-                    if removed or original_removed:
+                    normalized, _ = bounded_evidence(raw["answer"])
+                    original = {"as_of": as_of, **normalized}
+                    _, _, original_removed = check_finish(original, refs, as_of)
+                    if (
+                        not FINISH_VALIDATOR.is_valid(original)
+                        or removed
+                        or original_removed
+                        or any(ref not in refs for ref in raw["answer"]["evidence_refs"])
+                    ):
                         raise ValueError("An output cites evidence outside its own historical trace.")
+                counts["outputs_with_optional_refs_trimmed"] += bool(r.get("optional_refs_trimmed"))
+                counts["optional_refs_trimmed"] += r.get("optional_refs_trimmed", 0)
                 statuses[r.get("case_status", "completed")] += 1
                 counts["predictions"] += 1
                 counts["confirmed_model_calls"] += r.get("rounds", len(trace))

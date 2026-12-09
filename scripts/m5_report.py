@@ -139,6 +139,7 @@ def main():
         "m6_report.py",
         "study_report.py",
         "dev_metrics.py",
+        "delivery.py",
         "verify_study.py",
         "m1_github.py",
         "github_transport.py",
@@ -200,6 +201,7 @@ def main():
         "transport": "Unacknowledged calls keep their full fee ceiling and are never credited with a model response. During the formal and development studies they use the scored maintainer-review fallback. Include the operational abstention count.",
         "wall_time": "Across every method, only answers available within the registered wall_seconds are scored. A later result uses the same conservative review output, retains its actual elapsed time and fees, and is counted as an operational abstention.",
         "censored_timing": "If the worker process stopped before its elapsed time was saved, omit only that duration from means and intervals. Keep all charges and the conservative scored outcome.",
+        "evidence_delivery": "If merging grounded references exceeds the final schema's 16-item limit, keep all candidate references first and fill remaining places from the original grounded references in order. Verify all raw references. Preserve all candidate predictions, labels and costs.",
         "attrition": "If an issue's initial title or body cannot be reconstructed at its frozen creation time, exclude it from all applicable methods and publish the reason.",
         "missing_human": "Report unavailable for needs_info agreement when independent audit is absent.",
         "corpus": "Only histories strictly earlier than each query. Reconstruct the evaluation-time corpus after logging the holdout opening. Reuse the two frozen dev history files with their hashes from the dev contract.",
@@ -258,6 +260,7 @@ def main():
         "重复误报率以可用阴性为分母，文件命中率以有已知修复源文件的样本为分母。单条费用已计入隐式缓存折扣，券后现金金额以账号账单为准。",
         "",
         f"共核验 {verification['counts']['predictions']} 份输出与 {verification['counts']['checked_tool_blobs']} 份工具返回。"
+        f"{verification['counts']['outputs_with_optional_refs_trimmed']} 份结果合并引用后超出协议上限，交付时裁去 {verification['counts']['optional_refs_trimmed']} 个可选引用并保留所有候选证据。"
         f"其中 {verification['statuses'].get('transport_abstention', 0)} 份推理连接中断，另有 {verification['statuses'].get('wall_abstention', 0)} 份超过 120 秒才返回。这些输出均按转人工的默认答案计分，费用和实际耗时保留。 [开发集核验](m5-verification.json)",
         "",
         f"作者独立审计纳入 {len(human)} 条。置信区间、逐类结果、证据剔除、工具轮数和配对差值见机器可读报告。 "

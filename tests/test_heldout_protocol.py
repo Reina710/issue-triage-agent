@@ -16,9 +16,24 @@ from m3_pilot import checksum
 from m6_report import class_intervals, failure, frontier
 from m3_agent import conservative
 from study_report import at_deadline
+from delivery import bounded_evidence
 
 
 class SealedStudy(TestCase):
+    def test_merged_evidence_preserves_every_candidate_and_the_raw_observation(self):
+        extra = [f"issue#{i}" for i in range(1, 17)]
+        answer = {
+            **conservative(),
+            "duplicates": [{"issue": 99, "evidence": "issue#99"}],
+            "files": [{"path": "src/a.py", "evidence": "src/a.py:1-2"}],
+            "evidence_refs": [*extra, "issue#99", "src/a.py:1-2"],
+        }
+        delivered, removed = bounded_evidence(answer)
+        self.assertEqual(removed, 2)
+        self.assertEqual(delivered["evidence_refs"], ["issue#99", "src/a.py:1-2", *extra[:14]])
+        self.assertEqual(len(answer["evidence_refs"]), 18)
+        self.assertEqual(delivered["duplicates"], answer["duplicates"])
+
     def test_changing_output_directory_cannot_open_the_same_dataset_again(self):
         with TemporaryDirectory() as tmp:
             m1 = Path(tmp)

@@ -8,6 +8,7 @@ from random import Random
 from statistics import mean, quantiles
 
 from dev_metrics import interval, score
+from delivery import bounded_evidence
 from m1_probe import load
 from m3_agent import conservative
 from pilot_billing import measured_cny, unconfirmed
@@ -19,6 +20,9 @@ def deadline():
 
 
 def at_deadline(result, seconds):
+    answer, dropped = bounded_evidence(result["answer"])
+    if dropped:
+        result = {**result, "answer": answer, "optional_refs_trimmed": dropped}
     if result["elapsed_seconds"] is None:
         if result.get("case_status") != "transport_abstention" or result["answer"] != conservative():
             raise ValueError("Only an interrupted, conservatively scored case may lack timing.")
@@ -67,6 +71,7 @@ def metrics(folder, method, keys, rows, config, labels, db, human=None):
     )
     summary["operational_abstentions"] = sum(summary["abstention_reasons"].values())
     summary["above_wall_clock"] = sum(bool(r.get("after_deadline")) for _, _, r in pairs)
+    summary["optional_refs_trimmed"] = sum(r.get("optional_refs_trimmed", 0) for _, _, r in pairs)
     history_counts = [
         len(r["tools"])
         if "tools" in r
