@@ -355,11 +355,19 @@ def write_markdown(path, data):
     for group, name in DOMAINS.items():
         lines += [f"### {name}", "", *label_table(dom[group]["methods"]), ""]
     low, high = acc["total_before_coupon_interval_cny"]
+    identity = data["observed_model_identity"]
+    fingerprint_note = (
+        "服务端未提供后端指纹，无法独立识别未改变快照标识的内部更新。"
+        if not identity.get("fingerprint")
+        else "各回执的服务端指纹均与登记值一致。"
+    )
     lines += [
         "## 样本和费用核验",
         "",
         f"预注册后按同一开启记录处理 {sum(len(v) for v in data['included'].values())} 个独立 Issue。初始正文或标题无法按时间复原而排除 {len(data['attrition'])} 条。"
         f"全项目已确认券前用量金额 {low:.6f} 元，{acc['unconfirmed_attempts']} 次响应未确认，计入待对账上界后最多 {high:.6f} 元。累计授权上限 {acc['authorized_cap_cny']} 元。券后实付以账号账单为准。",
+        "",
+        f"所有纳入的百炼回执均通过固定快照 `{identity['snapshot']}` 的核对。" + fingerprint_note,
         "",
         "[开发集与消融](m5-dev.md) · [正式预注册](preregistration.json) · [开启记录](heldout_log.jsonl) · [逐项计分和失败案例](m6-results.json)",
         "",
@@ -410,6 +418,7 @@ def report(folder, m1, included, attrition, rows, prereg, verified):
         "included": included,
         "attrition": attrition,
         "model": prereg["model"]["api_model"],
+        "observed_model_identity": load(m1 / "bailian-identity.json"),
         "verification": verified,
         "agent_worse_than_b1": {"eligible": len(cases), "examples": chosen},
         "cumulative_budget": accounting,

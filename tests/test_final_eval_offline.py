@@ -105,6 +105,9 @@ class OfflineFormalMeasurement(TestCase):
             with closing(sqlite3.connect(m1 / "model-ledger.sqlite")) as db:
                 db.execute("create table bailian_probes (state text,usage_json text,cny_ceiling real)")
             reg = {
+                "manifests": {
+                    n: checksum(m1 / "manifests" / (n + ".json")) for n in ("heldout_time", "heldout_repo")
+                },
                 "budget_cny": 20,
                 "cross_label": {"minimum_dev_ratio": 0.9},
                 "model": cfg["model"],

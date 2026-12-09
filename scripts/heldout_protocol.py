@@ -113,6 +113,23 @@ def open_session(folder, prereg_hash, reason=None):
     return session
 
 
+def bind_dataset(m1, folder, manifests, prereg_hash):
+    pair = [manifests[n] for n in ("heldout_time", "heldout_repo")]
+    identity = sha256(json.dumps(pair).encode()).hexdigest()
+    registry = m1 / "evaluation-sessions"
+    registry.mkdir(exist_ok=True)
+    marker = registry / (identity + ".json")
+    target = {"directory": str(folder.resolve()), "prereg_sha256": prereg_hash}
+    try:
+        with marker.open("x", encoding="utf8") as stream:
+            json.dump(target, stream)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except FileExistsError:
+        if load(marker) != target:
+            raise ValueError("These sealed task memberships are already bound to an evaluation session.")
+
+
 def task_sets(task):
     return {
         "label": set(task["label"]),

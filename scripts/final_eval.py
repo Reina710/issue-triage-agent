@@ -16,6 +16,7 @@ from heldout_protocol import (
     validate_prereg,
     session_guard,
     verify_membership,
+    bind_dataset,
 )
 from m1_github import BRANCH_TIP, GitHub, write_json
 from m1_probe import load
@@ -127,6 +128,7 @@ def evaluate(a, folder, secret, prereg, digest):
     for repo, expected in prereg["seed_history_sha256"].items():
         if checksum(a.m2_dir / "histories" / (repo.replace("/", "_") + ".jsonl")) != expected:
             raise ValueError("Development history seed differs from the committed holdout protocol.")
+    bind_dataset(a.m1_dir, folder, prereg["manifests"], digest)
     session = open_session(folder, digest, a.resume_reason)
     time_groups = load(a.m1_dir / "manifests/heldout_time.json")
     cross = config["repositories"]["heldout_repo"]

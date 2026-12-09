@@ -19,6 +19,17 @@ from study_report import at_deadline
 
 
 class SealedStudy(TestCase):
+    def test_changing_output_directory_cannot_open_the_same_dataset_again(self):
+        with TemporaryDirectory() as tmp:
+            m1 = Path(tmp)
+            manifests = {"heldout_time": "one", "heldout_repo": "two"}
+            heldout_protocol.bind_dataset(m1, m1 / "a", manifests, "frozen")
+            heldout_protocol.bind_dataset(m1, m1 / "a", manifests, "frozen")
+            with self.assertRaises(ValueError):
+                heldout_protocol.bind_dataset(m1, m1 / "b", manifests, "frozen")
+            with self.assertRaises(ValueError):
+                heldout_protocol.bind_dataset(m1, m1 / "a", manifests, "new-reg")
+
     def test_committed_protocol_and_unopened_input_hashes(self):
         with TemporaryDirectory() as temp:
             root = Path(temp) / "project"
