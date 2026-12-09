@@ -14,7 +14,7 @@ from m1_probe import load
 from m3_pilot import checksum
 from m5_dev_study import allowed_partitions
 from study_engine import ABLATIONS, MAIN, ROOT, source_hashes
-from study_report import label_table, macro_lower, metrics, paired
+from study_report import label_table, macro_lower, metrics, paired, read_result, task_hit
 
 
 def human_audit(path, m1):
@@ -37,6 +37,22 @@ def human_audit(path, m1):
 
 def value(number, precision=3):
     return "—" if number is None else f"{number:.{precision}f}"
+
+
+def repository_hits(folder, keys, rows, methods):
+    output = {}
+    for key in keys:
+        repo = key.split("#")[0]
+        domain = output.setdefault(repo, {})
+        for method in methods:
+            pred = read_result(folder, method, key)["answer"]
+            totals = domain.setdefault(method, {"duplicate": [0, 0], "files": [0, 0]})
+            for task, counts in totals.items():
+                hit = task_hit(rows[key], pred, task)
+                if hit is not None:
+                    counts[0] += int(hit)
+                    counts[1] += 1
+    return output
 
 
 def row_line(name, m):
@@ -90,6 +106,7 @@ def main():
             for method in ("Agent", *ABLATIONS)
         }
     comparison = paired(a.study_dir, parts["dev"], rows, "Agent", "B1", seed + ":dev-paired")
+    per_repo = repository_hits(a.study_dir, parts["dev"], rows, MAIN)
     ablation_pairs = {
         name: paired(a.study_dir, parts["dev_ablation"], rows, name, "Agent", seed + ":abl:" + name)
         for name in ABLATIONS
@@ -98,6 +115,7 @@ def main():
         "source_contract": contract["hash"],
         "full_dev": full,
         "agent_minus_b1": comparison,
+        "per_repo_hits_and_denominators": per_repo,
         "ablation_200": variants,
         "ablation_minus_agent": ablation_pairs,
         "independent_author_rows": len(human),
@@ -210,6 +228,23 @@ def main():
         "",
         *HEADER,
         *[row_line(k, v) for k, v in full.items()],
+        "",
+        "## 分仓命中数",
+        "",
+        "| 开发仓库 | Agent 重复命中 | B1 重复命中 | Agent 文件命中 | B1 文件命中 |",
+        "| --- | ---: | ---: | ---: | ---: |",
+        *[
+            "| "
+            + repo
+            + " | "
+            + " | ".join(
+                "/".join(map(str, domain[method][task]))
+                for task in ("duplicate", "files")
+                for method in ("Agent", "B1")
+            )
+            + " |"
+            for repo, domain in per_repo.items()
+        ],
         "",
         "## 逐类标签",
         "",
