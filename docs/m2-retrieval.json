@@ -1,0 +1,74 @@
+{
+  "embedding_revision": "4de13258303883538bd53b696b452bf8099f0858",
+  "repositories": {
+    "pydantic/pydantic": {
+      "positives": 16,
+      "gold_in_history": 16,
+      "hits_at_5": 4,
+      "recall_at_5": 0.25,
+      "wilson_95": [
+        0.101821,
+        0.494983
+      ],
+      "issue_bootstrap_95": [
+        0.0625,
+        0.5
+      ],
+      "mrr_at_5": 0.208333,
+      "mrr_issue_bootstrap_95": [
+        0.041667,
+        0.416667
+      ],
+      "history_issues": 5784,
+      "title_vectors_sha256": "04ea0a1a979cb791999ff101d8bb21094186cbcfc4f46b5b972cd24af7c4453a",
+      "dev_issues": 157,
+      "dev_with_branch_event": 154,
+      "history_sha256": "236e9e02b1c125260ae68430654255e03adaebfd80e0e06a8eb896506b2d67de",
+      "activity_sha256": "e78d901739de8a233c9c5e0e3e827608c09f827126439ea029a5a4d73f45b202"
+    },
+    "vitejs/vite": {
+      "positives": 19,
+      "gold_in_history": 19,
+      "hits_at_5": 9,
+      "recall_at_5": 0.473684,
+      "wilson_95": [
+        0.273298,
+        0.682922
+      ],
+      "issue_bootstrap_95": [
+        0.263158,
+        0.684211
+      ],
+      "mrr_at_5": 0.301754,
+      "mrr_issue_bootstrap_95": [
+        0.133333,
+        0.485965
+      ],
+      "history_issues": 8883,
+      "title_vectors_sha256": "f2d45ec01f7a788410e7c25132bf3f9087a656c69a3dff08d1dd73f3dd623b47",
+      "dev_issues": 315,
+      "dev_with_branch_event": 315,
+      "history_sha256": "ed6da8fcddee143cc7a465a12ce8f8733677114879a1542a98d36b1a8c17a921",
+      "activity_sha256": "c00679e54dd2a6bfd206c7e7da8ee6f86dd91325c371f3ae2f8021af85a53d29"
+    }
+  },
+  "combined": {
+    "positives": 35,
+    "gold_in_history": 35,
+    "hits_at_5": 13,
+    "recall_at_5": 0.371429,
+    "wilson_95": [
+      0.231658,
+      0.536631
+    ],
+    "issue_bootstrap_95": [
+      0.228571,
+      0.542857
+    ],
+    "mrr_at_5": 0.259048,
+    "mrr_issue_bootstrap_95": [
+      0.134286,
+      0.393333
+    ]
+  }
+}

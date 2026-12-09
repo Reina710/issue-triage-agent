@@ -1,0 +1,9 @@
+numpy==2.5.5
+onnxruntime==1.32.0
+tokenizers==0.23.3
+jsonschema==4.26.0
+tree-sitter==0.27.0
+tree-sitter-python==0.25.0
+tree-sitter-typescript==0.23.2
+tree-sitter-javascript==0.25.0
+pytest==9.2.0

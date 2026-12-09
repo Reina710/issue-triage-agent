@@ -4,6 +4,7 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import re
 from tempfile import NamedTemporaryFile
 import time
 from urllib.error import HTTPError, URLError
@@ -144,6 +145,9 @@ class GitHub:
                 raise RuntimeError("; ".join(error["message"] for error in value["errors"]))
             link = headers.get("Link", "")
             result = {"value": value, "has_next": 'rel="next"' in link}
+            next_link = re.search(r'<([^>]+)>;\s*rel="next"', link)
+            if next_link:
+                result["next"] = next_link[1]
             write_json(cache_path, result)
             return result
         raise RuntimeError(f"GitHub request exhausted retries: {resource}")
