@@ -40,7 +40,7 @@ def charge(model, prompt, output):
 
 def ledger_total(db):
     total = 0
-    for table in ("contamination", "bailian_probes", "agent_calls"):
+    for table in ("contamination", "bailian_probes", "agent_calls", "transport_costs"):
         if db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
             total += db.execute(f"SELECT coalesce(sum(cny_ceiling),0) FROM {table}").fetchone()[0]
     return total

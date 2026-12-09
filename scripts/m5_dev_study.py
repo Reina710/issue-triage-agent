@@ -9,9 +9,10 @@ from threading import Event
 from m1_probe import load
 from m2_embeddings import Encoder
 from m2_tools import Repository
-from m3_bailian import Bailian
 from m3_pilot import checksum
 from model_identity import verify_model_window
+from pilot_compat import verify_sources
+from study_transport import StudyBailian
 from study_engine import (
     ABLATIONS,
     MAIN,
@@ -42,7 +43,9 @@ def main():
         p.add_argument("--" + path, type=Path, required=True)
     p.add_argument("--workers", type=int, default=6)
     a = p.parse_args()
-    if a.study_dir.resolve().is_relative_to(ROOT) and not a.study_dir.resolve().is_relative_to(ROOT / ".local"):
+    if a.study_dir.resolve().is_relative_to(ROOT) and not a.study_dir.resolve().is_relative_to(
+        ROOT / ".local"
+    ):
         p.error("Private study outputs must be outside the published tree.")
     config = load(ROOT / "configs/experiment.json")
     verify_model_window(config)
@@ -53,12 +56,9 @@ def main():
     if gate.get("run_id") != retest["run_id"] or gate.get("passed") is not True:
         raise ValueError("The thirty-case corrected pilot must pass its recorded checks.")
     hashes = source_hashes()
-    if (
-        retest["contract"]["runner"] != config["runner"]
-        or retest["contract"]["model"] != config["model"]
-        or any(hashes.get(name) != val for name, val in retest["contract"]["sources"].items())
-    ):
+    if retest["contract"]["runner"] != config["runner"] or retest["contract"]["model"] != config["model"]:
         raise ValueError("The measured runner differs from the accepted pilot.")
+    accounting_changes = verify_sources(ROOT, retest, hashes)
     files = [a.m1_dir / "inputs/dev.json"]
     for repo in config["repositories"]["main"]:
         slug = repo.replace("/", "_")
@@ -75,13 +75,15 @@ def main():
         "ablation_sha256": checksum(a.m1_dir / "manifests/dev_ablation.json"),
         "dev_sha256": checksum(a.m1_dir / "manifests/dev.json"),
         "pilot": retest["run_id"],
+        "reviewed_accounting_changes": accounting_changes,
+        "unacknowledged_transport": "Keep full fee ceiling, score the conservative operational fallback, report separately.",
     }
     namespace = study_lock(a.study_dir, contract)
     key = os.environ.get("DASHSCOPE_API_KEY")
     if not key:
         p.error("Set the Beijing model API key.")
     encoder = Encoder(a.m2_dir / "bge")
-    provider = Bailian(config, a.m1_dir, key)
+    provider = StudyBailian(config, a.m1_dir, key)
     stop = Event()
     client = StudyClient(provider, stop)
     mappings = load(ROOT / "configs/label_map/selected.json")["repositories"]

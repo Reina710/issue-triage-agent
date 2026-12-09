@@ -7,7 +7,7 @@ from statistics import mean, quantiles
 
 from dev_metrics import interval, score
 from m1_probe import load
-from pilot_billing import measured_cny
+from pilot_billing import measured_cny, unconfirmed
 
 
 def read_result(folder, method, key):
@@ -15,8 +15,6 @@ def read_result(folder, method, key):
 
 
 def bill(db, model, result):
-    if result.get("rounds") == 0:
-        return 0.0
     run = result["billed_run"]
     rows = db.execute(
         "SELECT state,usage_json,cny_ceiling FROM agent_calls WHERE run=? ORDER BY turn", (run,)
@@ -36,15 +34,21 @@ def metrics(folder, method, keys, rows, config, labels, db, human=None):
     charges = [bill(db, config["model"], r) for _, _, r in pairs]
     summary["mean_before_coupon_cny"] = round(mean(charges), 9)
     summary["total_before_coupon_cny"] = round(sum(charges), 8)
-    summary["mean_history_tools"] = round(
-        mean(
-            len(r["tools"])
-            if "tools" in r
-            else sum(a["name"] != "finish" for t in r["trace"] for a in t["tools"])
-            for _, _, r in pairs
-        ),
-        3,
+    unknown = [unconfirmed(db, r["billed_run"]) for _, _, r in pairs]
+    summary["unconfirmed_attempts"] = sum(x[0] for x in unknown)
+    summary["unconfirmed_cny_ceiling"] = round(sum(x[1] for x in unknown), 9)
+    summary["operational_abstentions"] = sum(
+        r.get("case_status") == "transport_abstention" for _, _, r in pairs
     )
+    history_counts = [
+        len(r["tools"])
+        if "tools" in r
+        else sum(a["name"] != "finish" for t in r["trace"] for a in t["tools"])
+        for _, _, r in pairs
+        if r.get("prior_tool_count_available", True)
+    ]
+    summary["history_tool_count_n"] = len(history_counts)
+    summary["mean_history_tools"] = round(mean(history_counts), 3) if history_counts else None
     return summary
 
 

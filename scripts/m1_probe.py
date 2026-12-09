@@ -92,6 +92,8 @@ def reserve_probe(db, deployment, group, issue, ceiling, budget):
             if db.execute("SELECT 1 FROM agent_calls WHERE state!='done' LIMIT 1").fetchone():
                 raise RuntimeError("An agent call requires accounting or identity reconciliation.")
             spent += db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM agent_calls").fetchone()[0]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'transport_costs'").fetchone():
+            spent += db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM transport_costs").fetchone()[0]
         if spent + ceiling > budget:
             raise RuntimeError("The next reserved call would exceed IA_BUDGET_CNY.")
         db.execute(

@@ -19,6 +19,12 @@ M1 到 M3 共 26 项测试通过，另有 4 个参数子例。模拟模型覆盖
 
 冻结的试跑清单包括 30 条 dev Issue，与 200 条消融清单互斥。试跑只读取初始输入、历史工具视图和试跑编号。开始时记录代码版本、配置、数据哈希及快照，恢复时逐项核对。每条完成后保存一份私有轨迹。离线汇总逐条核对 API 账本与轨迹，并输出每条费用、轮数、耗时及总额。
 
+### 同批复测
+
+30 条复测均交付通过结构与引用检查的答案。188 次已确认调用中，单条最多 8 轮、27,101 token。25 条因预留 token 收尾，3 条达到轮数上限，2 条自主结束。首轮因预留 token 收尾的有 29 条。12 条轨迹共剔除了 18 项缺证据引用。 [验收结果](m3-retest-verification.json)
+
+已确认券前费用合计 0.09003948 元，平均每条 0.003001316 元。有一次连接在响应前超时，按全额预留计入后，复测费用最多 0.09200388 元。该条恢复时复用已确认的前 5 轮，报告耗时以恢复后的执行为准。 [逐条费用](m3-retest-costs.json)
+
 ```bash
 python -m pytest -q tests/test_m1.py tests/test_bailian_probe.py tests/test_m2_tools.py tests/test_m3_agent.py
 python scripts/m3_pilot.py --m1-dir .local/m1 --m2-dir .local/m2 --pilot-dir .local/m3

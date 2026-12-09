@@ -7,3 +7,4 @@ tree-sitter-python==0.25.0
 tree-sitter-typescript==0.23.2
 tree-sitter-javascript==0.25.0
 pytest==9.2.0
+matplotlib==3.11.2

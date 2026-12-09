@@ -4,6 +4,7 @@ import json
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from hashlib import sha256
 from pathlib import Path
+from time import monotonic
 
 from m1_probe import load
 from m2_tools import TOOLS, Tools, canonical
@@ -11,6 +12,7 @@ from m3_agent import Replay, Runner
 from m3_bailian import BudgetLimit
 from m3_pilot import checksum
 from m4_baselines import run_baseline
+from study_transport import UnavailableResponse
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ("Agent", "B0", "B1", "B2")
@@ -30,6 +32,8 @@ class StudyClient:
             raise StudyHalted("The batch was stopped.")
         try:
             return self.client.call(*args)
+        except UnavailableResponse:
+            raise
         except BudgetLimit as error:
             self.stop.set()
             raise StudyHalted("Cumulative experiment budget reached.") from error
@@ -39,7 +43,16 @@ class StudyClient:
 
 
 def source_hashes():
-    names = ["m1_gold.py", "m1_probe.py", "model_identity.py", "m4_baselines.py", "study_engine.py"]
+    names = [
+        "m1_gold.py",
+        "m1_probe.py",
+        "model_identity.py",
+        "m4_baselines.py",
+        "study_engine.py",
+        "pilot_compat.py",
+        "study_transport.py",
+        "transport_accounting.py",
+    ]
     paths = [ROOT / "scripts" / n for n in names]
     paths += sorted((ROOT / "scripts").glob("m2_*.py")) + sorted((ROOT / "scripts").glob("m3_*.py"))
     return {p.name: checksum(p) for p in paths}
@@ -69,28 +82,36 @@ def one_case(folder, namespace, variant, key, initial, repository, as_of, config
     if prior:
         result = {**load(prior[0]), "billed_run": prior[1], "reused_pilot": True}
     else:
-        tools = Tools(repository, as_of)
-        if variant in ("B0", "B1", "B2"):
-            result = run_baseline(
-                variant,
-                run,
-                initial,
-                tools,
-                config["model"],
-                client,
-                config["runner"],
-                folder / "replay",
-                mapping,
-            )
-        else:
-            settings = dict(config["runner"])
-            if variant in {"steps4", "steps12"}:
-                settings["max_steps"] = int(variant[5:])
-            names = [name for name in TOOLS if not (name == "search_code" and variant == "no_code")]
-            runner = Runner(config["model"], client, settings, folder / "replay")
-            result = runner.run(run, tools, initial, enabled=names, self_check=variant != "no_self_check")
+        started = monotonic()
+        try:
+            result = measure(folder, run, variant, initial, Tools(repository, as_of), config, client, mapping)
+        except UnavailableResponse as cause:
+            result = client.client.abstention(run, started, cause)
         result["billed_run"] = run
     Replay.write(out, canonical({"study_run": run, **result}))
+
+
+def measure(folder, run, variant, initial, tools, config, client, mapping):
+    if variant in ("B0", "B1", "B2"):
+        result = run_baseline(
+            variant,
+            run,
+            initial,
+            tools,
+            config["model"],
+            client,
+            config["runner"],
+            folder / "replay",
+            mapping,
+        )
+    else:
+        settings = dict(config["runner"])
+        if variant in {"steps4", "steps12"}:
+            settings["max_steps"] = int(variant[5:])
+        names = [name for name in TOOLS if not (name == "search_code" and variant == "no_code")]
+        runner = Runner(config["model"], client, settings, folder / "replay")
+        result = runner.run(run, tools, initial, enabled=names, self_check=variant != "no_self_check")
+    return result
 
 
 def run_jobs(jobs, workers, stop):

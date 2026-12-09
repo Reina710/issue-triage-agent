@@ -1,0 +1,25 @@
+{
+  "finish_reasons": {
+    "step_limit": 3,
+    "token_reserve": 25,
+    "voluntary": 2
+  },
+  "initial_token_forced": 29,
+  "max_active_attempt_seconds": 21.547,
+  "max_rounds": 8,
+  "max_tokens": 27101,
+  "n": 30,
+  "passed": true,
+  "prior_confirmed_turns_replayed": 5,
+  "removed_items": 18,
+  "repacked_steps": 8,
+  "resumed_issue": "vitejs/vite#22534",
+  "run_id": "147018943f506e0f2c68090e235e9a6404fa6e5ca61ac340b2a71af9f3e63e7a",
+  "scored_issues_with_removed_items": 12,
+  "timing": "Wall times describe the accepted execution; the interrupted attempt and operator downtime on the resumed issue are excluded.",
+  "total_before_coupon_cny": 0.09003948,
+  "total_cny_ceiling": 0.1479774,
+  "unconfirmed_attempts": 1,
+  "unconfirmed_cny_ceiling": 0.0019644,
+  "verified_calls": 188
+}

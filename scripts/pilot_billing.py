@@ -31,6 +31,14 @@ def measured_cny(usage, model):
     ) / 1_000_000
 
 
+def unconfirmed(db, run):
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='transport_costs'").fetchone():
+        return 0, 0.0
+    return db.execute(
+        "SELECT count(*),coalesce(sum(cny_ceiling),0) FROM transport_costs WHERE run=?", (run,)
+    ).fetchone()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--m1-dir", type=Path, required=True)
@@ -47,10 +55,12 @@ def main():
             calls = db.execute("SELECT usage_json FROM agent_calls WHERE run=? AND state='done'", (run,))
             cost = sum(measured_cny(json.loads(item[0]), lock["contract"]["model"]) for item in calls)
             row["before_coupon_cny"] = float(cost)
+            row["unconfirmed_attempts"], row["unconfirmed_cny_ceiling"] = unconfirmed(db, run)
             row["cost_cny_ceiling"] = row.pop("cost_cny")
             if cost > Decimal(str(row["cost_cny_ceiling"])) + Decimal("0.000000001"):
                 raise ValueError("Measured cost is above its ledger ceiling.")
             costs.append(cost)
+    possible = sum(row["unconfirmed_cny_ceiling"] for row in data["issues"])
     data.update(
         implicit_cache_input_price_factor=float(CACHE_FACTOR),
         cache_price_source=SOURCE,
@@ -58,6 +68,9 @@ def main():
         mean_before_coupon_cny=round(float(sum(costs) / len(costs)), 9),
         median_before_coupon_cny=float(median(costs)),
         max_before_coupon_cny=float(max(costs)),
+        unconfirmed_attempts=sum(row["unconfirmed_attempts"] for row in data["issues"]),
+        unconfirmed_cny_ceiling=round(possible, 9),
+        before_coupon_cny_including_unconfirmed=[float(sum(costs)), round(float(sum(costs)) + possible, 9)],
     )
     a.output.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps({k: v for k, v in data.items() if k != "issues"}, indent=2))
