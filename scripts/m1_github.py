@@ -92,11 +92,12 @@ query($owner: String!, $name: String!, $oid: GitObjectID!, $from: GitTimestamp!,
 
 
 class GitHub:
-    def __init__(self, cache):
+    def __init__(self, cache, open_request=None):
         token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
         if not token:
             raise RuntimeError("Set GH_TOKEN or GITHUB_TOKEN in the environment.")
         self.cache = cache
+        self.open_request=open_request
         self.headers = {
             "Authorization": f"Bearer {token}",
             "Accept": "application/vnd.github+json",
@@ -116,7 +117,7 @@ class GitHub:
         for attempt in range(5):
             time.sleep(max(0, self.reset_at.get(resource, 0) - time.time()))
             try:
-                with urlopen(request, timeout=40) as response:
+                with (self.open_request or urlopen)(request, timeout=40) as response:
                     headers = response.headers
                     value = json.load(response)
             except HTTPError as error:

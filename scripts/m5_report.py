@@ -123,6 +123,7 @@ def main():
         "dev_metrics.py",
         "verify_study.py",
         "m1_github.py",
+        "github_transport.py",
         "pilot_billing.py",
         "study_io.py",
         "measured_study.py",

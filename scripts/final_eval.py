@@ -26,6 +26,7 @@ from m2_snapshot import Snapshots
 from m2_tools import Repository
 from study_transport import StudyBailian
 from study_io import stable_io
+from github_transport import history_open
 from m3_pilot import checksum
 from study_engine import MAIN, ROOT, StudyClient, run_jobs, study_lock
 
@@ -133,7 +134,7 @@ def evaluate(a, folder, secret, prereg, digest):
     verify_membership(
         groups, load(a.m1_dir / "manifests/time_probe.json"), load(a.m1_dir / "manifests/dev.json")
     )
-    github = GitHub(folder / "data/github")
+    github = GitHub(folder / "data/github", open_request=history_open())
     encoder = Encoder(a.m2_dir / "bge")
     model = StudyBailian(config, a.m1_dir, secret)
     stop = Event()
