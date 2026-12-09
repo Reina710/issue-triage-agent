@@ -252,7 +252,8 @@ def chart(path, cohorts):
             ax.set_title(
                 ("Time holdout" if i == 0 else "Cross-repo holdout")
                 + "  /  "
-                + ("Duplicate recall@5" if j == 0 else "File hit@5"),
+                + ("Duplicate recall@5" if j == 0 else "File hit@5")
+                + f"  (n={cohorts[group]['methods']['Agent'].get(endpoint, {}).get('n', 0)})",
                 loc="left",
                 fontsize=11,
             )
