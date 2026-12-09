@@ -1,0 +1,2008 @@
+{
+  "agent_worse_than_b1": {
+    "eligible": 1,
+    "examples": [
+      {
+        "issue": "vitejs/vite#23918",
+        "lost_on": [
+          "duplicate"
+        ],
+        "observations": [
+          "stop",
+          "removed",
+          "unused"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "duplicate",
+          "observed_refs": 6,
+          "removed": 1,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "read_issue"
+          ]
+        }
+      }
+    ]
+  },
+  "attrition": {},
+  "cohorts": {
+    "heldout_repo": {
+      "agent_b1_cost_ratio": 2.3478652108433735,
+      "agent_minus_b1": {
+        "duplicate": {
+          "delta": 0,
+          "n": 4,
+          "paired_issue_bootstrap_95": [
+            0.0,
+            0.0
+          ]
+        },
+        "files": {
+          "delta": 0.5,
+          "n": 2,
+          "paired_issue_bootstrap_95": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "descriptive_only": {
+        "python/mypy": [
+          "label",
+          "duplicate",
+          "files",
+          "repo_size"
+        ]
+      },
+      "methods": {
+        "Agent": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 9,
+            "issue_bootstrap_95": [
+              0.7,
+              1.0
+            ],
+            "n": 10,
+            "rate": 0.9,
+            "wilson_95": [
+              0.59585,
+              0.982124
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.561497
+            ]
+          },
+          "duplicate_recall_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              0.75
+            ],
+            "n": 4,
+            "rate": 0.25,
+            "wilson_95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "rate": 0.5,
+            "wilson_95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "history_tool_count_n": 10,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.666667,
+                "gold": 6,
+                "in_macro": false,
+                "precision": 0.555556,
+                "predicted": 9,
+                "recall": 0.833333
+              },
+              "docs": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 4,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "invalid_or_wontfix": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": null
+              },
+              "question": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.333333,
+                    0.888889
+                  ],
+                  "precision": [
+                    0.222222,
+                    0.888889
+                  ],
+                  "recall": [
+                    0.5,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "invalid_or_wontfix": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                },
+                "question": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.002494372,
+          "mean_cny_ceiling": 0.00481578,
+          "mean_history_tools": 5.3,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.002145,
+              0.002718
+            ],
+            "mean_cny_ceiling": [
+              0.00412,
+              0.005285
+            ],
+            "mean_history_tools": [
+              4.4,
+              6.0
+            ],
+            "mean_model_calls": [
+              5.4,
+              7.0
+            ],
+            "mean_seconds": [
+              19.36072,
+              34.924653
+            ]
+          },
+          "mean_model_calls": 6.3,
+          "mean_seconds": 26.83,
+          "mrr_at_5": 0.25,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.75
+          ],
+          "n": 10,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 10,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.02494372,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 3,
+            "issue_bootstrap_95": [
+              0.0,
+              0.6
+            ],
+            "n": 10,
+            "rate": 0.3,
+            "wilson_95": [
+              0.107791,
+              0.603222
+            ]
+          }
+        },
+        "B0": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 3,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.561497
+            ]
+          },
+          "duplicate_recall_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 4,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.489891
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.65762
+            ]
+          },
+          "history_tool_count_n": 10,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.461538,
+                "gold": 6,
+                "in_macro": false,
+                "precision": 0.428571,
+                "predicted": 7,
+                "recall": 0.5
+              },
+              "docs": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 4,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "invalid_or_wontfix": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 2,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.0,
+                    0.75
+                  ],
+                  "precision": [
+                    0.0,
+                    0.833333
+                  ],
+                  "recall": [
+                    0.0,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "invalid_or_wontfix": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.00044448,
+          "mean_cny_ceiling": 0.00044448,
+          "mean_history_tools": 0,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.000408,
+              0.000489
+            ],
+            "mean_cny_ceiling": [
+              0.000407,
+              0.00049
+            ],
+            "mean_history_tools": [
+              0.0,
+              0.0
+            ],
+            "mean_model_calls": [
+              1.0,
+              1.0
+            ],
+            "mean_seconds": [
+              3.301695,
+              4.2779
+            ]
+          },
+          "mean_model_calls": 1,
+          "mean_seconds": 3.772,
+          "mrr_at_5": 0,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 10,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 10,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0044448,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          }
+        },
+        "B1": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "n": 3,
+            "rate": 0.333333,
+            "wilson_95": [
+              0.061492,
+              0.79234
+            ]
+          },
+          "duplicate_recall_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              0.75
+            ],
+            "n": 4,
+            "rate": 0.25,
+            "wilson_95": [
+              0.045587,
+              0.699358
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.65762
+            ]
+          },
+          "history_tool_count_n": 10,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.571429,
+                "gold": 6,
+                "in_macro": false,
+                "precision": 0.5,
+                "predicted": 8,
+                "recall": 0.666667
+              },
+              "docs": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 4,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 2,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.181818,
+                    0.823529
+                  ],
+                  "precision": [
+                    0.142857,
+                    0.857143
+                  ],
+                  "recall": [
+                    0.25,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.0010624,
+          "mean_cny_ceiling": 0.0010624,
+          "mean_history_tools": 3,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.000999,
+              0.00113
+            ],
+            "mean_cny_ceiling": [
+              0.001,
+              0.001131
+            ],
+            "mean_history_tools": [
+              3.0,
+              3.0
+            ],
+            "mean_model_calls": [
+              1.0,
+              1.0
+            ],
+            "mean_seconds": [
+              16.981163,
+              24.91107
+            ]
+          },
+          "mean_model_calls": 1,
+          "mean_seconds": 21.019,
+          "mrr_at_5": 0.25,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.75
+          ],
+          "n": 10,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 10,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.010624,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 6,
+            "issue_bootstrap_95": [
+              0.3,
+              0.9
+            ],
+            "n": 10,
+            "rate": 0.6,
+            "wilson_95": [
+              0.312674,
+              0.83182
+            ]
+          }
+        },
+        "B2": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 3,
+            "issue_bootstrap_95": [
+              1.0,
+              1.0
+            ],
+            "n": 3,
+            "rate": 1,
+            "wilson_95": [
+              0.438503,
+              1.0
+            ]
+          },
+          "duplicate_recall_at_5": {
+            "hits": 2,
+            "issue_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "n": 4,
+            "rate": 0.5,
+            "wilson_95": [
+              0.150039,
+              0.849961
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.65762
+            ]
+          },
+          "history_tool_count_n": 10,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.666667,
+                "gold": 6,
+                "in_macro": false,
+                "precision": 0.555556,
+                "predicted": 9,
+                "recall": 0.833333
+              },
+              "docs": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 4,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.333333,
+                    0.888889
+                  ],
+                  "precision": [
+                    0.222222,
+                    0.888889
+                  ],
+                  "recall": [
+                    0.5,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.0,
+          "mean_cny_ceiling": 0.0,
+          "mean_history_tools": 1,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.0,
+              0.0
+            ],
+            "mean_cny_ceiling": [
+              0.0,
+              0.0
+            ],
+            "mean_history_tools": [
+              1.0,
+              1.0
+            ],
+            "mean_model_calls": [
+              0.0,
+              0.0
+            ],
+            "mean_seconds": [
+              0.8359,
+              2.1749
+            ]
+          },
+          "mean_model_calls": 0,
+          "mean_seconds": 1.341,
+          "mrr_at_5": 0.3,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.75
+          ],
+          "n": 10,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 10,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          }
+        }
+      }
+    },
+    "heldout_time": {
+      "agent_b1_cost_ratio": 2.6920128266864034,
+      "agent_minus_b1": {
+        "duplicate": {
+          "delta": -0.5,
+          "n": 2,
+          "paired_issue_bootstrap_95": [
+            -1.0,
+            0.0
+          ]
+        },
+        "files": {
+          "delta": 0.6,
+          "n": 10,
+          "paired_issue_bootstrap_95": [
+            0.3,
+            0.9
+          ]
+        }
+      },
+      "descriptive_only": {
+        "pydantic/pydantic": [
+          "label",
+          "duplicate",
+          "files"
+        ],
+        "vitejs/vite": [
+          "label",
+          "duplicate",
+          "files"
+        ]
+      },
+      "methods": {
+        "Agent": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 14,
+            "issue_bootstrap_95": [
+              0.8,
+              1.0
+            ],
+            "n": 15,
+            "rate": 0.933333,
+            "wilson_95": [
+              0.701835,
+              0.988133
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "duplicate_recall_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.65762
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 7,
+            "issue_bootstrap_95": [
+              0.4,
+              1.0
+            ],
+            "n": 10,
+            "rate": 0.7,
+            "wilson_95": [
+              0.396778,
+              0.892209
+            ]
+          },
+          "history_tool_count_n": 15,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.777778,
+                "gold": 8,
+                "in_macro": false,
+                "precision": 0.7,
+                "predicted": 10,
+                "recall": 0.875
+              },
+              "docs": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 2,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": 1.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": 1.0,
+                "predicted": 1,
+                "recall": 1.0
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.5,
+                    0.952381
+                  ],
+                  "precision": [
+                    0.4,
+                    1.0
+                  ],
+                  "recall": [
+                    0.6,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": [
+                    1.0,
+                    1.0
+                  ],
+                  "precision": [
+                    1.0,
+                    1.0
+                  ],
+                  "recall": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.00324804,
+          "mean_cny_ceiling": 0.00504687,
+          "mean_history_tools": 4.867,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.003079,
+              0.003454
+            ],
+            "mean_cny_ceiling": [
+              0.004834,
+              0.005253
+            ],
+            "mean_history_tools": [
+              4.533333,
+              5.133333
+            ],
+            "mean_model_calls": [
+              5.733333,
+              6.266667
+            ],
+            "mean_seconds": [
+              28.071657,
+              43.516703
+            ]
+          },
+          "mean_model_calls": 6,
+          "mean_seconds": 35.891,
+          "mrr_at_5": 0,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 15,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 15,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0487206,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 5,
+            "issue_bootstrap_95": [
+              0.133333,
+              0.6
+            ],
+            "n": 15,
+            "rate": 0.333333,
+            "wilson_95": [
+              0.151763,
+              0.582865
+            ]
+          }
+        },
+        "B0": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 15,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "duplicate_recall_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 2,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.65762
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 2,
+            "issue_bootstrap_95": [
+              0.0,
+              0.5
+            ],
+            "n": 10,
+            "rate": 0.2,
+            "wilson_95": [
+              0.056682,
+              0.509838
+            ]
+          },
+          "history_tool_count_n": 15,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.666667,
+                "gold": 8,
+                "in_macro": false,
+                "precision": 0.714286,
+                "predicted": 7,
+                "recall": 0.625
+              },
+              "docs": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 2,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 5,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.333333,
+                    0.888889
+                  ],
+                  "precision": [
+                    0.333333,
+                    1.0
+                  ],
+                  "recall": [
+                    0.25,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.00055912,
+          "mean_cny_ceiling": 0.00055912,
+          "mean_history_tools": 0,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.00052,
+              0.000594
+            ],
+            "mean_cny_ceiling": [
+              0.000519,
+              0.000593
+            ],
+            "mean_history_tools": [
+              0.0,
+              0.0
+            ],
+            "mean_model_calls": [
+              1.0,
+              1.0
+            ],
+            "mean_seconds": [
+              3.912463,
+              4.954068
+            ]
+          },
+          "mean_model_calls": 1,
+          "mean_seconds": 4.401,
+          "mrr_at_5": 0,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 15,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 15,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0083868,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 15,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.203883
+            ]
+          }
+        },
+        "B1": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 15,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "duplicate_recall_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "rate": 0.5,
+            "wilson_95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              0.3
+            ],
+            "n": 10,
+            "rate": 0.1,
+            "wilson_95": [
+              0.017876,
+              0.40415
+            ]
+          },
+          "history_tool_count_n": 15,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.571429,
+                "gold": 8,
+                "in_macro": false,
+                "precision": 0.666667,
+                "predicted": 6,
+                "recall": 0.5
+              },
+              "docs": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 2,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": 1.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": 1.0,
+                "predicted": 1,
+                "recall": 1.0
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 5,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.181818,
+                    0.823529
+                  ],
+                  "precision": [
+                    0.25,
+                    1.0
+                  ],
+                  "recall": [
+                    0.142857,
+                    0.857143
+                  ]
+                },
+                "docs": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": [
+                    1.0,
+                    1.0
+                  ],
+                  "precision": [
+                    1.0,
+                    1.0
+                  ],
+                  "recall": [
+                    1.0,
+                    1.0
+                  ]
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.001206547,
+          "mean_cny_ceiling": 0.00120655,
+          "mean_history_tools": 3,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.001164,
+              0.001241
+            ],
+            "mean_cny_ceiling": [
+              0.001163,
+              0.001241
+            ],
+            "mean_history_tools": [
+              3.0,
+              3.0
+            ],
+            "mean_model_calls": [
+              1.0,
+              1.0
+            ],
+            "mean_seconds": [
+              11.926932,
+              19.846917
+            ]
+          },
+          "mean_model_calls": 1,
+          "mean_seconds": 15.736,
+          "mrr_at_5": 0.5,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "n": 15,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 15,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0180982,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 7,
+            "issue_bootstrap_95": [
+              0.2,
+              0.733333
+            ],
+            "n": 15,
+            "rate": 0.466667,
+            "wilson_95": [
+              0.248095,
+              0.69883
+            ]
+          }
+        },
+        "B2": {
+          "above_wall_clock": 0,
+          "abstention_reasons": {},
+          "budget_exhausted": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 15,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.203883
+            ]
+          },
+          "duplicate_false_positive_rate": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "duplicate_recall_at_5": {
+            "hits": 1,
+            "issue_bootstrap_95": [
+              0.0,
+              1.0
+            ],
+            "n": 2,
+            "rate": 0.5,
+            "wilson_95": [
+              0.094531,
+              0.905469
+            ]
+          },
+          "file_hit_at_5": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 10,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.277533
+            ]
+          },
+          "history_tool_count_n": 15,
+          "label": {
+            "classes": {
+              "bug": {
+                "f1": 0.75,
+                "gold": 8,
+                "in_macro": false,
+                "precision": 0.75,
+                "predicted": 8,
+                "recall": 0.75
+              },
+              "docs": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "duplicate": {
+                "f1": 0.0,
+                "gold": 2,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": 0.0
+              },
+              "feature": {
+                "f1": 0.0,
+                "gold": 1,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 1,
+                "recall": 0.0
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "gold": 0,
+                "in_macro": false,
+                "precision": null,
+                "predicted": 0,
+                "recall": null
+              },
+              "question": {
+                "f1": 0.0,
+                "gold": 0,
+                "in_macro": false,
+                "precision": 0.0,
+                "predicted": 3,
+                "recall": null
+              }
+            },
+            "issue_bootstrap_95": {
+              "classes": {
+                "bug": {
+                  "f1": [
+                    0.428571,
+                    0.947368
+                  ],
+                  "precision": [
+                    0.4,
+                    1.0
+                  ],
+                  "recall": [
+                    0.428571,
+                    1.0
+                  ]
+                },
+                "docs": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "duplicate": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": null,
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "feature": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                "invalid_or_wontfix": {
+                  "f1": null,
+                  "precision": null,
+                  "recall": null
+                },
+                "question": {
+                  "f1": [
+                    0.0,
+                    0.0
+                  ],
+                  "precision": [
+                    0.0,
+                    0.0
+                  ],
+                  "recall": null
+                }
+              },
+              "macro_f1": null
+            },
+            "macro_f1": null
+          },
+          "mean_before_coupon_cny": 0.0,
+          "mean_cny_ceiling": 0.0,
+          "mean_history_tools": 1,
+          "mean_issue_bootstrap_95": {
+            "mean_before_coupon_cny": [
+              0.0,
+              0.0
+            ],
+            "mean_cny_ceiling": [
+              0.0,
+              0.0
+            ],
+            "mean_history_tools": [
+              1.0,
+              1.0
+            ],
+            "mean_model_calls": [
+              0.0,
+              0.0
+            ],
+            "mean_seconds": [
+              0.181267,
+              0.297867
+            ]
+          },
+          "mean_model_calls": 0,
+          "mean_seconds": 0.236,
+          "mrr_at_5": 0.5,
+          "mrr_issue_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "n": 15,
+          "needs_info_agreement": {
+            "hits": 0,
+            "n": 0,
+            "rate": null
+          },
+          "observed_time_n": 15,
+          "operational_abstentions": 0,
+          "optional_refs_trimmed": 0,
+          "total_before_coupon_cny": 0.0,
+          "unconfirmed_attempts": 0,
+          "unconfirmed_cny_ceiling": 0,
+          "ungrounded": {
+            "hits": 0,
+            "issue_bootstrap_95": [
+              0.0,
+              0.0
+            ],
+            "n": 15,
+            "rate": 0,
+            "wilson_95": [
+              0.0,
+              0.203883
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cross_label_threshold": {
+    "dev_lower_95": 0.469488,
+    "dev_macro_f1": 0.558971,
+    "minimum_dev_ratio": 0.839915,
+    "minimum_gold_per_class": 20
+  },
+  "cumulative_budget": {
+    "authorized_cap_cny": 20,
+    "components": {
+      "agent_calls": {
+        "before_coupon_cny": 4.15276636,
+        "confirmed_calls": 8558
+      },
+      "bailian_probes": {
+        "before_coupon_cny": 0.004711,
+        "confirmed_calls": 100
+      }
+    },
+    "confirmed_before_coupon_cny": 4.15747736,
+    "total_before_coupon_interval_cny": [
+      4.15747736,
+      4.21028776
+    ],
+    "uncached_reservation_upper_cny": 6.8006084,
+    "unconfirmed_attempts": 19,
+    "unconfirmed_cny_ceiling": 0.0528104
+  },
+  "included": {
+    "pydantic/pydantic": [
+      "pydantic/pydantic#14021",
+      "pydantic/pydantic#14041",
+      "pydantic/pydantic#14063",
+      "pydantic/pydantic#14232",
+      "pydantic/pydantic#14291",
+      "pydantic/pydantic#14310",
+      "pydantic/pydantic#14322"
+    ],
+    "python/mypy": [
+      "python/mypy#22229",
+      "python/mypy#22238",
+      "python/mypy#22259",
+      "python/mypy#22271",
+      "python/mypy#22284",
+      "python/mypy#22358",
+      "python/mypy#22398",
+      "python/mypy#22424",
+      "python/mypy#22511",
+      "python/mypy#22600"
+    ],
+    "vitejs/vite": [
+      "vitejs/vite#23860",
+      "vitejs/vite#23905",
+      "vitejs/vite#23918",
+      "vitejs/vite#23946",
+      "vitejs/vite#23958",
+      "vitejs/vite#23965",
+      "vitejs/vite#24019",
+      "vitejs/vite#24117"
+    ]
+  },
+  "independent_holdout_needs_info_rows": 0,
+  "model": "qwen3.7-flash-2026-07-15",
+  "observed_model_identity": {
+    "fingerprint": null,
+    "provider": "Alibaba Cloud Model Studio",
+    "region": "cn-beijing",
+    "snapshot": "qwen3.7-flash-2026-07-15"
+  },
+  "uncertainty": "Binary outcomes include Wilson and paired-issue-unit percentile bootstrap intervals. Means and class rates use 10000 issue resamples; undefined resampled denominators are omitted for class rates.",
+  "verification": {
+    "counts": {
+      "above_wall_clock": 0,
+      "checked_tool_blobs": 226,
+      "confirmed_model_calls": 203,
+      "optional_refs_trimmed": 0,
+      "outputs_with_optional_refs_trimmed": 0,
+      "predictions": 100,
+      "reused_pilot_predictions": 0,
+      "uncaptured_wall_time": 0
+    },
+    "methods": {
+      "Agent": 25,
+      "B0": 25,
+      "B1": 25,
+      "B2": 25
+    },
+    "passed": true,
+    "predictions_sha256": "ad5732400201306e5b46509f0ccc05f3d987bc0302c4fc8a21cc00a387c562a5",
+    "statuses": {
+      "completed": 100
+    }
+  }
+}

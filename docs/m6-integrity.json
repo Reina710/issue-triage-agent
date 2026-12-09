@@ -1,0 +1,44 @@
+{
+  "audited_groups": [
+    "heldout_repo",
+    "heldout_time"
+  ],
+  "audited_methods": [
+    "Agent",
+    "B0",
+    "B1",
+    "B2"
+  ],
+  "audited_predictions": 100,
+  "checks": [
+    "registration precedes opening",
+    "dev and time probes disjoint from formal memberships",
+    "per-task denominators and hits recomputed from the closed manifests",
+    "rare class exclusion checked for every method and cohort",
+    "all model receipts and pending fee ceilings independently reconciled",
+    "historical corpus and branch activity hashes match each locked formal run"
+  ],
+  "completed": true,
+  "historical_inputs": {
+    "pydantic/pydantic": {
+      "activity_sha256": "ddd71a4496259fe08ad91968078f18c2d688c31d133261b533526051011ea3c7",
+      "history_sha256": "89cc72adc06d7dc942dceb290eccc5af07ea696c0f884b7629ec20fd66c72208",
+      "indexed_issues": 5857
+    },
+    "python/mypy": {
+      "activity_sha256": "da0d3b797ccc5db461fe9f0a9eefa8618b1c35b09a27f1d470394d37225c47d7",
+      "history_sha256": "569a9fdb92a8c5adf28e16088269840dec47dc0293d50b66b67daf1329d20426",
+      "indexed_issues": 12279
+    },
+    "vitejs/vite": {
+      "activity_sha256": "4f459bb5f28efd0f94ae72c549833d806be4915b533d11cd5f62d7ecf989d7fe",
+      "history_sha256": "d58fb531038f2609b3bdd3cfbf1c2ebf171653f1b83945d0dcb32787936cbabf",
+      "indexed_issues": 8977
+    }
+  },
+  "opening_log_sha256": "2167b5ca6fb02261b2b0dd4a84e60100667aa7ce9485e8bb9b31cf423c15613f",
+  "preregistration_commit": "3f1c3847f0addf406613843d52c6a47e960b1d99",
+  "preregistration_sha256": "6ae1ffbda216ada1fa1fefe4a2943404698a37c1ad7242e40c3f0f3c012ae44a",
+  "results_sha256": "fcf0f1a5e39ff9e2838265cab738402b3d523f820ea1c63d475c6fded2dcdd88",
+  "single_open": true
+}
