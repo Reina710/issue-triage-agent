@@ -1,16 +1,18 @@
 """Run title-only contamination probes on the two designated probe manifests."""
 
 import argparse
+from contextlib import closing
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
 import re
 import sqlite3
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from m1_github import GitHub, ISSUE_TEXTS
-from model_identity import ModelChanged, verify_catalog, verify_response
+from model_identity import ModelChanged, verify_model_window, verify_response
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,14 +29,69 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def request(model, secret, endpoint, payload=None):
+def chat_endpoint(model):
+    base = model["base_url"]
+    workspace = os.environ.get("DASHSCOPE_WORKSPACE_ID")
+    if workspace:
+        if not re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", workspace):
+            raise ValueError("DASHSCOPE_WORKSPACE_ID must be the workspace ID, not a URL.")
+        base = f"https://{workspace}.{model['region']}.maas.aliyuncs.com/compatible-mode/v1"
+    return f"{base}/chat/completions"
+
+
+def complete(model, endpoint, secret, title):
+    payload = {
+        "model": model["api_model"], "temperature": model["temperature"],
+        "max_tokens": MAX_COMPLETION_TOKENS, "enable_thinking": model["enable_thinking"],
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": json.dumps(title, ensure_ascii=False)},
+        ],
+    }
     req = Request(
-        model["base_url"] + endpoint,
-        data=json.dumps(payload).encode() if payload else None,
+        endpoint, data=json.dumps(payload).encode(),
         headers={"Authorization": f"Bearer {secret}", "Content-Type": "application/json"},
     )
     with urlopen(req, timeout=75) as response:
         return json.load(response)
+
+
+def cost_ceiling(model, prompt_tokens, completion_tokens):
+    if (type(prompt_tokens) is not int or not 0 <= prompt_tokens <= model["max_input_tokens"]
+            or type(completion_tokens) is not int or not 0 <= completion_tokens <= MAX_COMPLETION_TOKENS):
+        raise ValueError("Unexpected probe token usage; keep the reservation for reconciliation.")
+    for tier in model["pricing_cny_per_million"]["tiers"]:
+        if prompt_tokens <= tier["max_prompt_tokens"]:
+            return (prompt_tokens * tier["uncached_input"] + completion_tokens * tier["output"]) / 1_000_000
+    raise ValueError("Missing Bailian price tier for the input length.")
+
+
+def reserve_probe(db, deployment, group, issue, ceiling, budget):
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute(
+            "SELECT state FROM bailian_probes WHERE deployment = ? AND group_name = ? AND issue = ?",
+            (deployment, group, issue),
+        ).fetchone()
+        if row and row[0] == "done":
+            return False
+        if db.execute(
+            "SELECT 1 FROM bailian_probes WHERE deployment = ? AND state != 'done' LIMIT 1",
+            (deployment,),
+        ).fetchone():
+            raise RuntimeError("A probe has unresolved usage or a changed model. Stop and check the ledger.")
+        spent = db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM bailian_probes").fetchone()[0]
+        # Prior versions stored calls in this table without provider/model identity.
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'contamination'").fetchone():
+            spent += db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM contamination").fetchone()[0]
+        if spent + ceiling > budget:
+            raise RuntimeError("The next reserved call would exceed IA_BUDGET_CNY.")
+        db.execute(
+            "INSERT INTO bailian_probes (deployment, group_name, issue, state, cny_ceiling) "
+            "VALUES (?, ?, ?, 'reserved', ?)", (deployment, group, issue, ceiling),
+        )
+        return True
 
 
 def score(response, row, source):
@@ -50,7 +107,7 @@ def score(response, row, source):
     phrase = " ".join(excerpt.casefold().split()) if isinstance(excerpt, str) else ""
     paths = fields.get("fix_paths")
     path_hit = isinstance(paths, list) and any(
-        path in (row["files_gold"] or []) for path in paths if isinstance(path, str)
+        path in (row.get("files_gold") or []) for path in paths if isinstance(path, str)
     )
     hits = {
         "number": type(fields.get("issue_number")) is int and row["number"] == fields["issue_number"],
@@ -65,7 +122,7 @@ def score(response, row, source):
 
 
 def read_probe_groups(folder):
-    digests = load(folder / "manifest-sha256.json")
+    digests = load(ROOT / "docs/m1-sha256.json")
 
     def verified(name):
         path = folder / "manifests" / f"{name}.json"
@@ -90,26 +147,34 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
     args = parser.parse_args()
-    secret = os.environ.get("DEEPSEEK_API_KEY")
+    secret = os.environ.get("DASHSCOPE_API_KEY")
     if not secret:
-        parser.error("Set DEEPSEEK_API_KEY in the environment for paid probe calls.")
+        parser.error("Set DASHSCOPE_API_KEY to a Beijing Model Studio API key for probe calls.")
     config = load(ROOT / "configs/experiment.json")
+    verify_model_window(config)
     model = config["model"]
+    endpoint = chat_endpoint(model)
+    deployment = f"{model['region']}/{model['api_model']}"
     folder = args.data_dir
     groups = read_probe_groups(folder)
+    probe_keys = set(groups["dev_probe"]) | set(groups["time_probe"])
     records = {}
-    for path in (folder / "records").glob("*.json"):
-        for row in load(path):
-            records[f"{row['repo']}#{row['number']}"] = row
+    record_files = ["dev", *(repo.replace("/", "_") for repo in config["repositories"]["main"])]
+    for name in record_files:
+        for row in load(folder / "records" / f"{name}.json"):
+            key = f"{row['repo']}#{row['number']}"
+            if key in probe_keys:
+                records[key] = row
     github = GitHub(folder / "github")
-    rates = model["pricing_cny_per_million_peak"]
     budget = config["budget"]["IA_BUDGET_CNY"]
-    with sqlite3.connect(folder / "model-ledger.sqlite") as db:
+    ceiling = cost_ceiling(model, model["max_input_tokens"], MAX_COMPLETION_TOKENS)
+    with closing(sqlite3.connect(folder / "model-ledger.sqlite")) as db:
         db.execute("""
-            CREATE TABLE IF NOT EXISTS contamination (
-                group_name TEXT, issue TEXT, state TEXT, cny_ceiling REAL, scores TEXT,
-                usage_json TEXT,
-                PRIMARY KEY(group_name, issue)
+            CREATE TABLE IF NOT EXISTS bailian_probes (
+                deployment TEXT NOT NULL, group_name TEXT NOT NULL, issue TEXT NOT NULL,
+                state TEXT NOT NULL, cny_ceiling REAL NOT NULL, scores TEXT,
+                usage_json TEXT, request_id TEXT,
+                PRIMARY KEY(deployment, group_name, issue)
             )
         """)
         for group, ids in groups.items():
@@ -121,65 +186,50 @@ def main():
                     issue = f"{row['repo']}#{row['number']}"
                     if not source or source["id"] != row["node_id"]:
                         raise RuntimeError("GitHub changed a designated probe issue.")
-                    done = db.execute(
-                        "SELECT state FROM contamination WHERE group_name = ? AND issue = ?",
-                        (group, issue),
-                    ).fetchone()
-                    if done and done[0] == "done":
+                    identity = (deployment, group, issue)
+                    if not reserve_probe(db, deployment, group, issue, ceiling, budget):
                         continue
-                    catalog = verify_catalog(model, request(model, secret, "/models"))
-                    ceiling = (catalog["context_window"] * rates["uncached_input"]
-                               + MAX_COMPLETION_TOKENS * rates["output"]) / 1_000_000
-                    db.execute("BEGIN IMMEDIATE")
-                    if db.execute("SELECT 1 FROM contamination WHERE state != 'done' LIMIT 1").fetchone():
-                        raise RuntimeError("A probe call has unresolved usage or backend identity. Stop.")
-                    spent = db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM contamination").fetchone()[0]
-                    if spent + ceiling > budget:
-                        raise RuntimeError("The next reserved call would exceed IA_BUDGET_CNY.")
-                    db.execute(
-                        "INSERT INTO contamination VALUES (?, ?, 'reserved', ?, NULL, NULL)",
-                        (group, issue, ceiling),
-                    )
-                    db.commit()
                     source["title"] = row["initial_title"] or source["title"]
-                    response = request(model, secret, "/chat/completions", {
-                        "model": model["api_model"], "temperature": model["temperature"],
-                        "max_tokens": MAX_COMPLETION_TOKENS, "thinking": {"type": model["thinking"]},
-                        "response_format": {"type": "json_object"},
-                        "messages": [
-                            {"role": "system", "content": SYSTEM_PROMPT},
-                            {"role": "user", "content": json.dumps(source["title"], ensure_ascii=False)},
-                        ],
-                    })
                     try:
-                        verify_response(model, response, folder / "deepseek-identity.json")
+                        response = complete(model, endpoint, secret, source["title"])
+                    except HTTPError as error:
+                        if error.code in (401, 403, 404, 429):
+                            db.execute(
+                                "DELETE FROM bailian_probes WHERE deployment = ? AND group_name = ? AND issue = ?",
+                                identity,
+                            )
+                            db.commit()
+                        raise
+                    try:
+                        verify_response(model, response, folder / "bailian-identity.json")
                     except ModelChanged:
                         db.execute(
-                            "UPDATE contamination SET state = 'model_changed' WHERE group_name = ? AND issue = ?",
-                            (group, issue),
+                            "UPDATE bailian_probes SET state = 'model_changed', request_id = ?, usage_json = ? "
+                            "WHERE deployment = ? AND group_name = ? AND issue = ?",
+                            (response.get("id"), json.dumps(response.get("usage")), *identity),
                         )
                         db.commit()
                         raise
                     usage = response["usage"]
-                    cost = (
-                        usage["completion_tokens"] * rates["output"]
-                        + usage["prompt_tokens"] * rates["uncached_input"]
-                    ) / 1_000_000
+                    cost = cost_ceiling(model, usage["prompt_tokens"], usage["completion_tokens"])
                     scores = json.dumps(score(response, row, source))
                     db.execute(
-                        "UPDATE contamination SET state = 'done', cny_ceiling = ?, scores = ?, usage_json = ? "
-                        "WHERE group_name = ? AND issue = ?",
-                        (cost, scores, json.dumps(usage), group, issue),
+                        "UPDATE bailian_probes SET state = 'done', cny_ceiling = ?, scores = ?, "
+                        "usage_json = ?, request_id = ? WHERE deployment = ? AND group_name = ? AND issue = ?",
+                        (cost, scores, json.dumps(usage), response.get("id"), *identity),
                     )
                     db.commit()
         report = {}
         for group in groups:
-            scores = [json.loads(row[0]) for row in db.execute(
-                "SELECT scores FROM contamination WHERE group_name = ? AND state = 'done'", (group,)
-            )]
+            calls = db.execute(
+                "SELECT scores, cny_ceiling FROM bailian_probes "
+                "WHERE deployment = ? AND group_name = ? AND state = 'done'", (deployment, group)
+            ).fetchall()
+            scores = [json.loads(row[0]) for row in calls]
             report[group] = {
                 "n": len(scores), "any_hit_rate": sum(s["any"] for s in scores) / len(scores) if scores else None,
                 "hits": {k: sum(s[k] for s in scores) for k in ("number", "body", "files")},
+                "before_coupon_cny_ceiling": round(sum(row[1] for row in calls), 8),
             }
         print(json.dumps(report, indent=2))
 

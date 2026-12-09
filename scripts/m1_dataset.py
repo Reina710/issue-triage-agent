@@ -10,6 +10,7 @@ from pathlib import Path
 
 from m1_github import GitHub, ISSUE_TEXTS, write_json
 from m1_gold import derive
+from model_identity import verify_model_window
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -172,6 +173,7 @@ def main():
     if output == ROOT or ROOT in output.parents and ".local" not in output.relative_to(ROOT).parts:
         parser.error("Repository outputs must be under .local; use an external path for private data.")
     config = json.loads((ROOT / "configs/experiment.json").read_text(encoding="utf-8"))
+    verify_model_window(config)
     map_config = json.loads((ROOT / "configs/label_map/selected.json").read_text(encoding="utf-8"))
     settings = {**config["data"], "labels": map_config["labels"]}
     main_repos = config["repositories"]["main"]

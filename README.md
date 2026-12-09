@@ -17,6 +17,14 @@ python scripts/m1_dataset.py --mode availability
 python scripts/m1_dataset.py --mode build
 ```
 
+污染探测使用阿里云百炼华北 2（北京）的按量推理接口，固定千问快照 `qwen3.7-flash-2026-07-15`。在本机配置北京地域的 `DASHSCOPE_API_KEY` 后，使用同一套 GitHub 凭据执行以下命令。使用业务空间专属域名时，可同时设置 `DASHSCOPE_WORKSPACE_ID`。 [百炼 API Key](https://help.aliyun.com/zh/model-studio/get-api-key) · [北京接入域名](https://help.aliyun.com/zh/model-studio/beijing-access-information)
+
+```bash
+python scripts/m1_probe.py --data-dir .local/m1
+```
+
+项目按券前刊例价控制 300 元总预算。账号实际抵扣金额取决于券的适用商品、付费方式及有效期，以阿里云账单为准。 [百炼账单与抵扣说明](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
+
 ## M0 复核
 
 - [技术规范](docs/spec.md)

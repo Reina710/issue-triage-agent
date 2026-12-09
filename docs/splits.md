@@ -2,10 +2,10 @@
 
 ## 模型和时间窗
 
-[实验配置](../configs/experiment.json)锁定目标版本 DeepSeek-V4.1-Flash-1017，发布日期为 2026-10-17。官方 API 的 `deepseek-flash` 为滚动别名。模型运行前须由 `GET /models` 明确确认版本，首条响应锁定 `system_fingerprint`。元数据无法核实版本、响应缺少指纹、响应模型或指纹变更时终止该实验，保留费用和异常记录。指纹只能检测供应商公开可见的配置变化。 [DeepSeek 发布公告](https://api-docs.deepseek.com/news/news261017/) · [Chat Completions API](https://api-docs.deepseek.com/api/create-chat-completion/)
+百炼北京于 2026-07-21 上架千问 3.7 Flash 的 7 月 15 日快照。`released_on` 记录公开上架日。每次请求指定完整 ID `qwen3.7-flash-2026-07-15`，每条响应在计入评测前核对 ID。不一致即停止。百炼兼容接口目前通常返回空指纹，快照 ID 是可核验的版本标识。如果供应端开始返回指纹或已记录指纹发生变化，程序也会中止。供应商未披露的同 ID 后端变动无法独立检测。 [实验配置](../configs/experiment.json) · [阿里云上架记录](https://help.aliyun.com/zh/model-studio/newly-released-models) · [兼容接口说明](https://help.aliyun.com/zh/model-studio/qwen-api-via-openai-chat-completions/)
 
 - **dev** 使用 Pydantic 和 Vite 中 2026-01-01 00:00 UTC 起创建并在 2026-10-18 00:00 UTC 前关闭的 Issue。
-- **时间留出**使用两个主仓库中 2026-10-18 00:00 UTC 起创建、于 2026-12-09 02:00 UTC 前关闭的 Issue。发布日期整天保守排除。
+- **时间留出**使用两个主仓库中 2026-10-18 00:00 UTC 起创建、于 2026-12-09 02:00 UTC 前关闭的 Issue。这个已封存的窗口晚于千问快照的公开上架日。迁移时按原清单核验 SHA-256，沿用原有的开发样本、时间探测样本和留出样本，避免把开发者已接触的 Issue 转作留出。
 - **跨仓库留出**使用 mypy 的相同时间窗。仅数据构建程序读取必要时间线与关联证据，开发评测和标注使用 dev。留出正文在允许正式评测后才按需读取。
 - 从时间窗口中按种子的确定性哈希顺序预留 50 条探测样本，正常情况下两个主仓库各 25 条。三类时间留出子集排除这 50 条。在 dev 独立选 50 条探测样本。探测模型只见初始标题，按准确编号、正文逐字片段和修复文件路径分别计命中。
 - dev 随机选 100 条给作者盲标。另预选不重叠的 30 条 M3 成本试跑和 200 条消融。同一份清单哈希用 UTF-8、LF 的实际序列化字节计算 SHA-256。

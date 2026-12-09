@@ -1,6 +1,6 @@
 # M1 数据报告
 
-以 2026-12-09 10:00（北京时间）为冻结时刻。目标模型为 DeepSeek-V4.1-Flash-1017，发布时间 2026-10-17。三个仓库的窗口从 2026-10-18 00:00 UTC 开始。采集通过 GitHub GraphQL 分页枚举，关闭总数由 GitHub Search API 交叉核对。 [模型公告](https://api-docs.deepseek.com/news/news261017/)
+以 2026-12-09 10:00（北京时间）为冻结时刻。目标模型为百炼北京 `qwen3.7-flash-2026-07-15`，于 2026-07-21 公开上架。三个仓库的留出窗口从 2026-10-18 00:00 UTC 开始，满足晚于模型发布的要求。迁移时按已提交的 SHA-256 核对了八份清单和 100 条作者盲标的 Issue 编号。统计来自 GitHub GraphQL，关闭总数由 GitHub Search API 交叉核对。 [阿里云模型公告](https://help.aliyun.com/zh/model-studio/newly-released-models)
 
 ## 留出子集可用量
 
@@ -40,10 +40,10 @@
 python scripts/m1_audit_score.py reviewed.csv --data-dir .local/m1
 ```
 
-污染探测只使用固定的 50 条 dev 和 50 条时间探测样本。当前环境没有 `DEEPSEEK_API_KEY`，且尚未实测 `GET /models` 是否明确返回锁定的 1017 版本，所以没有模型可复述率、模型账单或标签噪声结果。配置中的 300 元为总上限。M3 完成后才运行固定的 30 条成本试跑。
+污染探测使用固定的 50 条 dev 和 50 条时间探测样本。按千问快照的公开上架日核对，dev 探测样本中 37 条创建于上架日前，13 条创建于上架日后。50 条独立时间探测样本全部创建于上架日后。解读两组可复述率时，dev 代表原开发集的混合时段。当前待配置 `DASHSCOPE_API_KEY`，模型费用为 0 元，可复述率待实测，一致率和 κ 待作者完成盲标后计算。
 
-在环境变量中配置 `DEEPSEEK_API_KEY` 和 GitHub 凭据后，可运行 `python scripts/m1_probe.py --data-dir .local/m1`。探测费用按官方高峰价核算上界，调用结果和账本留在本地。M3 的 30 条试跑另用实际计费记录核对。
+配置北京地域的 `DASHSCOPE_API_KEY` 和 GitHub 凭据后，运行 `python scripts/m1_probe.py --data-dir .local/m1`。程序按单次输入 token 总量选择北京刊例价阶梯，用实际返回的输入和输出 token 核算券前费用上界。历史费用也计入 300 元总预算。优惠券抵扣和实际现金支出以账号账单为准。M3 的 30 条试跑单独报告每条实际成本。 [模型定价](https://help.aliyun.com/zh/model-studio/qwen3-7-flash) · [账单与优惠券](https://help.aliyun.com/zh/model-studio/bill-query-and-cost-management)
 
 ## 验证
 
-Python 3.12 本地单元测试覆盖关单时间差、关单后的标签、重复标记撤销、分层、模型指纹和污染探测评分，共 6 项通过。实跑还核对了样本量、清单 SHA-256、分区交集、标注表和报告算术。
+Python 3.12 的 12 项本地测试通过。数据用例覆盖关闭事件、标签、重复、分层与评分。百炼用例通过模拟响应检查请求格式、快照漂移中止、阶梯计费、旧账本费用续算和鉴权失败后重试。冻结数据另外核对了清单 SHA-256、分区交集、标注表和报告算术。

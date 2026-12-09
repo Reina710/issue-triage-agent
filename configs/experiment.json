@@ -4,18 +4,22 @@
     "heldout_repo": "python/mypy"
   },
   "model": {
-    "provider": "DeepSeek",
-    "base_url": "https://api.deepseek.com",
-    "api_model": "deepseek-flash",
-    "expected_release": "DeepSeek-V4.1-Flash-1017",
-    "released_on": "2026-10-17",
-    "release_source": "https://api-docs.deepseek.com/news/news261017/",
+    "provider": "Alibaba Cloud Model Studio",
+    "region": "cn-beijing",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "api_model": "qwen3.7-flash-2026-07-15",
+    "released_on": "2026-07-21",
+    "release_source": "https://help.aliyun.com/zh/model-studio/newly-released-models",
     "temperature": 0,
-    "thinking": "disabled",
-    "pricing_cny_per_million_peak": {
-      "uncached_input": 2,
-      "output": 8,
-      "source": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+    "enable_thinking": false,
+    "max_input_tokens": 991808,
+    "pricing_cny_per_million": {
+      "tiers": [
+        {"max_prompt_tokens": 32000, "uncached_input": 0.2, "output": 0.8},
+        {"max_prompt_tokens": 256000, "uncached_input": 0.6, "output": 2.4},
+        {"max_prompt_tokens": 1000000, "uncached_input": 1.2, "output": 4.8}
+      ],
+      "source": "https://help.aliyun.com/zh/model-studio/qwen3-7-flash",
       "checked_on": "2026-12-09"
     }
   },

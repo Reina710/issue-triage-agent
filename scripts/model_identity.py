@@ -1,28 +1,36 @@
-"""Fail closed when DeepSeek's serving alias or backend identity changes."""
+"""Check the dated Bailian snapshot and the identity visible to callers."""
 
+from datetime import date, datetime, timezone
 import json
 from pathlib import Path
+import re
 
 
 class ModelChanged(RuntimeError):
     pass
 
 
-def verify_catalog(model, catalog):
-    expected = model["expected_release"]
-    entry = next((entry for entry in catalog["data"] if entry["id"] == model["api_model"]), {})
-    if entry.get("name") != expected:
-        raise ModelChanged(f"Expected {expected!r}; provider advertised {entry.get('name')!r}. Stop.")
-    return entry
+def verify_model_window(config):
+    model = config["model"]
+    match = re.fullmatch(r"qwen[\w.-]*-(\d{4}-\d{2}-\d{2})", model["api_model"])
+    if not match:
+        raise ModelChanged("Bailian experiments require a dated Qwen snapshot ID.")
+    release = date.fromisoformat(model["released_on"])
+    if date.fromisoformat(match[1]) > release:
+        raise ValueError("The snapshot date is later than its public release.")
+    heldout_from = datetime.fromisoformat(config["data"]["heldout_from"]).astimezone(timezone.utc)
+    if heldout_from.date() <= release:
+        raise ValueError("The frozen holdout must start after the model's entire release day.")
 
 
 def verify_response(model, response, lock_path):
-    alias = response.get("model")
-    fingerprint = response.get("system_fingerprint")
-    if alias != model["api_model"] or not fingerprint:
-        raise ModelChanged("Missing response fingerprint or unexpected response model. Stop.")
+    observed = response.get("model")
+    if observed != model["api_model"]:
+        raise ModelChanged(f"Expected {model['api_model']!r}, received {observed!r}. Stop.")
+    # Bailian can return null or an empty string for an unexposed fingerprint.
     observation = {
-        "alias": alias, "release": model["expected_release"], "fingerprint": fingerprint,
+        "provider": model["provider"], "region": model["region"], "snapshot": observed,
+        "fingerprint": response.get("system_fingerprint") or None,
     }
     lock_path = Path(lock_path)
     lock_path.parent.mkdir(parents=True, exist_ok=True)
@@ -31,4 +39,4 @@ def verify_response(model, response, lock_path):
             handle.write(json.dumps(observation, sort_keys=True) + "\n")
     except FileExistsError:
         if json.loads(lock_path.read_text(encoding="utf-8")) != observation:
-            raise ModelChanged("DeepSeek backend fingerprint or model changed. Stop.")
+            raise ModelChanged("The recorded Bailian snapshot or observable backend fingerprint changed. Stop.")

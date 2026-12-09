@@ -12,7 +12,7 @@ from m1_audit_score import agreement
 from m1_dataset import task_split, time_probe
 from m1_gold import derive
 from m1_probe import score
-from model_identity import ModelChanged, verify_catalog, verify_response
+from model_identity import ModelChanged, verify_response
 
 
 CONFIG = json.loads((ROOT / "configs/experiment.json").read_text(encoding="utf-8"))
@@ -98,16 +98,16 @@ class SplitsTests(unittest.TestCase):
 class IdentityAndScoreTests(unittest.TestCase):
     def test_backend_fingerprint_changes_stop_the_next_result(self):
         model = CONFIG["model"]
-        alias = model["api_model"]
+        snapshot = model["api_model"]
         with TemporaryDirectory() as directory:
             lock = Path(directory) / "identity.json"
-            response = {"model": alias, "system_fingerprint": "a"}
+            response = {"model": snapshot, "system_fingerprint": "a"}
             verify_response(model, response, lock)
             verify_response(model, response, lock)
             with self.assertRaises(ModelChanged):
                 verify_response(model, {**response, "system_fingerprint": "b"}, lock)
             with self.assertRaises(ModelChanged):
-                verify_catalog(model, {"data": [{"id": alias, "name": "new version"}]})
+                verify_response(model, {**response, "model": "qwen3.7-flash"}, lock)
 
     def test_incomplete_human_label_pairs_and_probe_title_echo(self):
         self.assertEqual(0.5, agreement([("a", "a"), ("a", "b")])["agreement"])
