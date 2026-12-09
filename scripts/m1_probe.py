@@ -4,10 +4,13 @@ import argparse
 from contextlib import closing
 from hashlib import sha256
 import json
+from math import sqrt
 import os
 from pathlib import Path
+from random import Random
 import re
 import sqlite3
+from statistics import NormalDist, quantiles
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -138,25 +141,83 @@ def read_probe_groups(folder):
         for pair in tasks["duplicate"]:
             reserved.update(number for number in pair.values() if number)
     groups = {name: verified(name) for name in ("dev_probe", "time_probe")}
+    all_ids = [issue for ids in groups.values() for issue in ids]
+    if len(all_ids) != len(set(all_ids)) or not all(groups.values()):
+        raise ValueError("Probe groups must be nonempty and contain distinct issues across both manifests.")
     if any(set(ids) & reserved for ids in groups.values()):
         raise ValueError("A probe manifest overlaps a heldout task.")
     return groups
 
 
+def hit_rate_intervals(outcomes, seed):
+    n = len(outcomes)
+    rate = sum(outcomes) / n
+    z = NormalDist().inv_cdf(0.975)
+    denominator = 1 + z**2 / n
+    center = (rate + z**2 / (2 * n)) / denominator
+    radius = z * sqrt(rate * (1 - rate) / n + z**2 / (4 * n**2)) / denominator
+    rng = Random(seed)
+    samples = [sum(rng.choices(outcomes, k=n)) / n for _ in range(10_000)]
+    cutoffs = quantiles(samples, n=40, method="inclusive")
+    return {
+        "wilson_95": [round(max(0.0, center - radius), 6), round(min(1.0, center + radius), 6)],
+        "issue_bootstrap_95": [round(cutoffs[0], 6), round(cutoffs[-1], 6)],
+    }
+
+
+def summarize_probes(db, groups, deployment, seed):
+    calls = db.execute(
+        "SELECT group_name, issue, state, scores, usage_json, cny_ceiling FROM bailian_probes WHERE deployment = ?",
+        (deployment,),
+    ).fetchall()
+    expected = {(group, issue) for group, ids in groups.items() for issue in ids}
+    if {(group, issue) for group, issue, *_ in calls} != expected or any(row[2] != "done" for row in calls):
+        raise ValueError("The ledger does not contain exactly the completed frozen probes for this deployment.")
+    by_issue = {
+        (group, issue): (json.loads(scores), json.loads(usage), cost)
+        for group, issue, _, scores, usage, cost in calls
+    }
+    report = {}
+    for group, ids in groups.items():
+        scores, usages, costs = zip(*(by_issue[group, issue] for issue in ids))
+        outcomes = [score["any"] for score in scores]
+        report[group] = {
+            "n": len(ids), "any_hits": sum(outcomes), "any_hit_rate": sum(outcomes) / len(ids),
+            **hit_rate_intervals(outcomes, f"{seed}:{group}"),
+            "hits": {key: sum(score[key] for score in scores) for key in ("number", "body", "files")},
+            "prompt_tokens": sum(usage["prompt_tokens"] for usage in usages),
+            "completion_tokens": sum(usage["completion_tokens"] for usage in usages),
+            "before_coupon_cny_ceiling": round(sum(costs), 8),
+        }
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, required=True)
+    parser.add_argument("--report-only", action="store_true", help="Verify and summarize completed local calls offline.")
     args = parser.parse_args()
     secret = os.environ.get("DASHSCOPE_API_KEY")
-    if not secret:
+    if not args.report_only and not secret:
         parser.error("Set DASHSCOPE_API_KEY to a Beijing Model Studio API key for probe calls.")
     config = load(ROOT / "configs/experiment.json")
     verify_model_window(config)
     model = config["model"]
-    endpoint = chat_endpoint(model)
     deployment = f"{model['region']}/{model['api_model']}"
     folder = args.data_dir
     groups = read_probe_groups(folder)
+    seed = config["data"]["seed"]
+    if args.report_only:
+        identity = load(folder / "bailian-identity.json")
+        if (identity["provider"], identity["region"], identity["snapshot"]) != (
+            model["provider"], model["region"], model["api_model"],
+        ):
+            raise ModelChanged("The recorded deployment differs from the configured model.")
+        uri = (folder / "model-ledger.sqlite").resolve().as_uri() + "?mode=ro"
+        with closing(sqlite3.connect(uri, uri=True)) as db:
+            print(json.dumps(summarize_probes(db, groups, deployment, seed), indent=2))
+        return
+    endpoint = chat_endpoint(model)
     probe_keys = set(groups["dev_probe"]) | set(groups["time_probe"])
     records = {}
     record_files = ["dev", *(repo.replace("/", "_") for repo in config["repositories"]["main"])]
@@ -219,19 +280,7 @@ def main():
                         (cost, scores, json.dumps(usage), response.get("id"), *identity),
                     )
                     db.commit()
-        report = {}
-        for group in groups:
-            calls = db.execute(
-                "SELECT scores, cny_ceiling FROM bailian_probes "
-                "WHERE deployment = ? AND group_name = ? AND state = 'done'", (deployment, group)
-            ).fetchall()
-            scores = [json.loads(row[0]) for row in calls]
-            report[group] = {
-                "n": len(scores), "any_hit_rate": sum(s["any"] for s in scores) / len(scores) if scores else None,
-                "hits": {k: sum(s[k] for s in scores) for k in ("number", "body", "files")},
-                "before_coupon_cny_ceiling": round(sum(row[1] for row in calls), 8),
-            }
-        print(json.dumps(report, indent=2))
+        print(json.dumps(summarize_probes(db, groups, deployment, seed), indent=2))
 
 
 if __name__ == "__main__":

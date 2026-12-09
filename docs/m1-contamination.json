@@ -1,0 +1,44 @@
+{
+  "dev_probe": {
+    "n": 50,
+    "any_hits": 2,
+    "any_hit_rate": 0.04,
+    "wilson_95": [
+      0.011039,
+      0.134601
+    ],
+    "issue_bootstrap_95": [
+      0.0,
+      0.1
+    ],
+    "hits": {
+      "number": 0,
+      "body": 0,
+      "files": 2
+    },
+    "prompt_tokens": 5304,
+    "completion_tokens": 1576,
+    "before_coupon_cny_ceiling": 0.0023216
+  },
+  "time_probe": {
+    "n": 50,
+    "any_hits": 0,
+    "any_hit_rate": 0.0,
+    "wilson_95": [
+      0.0,
+      0.071348
+    ],
+    "issue_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "hits": {
+      "number": 0,
+      "body": 0,
+      "files": 0
+    },
+    "prompt_tokens": 5403,
+    "completion_tokens": 1636,
+    "before_coupon_cny_ceiling": 0.0023894
+  }
+}

@@ -161,3 +161,35 @@ class ProbeRunTests(unittest.TestCase):
             self.run_probes(error)
         self.assertEqual(0, self.db.execute("SELECT COUNT(*) FROM bailian_probes").fetchone()[0])
         self.assertEqual(2, self.run_probes(self.reply)[1])
+
+    def read_offline_report(self):
+        with (
+            patch.object(m1_probe, "ROOT", self.root),
+            patch.dict(os.environ, {}, clear=True),
+            patch.object(m1_probe, "GitHub", side_effect=AssertionError("unexpected GitHub access")),
+            patch.object(m1_probe, "complete", side_effect=AssertionError("unexpected model call")),
+            patch.object(sys, "argv", ["probe", "--data-dir", str(self.data), "--report-only"]),
+            contextlib.redirect_stdout(io.StringIO()) as output,
+        ):
+            m1_probe.main()
+            return json.loads(output.getvalue())
+
+    def test_offline_report_reproduces_usage_and_retains_uncertainty_for_zero_hits(self):
+        report, _ = self.run_probes(self.reply)
+        self.assertEqual(self.read_offline_report(), report)
+        for result in report.values():
+            self.assertEqual((result["prompt_tokens"], result["completion_tokens"]), (100, 8))
+            self.assertEqual(result["any_hits"], 0)
+            self.assertEqual(result["issue_bootstrap_95"], [0, 0])
+            self.assertGreater(result["wilson_95"][1], 0)
+
+    def test_offline_report_refuses_incomplete_calls_or_a_different_snapshot(self):
+        self.run_probes(self.reply)
+        with self.db:
+            self.db.execute("UPDATE bailian_probes SET state = 'reserved' WHERE group_name = 'time_probe'")
+        with self.assertRaisesRegex(ValueError, "completed frozen probes"):
+            self.read_offline_report()
+        lock = self.data / "bailian-identity.json"
+        lock.write_text(json.dumps({**json.loads(lock.read_text()), "snapshot": "different"}))
+        with self.assertRaises(ModelChanged):
+            self.read_offline_report()
