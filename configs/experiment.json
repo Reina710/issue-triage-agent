@@ -38,6 +38,14 @@
     "dev_probe": 50,
     "time_probe": 50
   },
+  "runner": {
+    "max_steps": 8,
+    "token_budget": 32768,
+    "wall_seconds": 120,
+    "response_tokens": 700,
+    "finish_seconds": 12,
+    "finish_reserve_tokens": 6500
+  },
   "budget": {
     "IA_BUDGET_CNY": 300,
     "post_m3_pilot_issues": 30

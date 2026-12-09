@@ -88,6 +88,10 @@ def reserve_probe(db, deployment, group, issue, ceiling, budget):
         # Prior versions stored calls in this table without provider/model identity.
         if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'contamination'").fetchone():
             spent += db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM contamination").fetchone()[0]
+        if db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'agent_calls'").fetchone():
+            if db.execute("SELECT 1 FROM agent_calls WHERE state!='done' LIMIT 1").fetchone():
+                raise RuntimeError("An agent call requires accounting or identity reconciliation.")
+            spent += db.execute("SELECT COALESCE(SUM(cny_ceiling), 0) FROM agent_calls").fetchone()[0]
         if spent + ceiling > budget:
             raise RuntimeError("The next reserved call would exceed IA_BUDGET_CNY.")
         db.execute(
