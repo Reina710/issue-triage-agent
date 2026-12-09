@@ -13,7 +13,7 @@ from m1_probe import load
 from m3_bailian import ledger_total
 from pilot_billing import measured_cny
 from study_engine import MAIN, ROOT
-from study_report import bill, metrics, paired, read_result, task_hit
+from study_report import bill, label_table, metrics, paired, read_result, task_hit
 
 
 DOMAINS = {"heldout_time": "时间留出", "heldout_repo": "跨仓库留出"}
@@ -91,7 +91,7 @@ def summarize(folder, keys, rows, method, config, labels, db):
     observations = {
         "mean_before_coupon_cny": [bill(db, config["model"], r) for r in runs],
         "mean_cny_ceiling": [r["cny_ceiling"] for r in runs],
-        "mean_seconds": [r["elapsed_seconds"] for r in runs],
+        "mean_seconds": [r["elapsed_seconds"] for r in runs if r["elapsed_seconds"] is not None],
         "mean_model_calls": [r.get("rounds", len(r.get("trace", []))) for r in runs],
         "mean_history_tools": [
             len(r["tools"])
@@ -303,7 +303,7 @@ def write_markdown(path, data):
         for meth, m in dom[g]["methods"].items():
             if m["n"]:
                 lines.append(
-                    f"| {name} | {meth} | {m['n']} | {fmt(m['label']['macro_f1'])} | {rate(m['duplicate_recall_at_5'])} | {fmt(m['mrr_at_5'])} | {rate(m['duplicate_false_positive_rate'])} | {rate(m['file_hit_at_5'])} | {m['mean_before_coupon_cny']:.6f} | {m['mean_seconds']:.2f} |"
+                    f"| {name} | {meth} | {m['n']} | {fmt(m['label']['macro_f1'])} | {rate(m['duplicate_recall_at_5'])} | {fmt(m['mrr_at_5'])} | {rate(m['duplicate_false_positive_rate'])} | {rate(m['file_hit_at_5'])} | {m['mean_before_coupon_cny']:.6f} | {fmt(m['mean_seconds'], 2)} |"
                 )
     lines += [
         "",
@@ -351,6 +351,9 @@ def write_markdown(path, data):
     if zeros:
         lines += ["这些轨迹未提供足够证据判定以下现象：" + "、".join(zeros) + "。", ""]
     acc = data["cumulative_budget"]
+    lines += ["## 逐类标签", ""]
+    for group, name in DOMAINS.items():
+        lines += [f"### {name}", "", *label_table(dom[group]["methods"]), ""]
     low, high = acc["total_before_coupon_interval_cny"]
     lines += [
         "## 样本和费用核验",

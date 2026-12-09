@@ -21,6 +21,7 @@ from m1_probe import load
 from m3_agent import conservative
 from m3_pilot import checksum
 from study_transport import StudyBailian
+from study_io import stable_io
 
 
 class TinyEncoder:
@@ -99,6 +100,8 @@ class OfflineFormalMeasurement(TestCase):
                 paths[repo] = (hist, activity, base / "no-mirror")
             write_json(m1 / "manifests/heldout_time.json", {r: sets[r] for r in mains})
             write_json(m1 / "manifests/heldout_repo.json", sets[cross])
+            write_json(m1 / "manifests/time_probe.json", [f"{mains[0]}#{n}" for n in range(100, 150)])
+            write_json(m1 / "manifests/dev.json", [])
             with closing(sqlite3.connect(m1 / "model-ledger.sqlite")) as db:
                 db.execute("create table bailian_probes (state text,usage_json text,cny_ceiling real)")
             reg = {
@@ -137,6 +140,7 @@ class OfflineFormalMeasurement(TestCase):
 
             folder = base / "formal"
             with (
+                stable_io(),
                 patch.object(final_eval, "ROOT", public),
                 patch.object(m6_report, "ROOT", public),
                 patch.object(final_eval, "Encoder", TinyEncoder),

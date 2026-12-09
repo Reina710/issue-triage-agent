@@ -8,7 +8,15 @@ import shutil
 import subprocess
 from threading import Event
 
-from heldout_protocol import log_event, mask_row, open_session, task_sets, validate_prereg, session_guard
+from heldout_protocol import (
+    log_event,
+    mask_row,
+    open_session,
+    task_sets,
+    validate_prereg,
+    session_guard,
+    verify_membership,
+)
 from m1_github import BRANCH_TIP, GitHub, write_json
 from m1_probe import load
 from m2_collect import DETAILS, IDS, branch_activity, build, history
@@ -17,6 +25,7 @@ from m2_search import IssueIndex
 from m2_snapshot import Snapshots
 from m2_tools import Repository
 from study_transport import StudyBailian
+from study_io import stable_io
 from m3_pilot import checksum
 from study_engine import MAIN, ROOT, StudyClient, run_jobs, study_lock
 
@@ -108,7 +117,7 @@ def main():
     if not (secret and (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))):
         p.error("Set the read-only GitHub and Beijing inference credentials before opening.")
     prereg, digest = validate_prereg(a.m1_dir)
-    with session_guard(folder):
+    with session_guard(folder), stable_io():
         evaluate(a, folder, secret, prereg, digest)
 
 
@@ -121,6 +130,9 @@ def evaluate(a, folder, secret, prereg, digest):
     time_groups = load(a.m1_dir / "manifests/heldout_time.json")
     cross = config["repositories"]["heldout_repo"]
     groups = {**time_groups, cross: load(a.m1_dir / "manifests/heldout_repo.json")}
+    verify_membership(
+        groups, load(a.m1_dir / "manifests/time_probe.json"), load(a.m1_dir / "manifests/dev.json")
+    )
     github = GitHub(folder / "data/github")
     encoder = Encoder(a.m2_dir / "bge")
     model = StudyBailian(config, a.m1_dir, secret)

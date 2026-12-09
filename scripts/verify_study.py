@@ -13,7 +13,7 @@ from m1_github import write_json
 from m3_agent import FINISH_VALIDATOR, check_finish, evidence_from
 from m5_dev_study import allowed_partitions
 from study_engine import ABLATIONS, MAIN, ROOT
-from study_report import bill, read_result
+from study_report import at_deadline, bill
 
 
 def verify_runs(folder, assignments, rows, m1, config, retest=None):
@@ -29,8 +29,10 @@ def verify_runs(folder, assignments, rows, m1, config, retest=None):
                 raise ValueError(f"Unexpected prediction membership for {method}.")
             for key in keys:
                 name = method + "/" + key.replace("/", "_") + ".json"
-                prediction_set.update(name.encode() + b"\0" + sha256((folder / name).read_bytes()).digest())
-                r = read_result(folder, method, key)
+                data = (folder / name).read_bytes()
+                prediction_set.update(name.encode() + b"\0" + sha256(data).digest())
+                raw = json.loads(data)
+                r = at_deadline(raw, config["runner"]["wall_seconds"])
                 suffix = f"/{method}/{key}"
                 if not r["study_run"].endswith(suffix) or (
                     not r.get("reused_pilot") and r["study_run"] != r["billed_run"]
@@ -41,7 +43,7 @@ def verify_runs(folder, assignments, rows, m1, config, retest=None):
                     raise ValueError("Unexpected pilot reuse.")
                 if r.get("reused_pilot"):
                     original = load(retest / "results" / (key.replace("/", "_") + ".json"))
-                    if any(r.get(k) != v for k, v in original.items()):
+                    if any(raw.get(k) != v for k, v in original.items()):
                         raise ValueError("Reused pilot prediction changed.")
                 replay = (retest if r.get("reused_pilot") else folder) / "replay/objects"
                 as_of = rows[key]["created_at"]
@@ -72,10 +74,10 @@ def verify_runs(folder, assignments, rows, m1, config, retest=None):
                     if "result_sha256" not in action:
                         continue
                     digest = action["result_sha256"]
-                    raw = (replay / digest).read_bytes()
-                    if sha256(raw).hexdigest() != digest:
+                    evidence_bytes = (replay / digest).read_bytes()
+                    if sha256(evidence_bytes).hexdigest() != digest:
                         raise ValueError("Replay evidence failed its content hash.")
-                    blob = json.loads(raw)
+                    blob = json.loads(evidence_bytes)
                     if blob.get("ok") and (
                         blob.get("repo") != key.split("#")[0] or blob.get("as_of") != as_of
                     ):
@@ -84,13 +86,15 @@ def verify_runs(folder, assignments, rows, m1, config, retest=None):
                     counts["checked_tool_blobs"] += 1
                 if method != "B0":
                     _, _, removed = check_finish(answer, refs, as_of)
-                    if removed:
+                    _, _, original_removed = check_finish({"as_of": as_of, **raw["answer"]}, refs, as_of)
+                    if removed or original_removed:
                         raise ValueError("An output cites evidence outside its own historical trace.")
                 statuses[r.get("case_status", "completed")] += 1
                 counts["predictions"] += 1
                 counts["confirmed_model_calls"] += r.get("rounds", len(trace))
                 counts["reused_pilot_predictions"] += bool(r.get("reused_pilot"))
-                counts["above_wall_clock"] += r["elapsed_seconds"] > config["runner"]["wall_seconds"]
+                counts["above_wall_clock"] += bool(r.get("after_deadline"))
+                counts["uncaptured_wall_time"] += r["elapsed_seconds"] is None
     return {
         "passed": True,
         "predictions_sha256": prediction_set.hexdigest(),

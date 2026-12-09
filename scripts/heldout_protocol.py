@@ -40,7 +40,7 @@ def validate_prereg(m1):
     for name, digest in prereg["eval_code_sha256"].items():
         if checksum(ROOT / "scripts" / name) != digest:
             raise ValueError("The evaluation code changed after preregistration.")
-    for name in ("heldout_time", "heldout_repo"):
+    for name in ("heldout_time", "heldout_repo", "time_probe", "dev"):
         if checksum(m1 / "manifests" / f"{name}.json") != prereg["manifests"][name]:
             raise ValueError("An unopened holdout has a different checksum.")
     for repo, digest in prereg["scoring_record_sha256"].items():
@@ -120,6 +120,25 @@ def task_sets(task):
         "positive": {p["positive"] for p in task["duplicate"]},
         "negative": {p["negative"] for p in task["duplicate"] if p.get("negative")},
     }
+
+
+def verify_membership(groups, probes, dev):
+    if len(probes) != 50 or len(set(probes)) != 50:
+        raise ValueError("The separate time probe must contain exactly fifty unique issues.")
+    excluded = set(probes) | set(dev)
+    for repo, task in groups.items():
+        sets = task_sets(task)
+        if sets["positive"] & sets["negative"] or len(sets["positive"]) != len(task["duplicate"]):
+            raise ValueError("Duplicate positives and matched negatives must be distinct.")
+        if len(sets["negative"]) != sum(bool(p.get("negative")) for p in task["duplicate"]) or any(
+            len(sets[name]) != len(task[name]) for name in ("label", "files")
+        ):
+            raise ValueError("Repeated entries in a task-specific holdout.")
+        ids = set.union(*sets.values())
+        if ids & excluded or any(
+            key.rpartition("#")[0] != repo or not key.rpartition("#")[2].isdigit() for key in ids
+        ):
+            raise ValueError("A heldout issue overlaps development, probes, or another repository.")
 
 
 def mask_row(key, row, groups):

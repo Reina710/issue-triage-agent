@@ -30,7 +30,9 @@ def interval(values, seed):
         return None
     rng = Random(seed)
     cuts = quantiles(
-        [sum(rng.choices(values, k=len(values))) / len(values) for _ in range(10_000)], n=40, method="inclusive"
+        [sum(rng.choices(values, k=len(values))) / len(values) for _ in range(10_000)],
+        n=40,
+        method="inclusive",
     )
     return [round(cuts[0], 6), round(cuts[-1], 6)]
 
@@ -75,6 +77,7 @@ def score(pairs, labels, min_support, seed, human=None):
             macro.append(f1)
     reciprocal = [1 / r if r else 0 for r in ranks]
     results = [result for _, _, result in pairs]
+    times = [r["elapsed_seconds"] for r in results if r["elapsed_seconds"] is not None]
     return {
         "n": len(results),
         "label": {"macro_f1": round(mean(macro), 6) if macro else None, "classes": classes},
@@ -85,7 +88,8 @@ def score(pairs, labels, min_support, seed, human=None):
         "file_hit_at_5": binary(paths, seed + ":files"),
         "needs_info_agreement": binary(needs, seed + ":needs"),
         "mean_cny_ceiling": round(mean(r["cny_ceiling"] for r in results), 8),
-        "mean_seconds": round(mean(r["elapsed_seconds"] for r in results), 3),
+        "mean_seconds": round(mean(times), 3) if times else None,
+        "observed_time_n": len(times),
         "mean_model_calls": round(mean(r.get("rounds", len(r.get("trace", []))) for r in results), 3),
         "budget_exhausted": binary([r["budget_exhausted"] for r in results], seed + ":budget"),
         "ungrounded": binary([r["ungrounded"] > 0 for r in results], seed + ":ungrounded"),

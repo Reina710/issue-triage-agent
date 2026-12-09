@@ -14,7 +14,7 @@ from m1_probe import load
 from m3_pilot import checksum
 from m5_dev_study import allowed_partitions
 from study_engine import ABLATIONS, MAIN, ROOT, source_hashes
-from study_report import macro_lower, metrics, paired
+from study_report import label_table, macro_lower, metrics, paired
 
 
 def human_audit(path, m1):
@@ -44,7 +44,7 @@ def row_line(name, m):
         f"| {name} | {m['n']} | {value(m['label']['macro_f1'])} | {value(m['duplicate_recall_at_5']['rate'])} | "
         f"{value(m['mrr_at_5'])} | {value(m['duplicate_false_positive_rate']['rate'])} | "
         f"{value(m['file_hit_at_5']['rate'])} | {m['mean_before_coupon_cny']:.6f} | "
-        f"{m['mean_seconds']:.2f} | {m['budget_exhausted']['hits']}/{m['n']} |"
+        f"{value(m['mean_seconds'], 2)} | {m['budget_exhausted']['hits']}/{m['n']} |"
     )
 
 
@@ -102,6 +102,12 @@ def main():
         "ablation_minus_agent": ablation_pairs,
         "independent_author_rows": len(human),
         "verified_predictions_sha256": verification["predictions_sha256"],
+        "host_io_history": [
+            json.loads(line)
+            for line in (a.study_dir / "io-history.jsonl").read_text(encoding="utf8").splitlines()
+        ]
+        if (a.study_dir / "io-history.jsonl").is_file()
+        else [],
     }
     result = a.out_dir / "m5-dev-results.json"
     write_json(result, data)
@@ -118,6 +124,9 @@ def main():
         "verify_study.py",
         "m1_github.py",
         "pilot_billing.py",
+        "study_io.py",
+        "measured_study.py",
+        "reconcile_study.py",
     )
     prereg = {
         "registered_at_utc": datetime.now(timezone.utc).isoformat(),
@@ -170,6 +179,8 @@ def main():
         "cost": "Report measured cache-adjusted pre-coupon CNY, uncached ceiling, and Agent/B1 cost ratio.",
         "failure_analysis": "Up to 30 Agent-worse-than-B1 cases on applicable labels, positive top-5 recall or rank, matched-negative false positives, or file hits. Report all if fewer, otherwise sample with the frozen seed.",
         "transport": "Unacknowledged calls keep their full fee ceiling and are never credited with a model response. During the formal and development studies they use the scored maintainer-review fallback. Include the operational abstention count.",
+        "wall_time": "Across every method, only answers available within the registered wall_seconds are scored. A later result uses the same conservative review output, retains its actual elapsed time and fees, and is counted as an operational abstention.",
+        "censored_timing": "If the worker process stopped before its elapsed time was saved, omit only that duration from means and intervals. Keep all charges and the conservative scored outcome.",
         "attrition": "If an issue's initial title or body cannot be reconstructed at its frozen creation time, exclude it from all applicable methods and publish the reason.",
         "missing_human": "Report unavailable for needs_info agreement when independent audit is absent.",
         "corpus": "Only histories strictly earlier than each query. Reconstruct the evaluation-time corpus after logging the holdout opening. Reuse the two frozen dev history files with their hashes from the dev contract.",
@@ -184,6 +195,8 @@ def main():
             raise ValueError("Existing preregistration differs. Preserve its history.")
     else:
         write_json(path, prereg)
+    b1_price = full["B1"]["mean_before_coupon_cny"]
+    relative_price = value(full["Agent"]["mean_before_coupon_cny"] / b1_price if b1_price else None, 2)
     lines = [
         "# M5 开发集结果",
         "",
@@ -192,10 +205,14 @@ def main():
         f"{full['B1']['duplicate_recall_at_5']['hits']}/{full['B1']['duplicate_recall_at_5']['n']}，文件命中分别为 "
         f"{full['Agent']['file_hit_at_5']['hits']}/{full['Agent']['file_hit_at_5']['n']} 和 "
         f"{full['B1']['file_hit_at_5']['hits']}/{full['B1']['file_hit_at_5']['n']}。"
-        f"Agent 平均券前费用为 B1 的 {full['Agent']['mean_before_coupon_cny'] / full['B1']['mean_before_coupon_cny']:.2f} 倍。",
+        f"Agent 相对 B1 的平均券前费用倍数为 {relative_price}。",
         "",
         *HEADER,
         *[row_line(k, v) for k, v in full.items()],
+        "",
+        "## 逐类标签",
+        "",
+        *label_table(full),
         "",
         "## 200 条配对消融",
         "",
@@ -205,7 +222,7 @@ def main():
         "重复误报率以可用阴性为分母，文件命中率以有已知修复源文件的样本为分母。单条费用已计入隐式缓存折扣，券后现金金额以账号账单为准。",
         "",
         f"共核验 {verification['counts']['predictions']} 份输出与 {verification['counts']['checked_tool_blobs']} 份工具返回。"
-        f"其中 {verification['statuses'].get('transport_abstention', 0)} 份因推理连接中断使用了转人工的默认答案，按该答案计分。 [开发集核验](m5-verification.json)",
+        f"其中 {verification['statuses'].get('transport_abstention', 0)} 份推理连接中断，另有 {verification['statuses'].get('wall_abstention', 0)} 份超过 120 秒才返回。这些输出均按转人工的默认答案计分，费用和实际耗时保留。 [开发集核验](m5-verification.json)",
         "",
         f"作者独立审计纳入 {len(human)} 条。置信区间、逐类结果、证据剔除、工具轮数和配对差值见机器可读报告。 "
         "[完整结果](m5-dev-results.json) · [正式留出预注册](preregistration.json)",

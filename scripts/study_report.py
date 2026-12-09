@@ -2,16 +2,41 @@
 
 import json
 from collections import Counter
+from functools import cache
+from pathlib import Path
 from random import Random
 from statistics import mean, quantiles
 
 from dev_metrics import interval, score
 from m1_probe import load
+from m3_agent import conservative
 from pilot_billing import measured_cny, unconfirmed
 
 
+@cache
+def deadline():
+    return load(Path(__file__).resolve().parents[1] / "configs/experiment.json")["runner"]["wall_seconds"]
+
+
+def at_deadline(result, seconds):
+    if result["elapsed_seconds"] is None:
+        if result.get("case_status") != "transport_abstention" or result["answer"] != conservative():
+            raise ValueError("Only an interrupted, conservatively scored case may lack timing.")
+        return result
+    if result["elapsed_seconds"] <= seconds:
+        return result
+    return {
+        **result,
+        "answer": conservative(),
+        "budget_exhausted": True,
+        "after_deadline": True,
+        "case_status": result.get("case_status", "wall_abstention"),
+    }
+
+
 def read_result(folder, method, key):
-    return load(folder / method / (key.replace("/", "_") + ".json"))
+    raw = load(folder / method / (key.replace("/", "_") + ".json"))
+    return at_deadline(raw, deadline())
 
 
 def bill(db, model, result):
@@ -37,9 +62,11 @@ def metrics(folder, method, keys, rows, config, labels, db, human=None):
     unknown = [unconfirmed(db, r["billed_run"]) for _, _, r in pairs]
     summary["unconfirmed_attempts"] = sum(x[0] for x in unknown)
     summary["unconfirmed_cny_ceiling"] = round(sum(x[1] for x in unknown), 9)
-    summary["operational_abstentions"] = sum(
-        r.get("case_status") == "transport_abstention" for _, _, r in pairs
+    summary["abstention_reasons"] = dict(
+        Counter(r["case_status"] for _, _, r in pairs if r.get("case_status"))
     )
+    summary["operational_abstentions"] = sum(summary["abstention_reasons"].values())
+    summary["above_wall_clock"] = sum(bool(r.get("after_deadline")) for _, _, r in pairs)
     history_counts = [
         len(r["tools"])
         if "tools" in r
@@ -50,6 +77,21 @@ def metrics(folder, method, keys, rows, config, labels, db, human=None):
     summary["history_tool_count_n"] = len(history_counts)
     summary["mean_history_tools"] = round(mean(history_counts), 3) if history_counts else None
     return summary
+
+
+def label_table(methods):
+    if not methods["Agent"]["n"]:
+        return []
+    names = list(methods)
+    lines = [
+        "| 类别 | gold 数 | 进入 macro-F1 | " + " | ".join(n + " F1" for n in names) + " |",
+        "| --- | ---: | --- | " + " | ".join("---:" for _ in names) + " |",
+    ]
+    for label, ref in methods["Agent"]["label"]["classes"].items():
+        values = [methods[n]["label"]["classes"][label]["f1"] for n in names]
+        rendered = " | ".join("—" if v is None else f"{v:.3f}" for v in values)
+        lines.append(f"| {label} | {ref['gold']} | {'是' if ref['in_macro'] else '否'} | {rendered} |")
+    return lines
 
 
 def task_hit(row, prediction, task):

@@ -1,18 +1,96 @@
 import json
 from pathlib import Path
 import sys
+import subprocess
 from tempfile import TemporaryDirectory
 from unittest import TestCase
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from heldout_protocol import mask_row, open_session, session_guard, task_sets
+import heldout_protocol
+from m1_github import write_json
+from m3_pilot import checksum
 from m6_report import class_intervals, failure, frontier
 from m3_agent import conservative
+from study_report import at_deadline
 
 
 class SealedStudy(TestCase):
+    def test_committed_protocol_and_unopened_input_hashes(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp) / "project"
+            data = Path(temp) / "private"
+            config = {
+                "model": {"api_model": "local"},
+                "runner": {"wall_seconds": 120},
+                "budget": {"IA_BUDGET_CNY": 20},
+            }
+            write_json(root / "configs/experiment.json", config)
+            for name in (
+                "configs/label_map/selected.json",
+                "docs/m5-dev-results.json",
+                "docs/m5-verification.json",
+            ):
+                write_json(root / name, {})
+            code = root / "scripts/test_core.py"
+            code.parent.mkdir()
+            code.write_bytes(b"def measure(): return 1\n")
+            code_hash = {"test_core.py": checksum(code)}
+
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+
+            git("init", "-q")
+            git("config", "core.autocrlf", "false")
+            git("config", "user.name", "Fixture")
+            git("config", "user.email", "fixture@example.invalid")
+            git("add", ".")
+            git("commit", "-qm", "Synthetic source")
+            manifests = {}
+            for name in ("heldout_repo", "heldout_time", "time_probe", "dev"):
+                file = data / "manifests" / (name + ".json")
+                write_json(file, [])
+                manifests[name] = checksum(file)
+            reg = {
+                "source_commit": git("rev-parse", "HEAD").decode().strip(),
+                "model": config["model"],
+                "runner": config["runner"],
+                "budget_cny": 20,
+                "runner_and_retrieval_hashes": code_hash,
+                "eval_code_sha256": code_hash,
+                "label_map_sha256": checksum(root / "configs/label_map/selected.json"),
+                "dev_result_sha256": checksum(root / "docs/m5-dev-results.json"),
+                "dev_verification_sha256": checksum(root / "docs/m5-verification.json"),
+                "scoring_record_sha256": {},
+                "manifests": manifests,
+            }
+            file = root / "docs/preregistration.json"
+            write_json(file, reg)
+            git("add", "docs/preregistration.json")
+            git("commit", "-qm", "Register")
+            with (
+                patch.object(heldout_protocol, "ROOT", root),
+                patch.object(heldout_protocol, "source_hashes", return_value=code_hash),
+            ):
+                self.assertEqual(heldout_protocol.validate_prereg(data), (reg, checksum(file)))
+                write_json(data / "manifests/heldout_repo.json", ["unexpected"])
+                with self.assertRaisesRegex(ValueError, "checksum"):
+                    heldout_protocol.validate_prereg(data)
+                write_json(file, {})
+                with self.assertRaisesRegex(ValueError, "committed unchanged"):
+                    heldout_protocol.validate_prereg(data)
+
+    def test_late_credit_is_removed_without_rewriting_the_metered_run(self):
+        raw = {"answer": {**conservative(), "label": "bug"}, "elapsed_seconds": 120.01, "cny_ceiling": 0.001}
+        self.assertEqual(at_deadline(raw, 120)["case_status"], "wall_abstention")
+        self.assertEqual(at_deadline(raw, 120)["answer"], conservative())
+        self.assertEqual(at_deadline(raw, 120)["cny_ceiling"], 0.001)
+        self.assertEqual(raw["answer"]["label"], "bug")
+        self.assertEqual(at_deadline(dict(raw, elapsed_seconds=120), 120)["answer"]["label"], "bug")
+
     def test_single_open_and_documented_resume(self):
         with TemporaryDirectory() as tmp:
             folder = Path(tmp)
