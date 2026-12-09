@@ -1,0 +1,153 @@
+{
+  "attrition": "If an issue's initial title or body cannot be reconstructed at its frozen creation time, exclude it from all applicable methods and publish the reason.",
+  "budget_cny": 20,
+  "censored_timing": "If the worker process stopped before its elapsed time was saved, omit only that duration from means and intervals. Keep all charges and the conservative scored outcome.",
+  "corpus": "Only histories strictly earlier than each query. Reconstruct the evaluation-time corpus after logging the holdout opening. Reuse the two frozen dev history files with their hashes from the dev contract.",
+  "cost": "Report measured cache-adjusted pre-coupon CNY, uncached ceiling, and Agent/B1 cost ratio.",
+  "cross_label": {
+    "dev_lower_95": 0.469488,
+    "dev_macro_f1": 0.558971,
+    "minimum_dev_ratio": 0.839915,
+    "minimum_gold_per_class": 20
+  },
+  "descriptive_only": {
+    "pydantic/pydantic": [
+      "label",
+      "duplicate",
+      "files"
+    ],
+    "python/mypy": [
+      "label",
+      "duplicate",
+      "files",
+      "repo_size"
+    ],
+    "vitejs/vite": [
+      "label",
+      "duplicate",
+      "files"
+    ]
+  },
+  "dev_result_sha256": "cce009b0e23c1591fa0732c7e6edd62b8df9db1065a6223f6ac2ff25cd209479",
+  "dev_verification_sha256": "d5dfd9862ab6f1b3c0c16df2eb3d8b840040d3a06ce14c050668bd39d3f15f7d",
+  "eval_code_sha256": {
+    "delivery.py": "cc095eda5642ea5263bbb6ff8c8c297fa13456ea3f40a1eaf5f8f15a976c40cc",
+    "dev_metrics.py": "691b8cebe4840c6e38b7c097d1ef9947354b0cea01763df5cdb92a6e0cceaa9d",
+    "final_eval.py": "3a99cd11bfe815be994564dac1861422131bde2969782f3b7c2509d33703e080",
+    "github_transport.py": "9992aa279e1c02812095072d4442d4dc0bf64555ea6e97c6b4ba7ccec9fc6a64",
+    "heldout_protocol.py": "67e495114426b026e87e657fd113772e1ce132d7a65462916e26d6ebd569286d",
+    "m1_github.py": "ab76e481d1e1fdd3e437031f611940e195e6869117fc85e50c33a5959246c55d",
+    "m6_report.py": "82298375337f1dda9c9b4fe39c6e6dbd58c97a50ba98bc2340be24204d83ddae",
+    "measured_study.py": "8e882cafba789c496d80fcbc63d25ab8a429d19c4b3ca5bcc42fefff5d87d75d",
+    "pilot_billing.py": "a4e89cb35c7862e1a3b4905589275770928be3667e5c89df5604e1ea87388d94",
+    "reconcile_study.py": "0a5b89d31f1b60a32abf4bbe3be7eae774f267c00cdd1e876d415703c5392e07",
+    "study_io.py": "8b5bcef9eed2ba73d93417ed086c99b95d1d8bc7e2ac4c721151d8511a6341d4",
+    "study_report.py": "491b5089f72c819fc02b996e7f396fecd999a7b9644d85ffc3b0f72311bd1a7f",
+    "verify_study.py": "7c0f30b94beaed0462af1af1813080555eda2f404d69996522ce3a16b20b63e5"
+  },
+  "evidence_delivery": "If merging grounded references exceeds the final schema's 16-item limit, keep all candidate references first and fill remaining places from the original grounded references in order. Verify all raw references. Preserve all candidate predictions, labels and costs.",
+  "failure_analysis": "Up to 30 Agent-worse-than-B1 cases on applicable labels, positive top-5 recall or rank, matched-negative false positives, or file hits. Report all if fewer, otherwise sample with the frozen seed.",
+  "label_map_sha256": "72607e57c8f790f93924e66e2c2c241de6f18b10a00c605ccb504b4338a5d7e5",
+  "manifests": {
+    "dev": "5fee1bdfb86fea4d7a935f199482cb8751dc424009f4864fb238138fa11de85b",
+    "dev_ablation": "1ce9255065d3f428b2f1df97aeda035939338172c4f6e417ba3e9e184c304887",
+    "dev_author_audit": "5d3ab2d5ca43715c55c4b7c4971ecf6393852dde6cd93d02dabdb3f537bbe5c7",
+    "dev_pilot": "a0fe793fc29f6cfe6a752a8f0b4adf922aa56f13c524c79367004afba1021e42",
+    "dev_probe": "9840994441d5c25e6d1a4dab869398fa87d2959b87f375005b333e5c96d0658c",
+    "heldout_repo": "5bf8e14f1b021d1ae369dfda23e54e180336a6eabef7a83f520948e17f81bd17",
+    "heldout_time": "6badf64103c38d1bf3a382a79c142dbfe46a8eac99dc89b59ed199e033155f58",
+    "time_probe": "00feabe63106bbe4b993da781d614555735fb4f70f2f0848bda742dd5d558e5c"
+  },
+  "minima": {
+    "duplicate_min": 40,
+    "file_min": 100,
+    "heldout_repo_min_unique": 200,
+    "label_min": 150,
+    "macro_f1_min_gold": 20
+  },
+  "missing_human": "Report unavailable for needs_info agreement when independent audit is absent.",
+  "model": {
+    "api_model": "qwen3.7-flash-2026-07-15",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "enable_thinking": false,
+    "max_input_tokens": 991808,
+    "pricing_cny_per_million": {
+      "checked_on": "2026-12-09",
+      "source": "https://help.aliyun.com/zh/model-studio/qwen3-7-flash",
+      "tiers": [
+        {
+          "max_prompt_tokens": 32000,
+          "output": 0.8,
+          "uncached_input": 0.2
+        },
+        {
+          "max_prompt_tokens": 256000,
+          "output": 2.4,
+          "uncached_input": 0.6
+        },
+        {
+          "max_prompt_tokens": 1000000,
+          "output": 4.8,
+          "uncached_input": 1.2
+        }
+      ]
+    },
+    "provider": "Alibaba Cloud Model Studio",
+    "region": "cn-beijing",
+    "release_source": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+    "released_on": "2026-07-21",
+    "temperature": 0
+  },
+  "primary": {
+    "endpoints": [
+      "duplicate recall@5",
+      "file top-5 hit rate"
+    ],
+    "method": "Agent",
+    "pairing": "Same issue, 10000 resamples with replacement, percentile interval.",
+    "pass": "For each eligible endpoint, paired issue-bootstrap 95% lower bound > 0.",
+    "reference": "B1"
+  },
+  "registered_at_utc": "2026-12-09T08:55:59.460937+00:00",
+  "reruns": "Keep the same execution and cached calls on interruption. Log the resume reason. Never replace a completed holdout measurement.",
+  "runner": {
+    "finish_reserve_tokens": 6500,
+    "finish_seconds": 12,
+    "max_steps": 8,
+    "response_tokens": 700,
+    "token_budget": 32768,
+    "wall_seconds": 120
+  },
+  "runner_and_retrieval_hashes": {
+    "m1_gold.py": "a3936e71e5d34ff0a11d763f439f1efd312638cd9ed755c3b1230f89baee3249",
+    "m1_probe.py": "d11890da794157e90b241dfe6ae7c4fdca4e643b76dc7646063503bb3227a192",
+    "m2_benchmark.py": "829bd71cbc647603c3fb63fe3f446e64f88c0b120b63823f4e793b13c3d722c4",
+    "m2_collect.py": "9b3f95290e7880e56b20775141cd8b37e2ed18ac1f7f2957a5264bba2ec21e52",
+    "m2_embeddings.py": "a4ee34d79fdd005d2cfe02a568e3a07c97c81c8796b3abc2b0c156b6c42d0635",
+    "m2_search.py": "9d757f754c8f5f8cb7ba8ee26e433aaa47826750dcc1a697da3abb77759d224a",
+    "m2_snapshot.py": "841f2c72768f2f47cfba56f148d69a988ef1c7ca61010387c939b2ab14bb4f9a",
+    "m2_tools.py": "4cbbe99f146417e5368537cdfb2cbe9858a203bdd65b4b135de17ba00c113aec",
+    "m3_agent.py": "84cb71a110dc2b0dfcff7b953cbc5491440e99de1210e7cd1f20ddacbdce6beb",
+    "m3_bailian.py": "88d718204aa100c4792dd935e7d1f534ff0ec60c1c0c76d413cbb6cc947d2285",
+    "m3_pilot.py": "d3ec727951d0c9a12fa05379f10f7d45958a858f9a11bb55ad30ee7489260291",
+    "m4_baselines.py": "7a241cb7c14b9f4289223c0a1586f3ee32bc1bd6056557341fada92fccc12862",
+    "model_identity.py": "98640b30740469213fc83d52464c1c87949b510dea48445211f9095c9eb95949",
+    "pilot_compat.py": "67df07fd2494d467cb857ed401bff07a8361f0e3fb0c43290db084505842f12f",
+    "study_engine.py": "dfed3bb68c3cb44a25942e04f569d9630a23928f39f0cf57d7a54199d8e87715",
+    "study_transport.py": "5b55317a40693195e370075a4224a3231fba9f73205316ac6254b057452e5df7",
+    "transport_accounting.py": "aef570e011e99253d85c401378e066ef5a606d1e09e9bf6c7bfe7e46a5f862b3"
+  },
+  "scoring_record_sha256": {
+    "pydantic/pydantic": "e580ce925ba8583274184227b11b3919d928853a4ce7183efac4662e83b9b58d",
+    "python/mypy": "b32466dfe7a02c7a373a8693f0da7290a0e49d49f3352b98f578daaaf4b1c5ae",
+    "vitejs/vite": "22e14746857886f551288c694a36369d099c61d01224ec857de42934c95bc822"
+  },
+  "seed_history_sha256": {
+    "pydantic/pydantic": "236e9e02b1c125260ae68430654255e03adaebfd80e0e06a8eb896506b2d67de",
+    "vitejs/vite": "ed6da8fcddee143cc7a465a12ce8f8733677114879a1542a98d36b1a8c17a921"
+  },
+  "severity": "Confirmatory only for subsets meeting frozen sample requirements. Other subsets are descriptive.",
+  "source_commit": "1065cd1b9f4fa9145d747d3d9fca79c8931f7377",
+  "transport": "Unacknowledged calls keep their full fee ceiling and are never credited with a model response. During the formal and development studies they use the scored maintainer-review fallback. Include the operational abstention count.",
+  "wall_time": "Across every method, only answers available within the registered wall_seconds are scored. A later result uses the same conservative review output, retains its actual elapsed time and fees, and is counted as an operational abstention."
+}

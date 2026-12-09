@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "above_wall_clock": 19,
+    "checked_tool_blobs": 7840,
+    "confirmed_model_calls": 8227,
+    "optional_refs_trimmed": 6,
+    "outputs_with_optional_refs_trimmed": 3,
+    "predictions": 2688,
+    "reused_pilot_predictions": 30,
+    "uncaptured_wall_time": 4
+  },
+  "methods": {
+    "Agent": 472,
+    "B0": 472,
+    "B1": 472,
+    "B2": 472,
+    "no_code": 200,
+    "no_self_check": 200,
+    "steps12": 200,
+    "steps4": 200
+  },
+  "passed": true,
+  "predictions_sha256": "adce7e48192aa649277d1d3beb1ecb1440e574cb62ab3d318f81eccbe8b0a358",
+  "source_contract": "ae2f958127389d64156e88306008dc21b16763d5d5fdf4924074a3b7a150a113",
+  "statuses": {
+    "completed": 2661,
+    "transport_abstention": 18,
+    "wall_abstention": 9
+  }
+}

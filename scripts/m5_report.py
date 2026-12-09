@@ -65,7 +65,7 @@ def row_line(name, m):
 
 
 HEADER = [
-    "| 方法 | 样本数 | macro-F1 | 重复 Recall@5 | MRR@5 | 重复误报率 | 文件命中率 | 平均券前元 | 平均秒 | 预算收尾 |",
+    "| 方法 | 样本数 | macro-F1 | 重复 Recall@5 | MRR@5 | 重复误报率 | 文件命中率 | 平均券前元 | 平均秒 | 达到运行上限 |",
     "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
 ]
 
@@ -257,11 +257,11 @@ def main():
         *HEADER,
         *[row_line(k, v) for k, v in variants.items()],
         "",
-        "重复误报率以可用阴性为分母，文件命中率以有已知修复源文件的样本为分母。单条费用已计入隐式缓存折扣，券后现金金额以账号账单为准。",
+        "重复误报率以可用阴性为分母，文件命中率以有已知修复源文件的样本为分母。运行上限包括 token、轮数与时间限制。单条费用已计入隐式缓存折扣，券后现金金额以账号账单为准。",
         "",
         f"共核验 {verification['counts']['predictions']} 份输出与 {verification['counts']['checked_tool_blobs']} 份工具返回。"
         f"{verification['counts']['outputs_with_optional_refs_trimmed']} 份结果合并引用后超出协议上限，交付时裁去 {verification['counts']['optional_refs_trimmed']} 个可选引用并保留所有候选证据。"
-        f"其中 {verification['statuses'].get('transport_abstention', 0)} 份推理连接中断，另有 {verification['statuses'].get('wall_abstention', 0)} 份超过 120 秒才返回。这些输出均按转人工的默认答案计分，费用和实际耗时保留。 [开发集核验](m5-verification.json)",
+        f"另有 {verification['statuses'].get('transport_abstention', 0)} 份推理连接中断，另有 {verification['statuses'].get('wall_abstention', 0)} 份超过 120 秒才返回。这些输出均按转人工的默认答案计分，费用全部保留。{verification['counts']['uncaptured_wall_time']} 份中断样本缺失完整墙钟时间，耗时均值按有记录的样本计算。 [开发集核验](m5-verification.json)",
         "",
         f"作者独立审计纳入 {len(human)} 条。置信区间、逐类结果、证据剔除、工具轮数和配对差值见机器可读报告。 "
         "[完整结果](m5-dev-results.json) · [正式留出预注册](preregistration.json)",
