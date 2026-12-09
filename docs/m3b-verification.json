@@ -1,0 +1,54 @@
+{
+  "issue": "pydantic/pydantic#12673",
+  "as_of": "2026-01-06T21:22:05Z",
+  "package_version": "2.12.4",
+  "base_image": "python@sha256:2199a62885a12290dc9c5be3ca0681d367576ab7bf037da120e564723292a2f0",
+  "verified_image_id": "sha256:5571bafa97865a78d144faa00a0abea1bac26ea596afde3d1b336aec2d746b9c",
+  "dependency_lock_sha256": "7285006af609e48c44d00ebd2f5fda7b66053f47652c33eec130d41303ab58a6",
+  "wheel_evidence": [
+    {
+      "file": "annotated_types-0.7.0-py3-none-any.whl",
+      "package": "annotated_types",
+      "sha256": "1f02e8b43a8fbbc3f3e0d4f0f4bfc8131bcb4eebe8849b8e5c773f3a1c582a53",
+      "uploaded": "2024-05-20T21:33:24.100469Z",
+      "version": "0.7.0"
+    },
+    {
+      "file": "pydantic-2.12.4-py3-none-any.whl",
+      "package": "pydantic",
+      "sha256": "92d3d202a745d46f9be6df459ac5a064fdaa3c1c4cd8adcfa332ccf3c05f871e",
+      "uploaded": "2025-11-05T10:50:06.732134Z",
+      "version": "2.12.4"
+    },
+    {
+      "file": "pydantic_core-2.41.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "package": "pydantic_core",
+      "sha256": "eceb81a8d74f9267ef4081e246ffd6d129da5d87e37a77c9bde550cb04870c1c",
+      "uploaded": "2025-11-04T13:40:09.804241Z",
+      "version": "2.41.5"
+    },
+    {
+      "file": "typing_extensions-4.15.0-py3-none-any.whl",
+      "package": "typing_extensions",
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "uploaded": "2025-08-25T13:49:24.860024Z",
+      "version": "4.15.0"
+    },
+    {
+      "file": "typing_inspection-0.4.2-py3-none-any.whl",
+      "package": "typing_inspection",
+      "sha256": "4ed1cacbdc298c220f1bd249ed5287caa16f34d44ef4e9c3d0cbad5b521545e7",
+      "uploaded": "2025-10-01T02:14:40.154613Z",
+      "version": "0.4.2"
+    }
+  ],
+  "policy_sha256": "7d06d426270def0b7c16f64999187a55980fe7dce7ca7fb8f6c2a9b00fdfe15e",
+  "checks": {
+    "fixed_fixture": true,
+    "isolation": true,
+    "memory_limit": true,
+    "process_limit": true,
+    "wall_time": true
+  },
+  "fixture_exit_code": 0
+}

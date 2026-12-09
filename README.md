@@ -6,6 +6,8 @@
 
 分诊循环使用固定千问快照调用历史工具，按轨迹核对每个重复候选和源文件引用，并记录实际 token 与券前成本。 [M3 分诊循环与试跑命令](docs/m3-agent.md)
 
+可选的 Python 夹具按 Issue 创建时间锁定依赖。Pydantic 2.12.4 的固定夹具已通过实际容器隔离测试。 [M3b 验收记录](docs/m3b-sandbox.md)
+
 ## M1 数据与复核
 
 - [数据报告](docs/data-report.md)
