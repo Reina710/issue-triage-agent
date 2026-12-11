@@ -12,7 +12,7 @@ from m3_agent import conservative
 from m8_data import split_dev, verified_teacher
 from m8_local import supervision
 from m8_metrics import budget, choose_threshold, label_scores
-from m8_protocol import completed
+from m8_protocol import completed, reference_digest
 from m8_route import accept_local, candidates, route
 
 CFG = json.loads((ROOT / "configs/cascade.json").read_bytes())
@@ -153,3 +153,17 @@ def test_completed_formal_results_are_hash_bound(tmp_path, monkeypatch):
     (tmp_path / "time-predictions.json").write_text("[]", encoding="utf8")
     with pytest.raises(ValueError, match="differs"):
         completed(m1, tmp_path)
+
+
+def test_reference_digest_covers_both_results_and_membership(tmp_path):
+    keys = ["test/repo#2"]
+    for name in ("Agent", "search"):
+        folder = tmp_path / name
+        folder.mkdir()
+        (folder / "test_repo#2.json").write_bytes(b"{}")
+    before = reference_digest(tmp_path, keys)
+    (tmp_path / "search/test_repo#2.json").write_bytes(b"[]")
+    assert before != reference_digest(tmp_path, keys)
+    (tmp_path / "Agent/unexpected.json").write_bytes(b"{}")
+    with pytest.raises(ValueError):
+        reference_digest(tmp_path, keys)

@@ -8,6 +8,7 @@ from hashlib import sha256
 from heldout_protocol import mask_row, task_sets
 from m1_github import write_json
 from m1_probe import load
+from m2_tools import canonical
 from m3_pilot import checksum
 from m8_data import SETTINGS, input_text, save_rows
 from study_engine import ROOT, source_hashes
@@ -44,6 +45,8 @@ def binding(folder):
     training = load(folder / "training.json")
     if (
         checksum(folder / "train.jsonl") != meta["training_sha256"]
+        or checksum(folder / "calibration-inputs.jsonl") != meta["calibration_inputs_sha256"]
+        or checksum(folder / "calibration-gold.jsonl") != meta["calibration_keys_sha256"]
         or training["training_sha256"] != meta["training_sha256"]
         or training["adapter_sha256"] != checksum(folder / "adapter/adapter_model.safetensors")
         or training["adapter_config_sha256"] != checksum(folder / "adapter/adapter_config.json")
@@ -89,12 +92,27 @@ def register(folder, threshold, reference_sha):
     write_json(REGISTRATION, {**record, "registered_at_utc": datetime.now(UTC).isoformat()})
 
 
+def reference_digest(collection, keys):
+    names = {k: k.replace("/", "_") + ".json" for k in keys}
+    if len(names) != len(keys) or any(
+        {p.name for p in (collection / group).glob("*.json")} != set(names.values())
+        for group in ("Agent", "search")
+    ):
+        raise ValueError("A reference issue or output is missing, duplicated or was added.")
+    hashes = {
+        k: [checksum(collection / group / name) for group in ("Agent", "search")] for k, name in names.items()
+    }
+    return sha256(canonical(hashes)).hexdigest()
+
+
 def check_registration(folder):
     reg = load(REGISTRATION)
+    keys = [r["id"] for r in load(DEV_REPORT)["comparison"]["issues"]]
     if (
         reg["locks"] != binding(folder)
         or reg["calibration_report_sha256"] != checksum(DEV_REPORT)
         or reg["prior_m6_opening_log_sha256"] != checksum(ROOT / "docs/heldout_log.jsonl")
+        or reg["reference_decisions_sha256"] != reference_digest(folder / "reference/calibration", keys)
     ):
         raise ValueError("A frozen M8 registration dependency changed.")
     return reg
@@ -113,23 +131,7 @@ def check_open(m1, folder):
         completed(m1, folder)
         report = load(REPORT)
         keys = [r["id"] for r in report["time"]["issues"]]
-        collection = folder / "reference/time"
-        filenames = {k.replace("/", "_") + ".json" for k in keys}
-        if any(
-            {p.name for p in (collection / group).glob("*.json")} != filenames
-            for group in ("Agent", "search")
-        ):
-            raise ValueError("A completed reference output is missing or was added.")
-        hashes = {
-            k: [
-                checksum(collection / group / (k.replace("/", "_") + ".json"))
-                for group in ("Agent", "search")
-            ]
-            for k in keys
-        }
-        from m2_tools import canonical
-
-        if sha256(canonical(hashes)).hexdigest() != report["reference_decisions_sha256"]:
+        if reference_digest(folder / "reference/time", keys) != report["reference_decisions_sha256"]:
             raise ValueError("A completed reference output changed.")
     return msg
 
