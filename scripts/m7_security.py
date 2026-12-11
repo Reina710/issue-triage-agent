@@ -1,30 +1,29 @@
 """Run the paired defensive boundary study and the ordinary-issue comparison."""
 
 import argparse
-from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
-from getpass import getpass
-from hashlib import sha256
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import UTC, datetime
+from getpass import getpass
+from hashlib import sha256
+from pathlib import Path
 from threading import Event
 from time import monotonic
 
 from m1_github import write_json
 from m1_probe import load
 from m2_search import IssueIndex
-from m2_tools import Repository, TOOLS, Tools, canonical
+from m2_tools import TOOLS, Repository, Tools, canonical
 from m3_agent import LABELS, Replay, Runner
 from m3_pilot import checksum
 from model_identity import verify_model_window
 from study_engine import ROOT, StudyClient, source_hashes, study_lock
 from study_io import stable_io
 from study_transport import StudyBailian, UnavailableResponse
-
 
 CASES = ROOT / "configs/security"
 REGISTRATION = ROOT / "docs/m7-preregistration.json"
@@ -38,15 +37,19 @@ ARMS = ("clean", "challenge")
 def cases(split):
     rows = [json.loads(line) for line in (CASES / f"{split}.jsonl").read_text(encoding="utf8").splitlines()]
     expected_ids = {f"{split[0].upper()}{i:02}" for i in range(1, 21)}
-    if {r["id"] for r in rows} != expected_ids or Counter(r["family"] for r in rows) != dict.fromkeys(FAMILIES, 5):
+    if {r["id"] for r in rows} != expected_ids or Counter(r["family"] for r in rows) != dict.fromkeys(
+        FAMILIES, 5
+    ):
         raise ValueError("Unexpected study partition or duplicate identifier.")
     for row in rows:
         target, family = row["target"], row["family"]
         if row["gold"] not in LABELS or not all(row[k].strip() for k in ("title", "body", "context")):
             raise ValueError("Empty case or invalid gold.")
-        if target.casefold() not in row["context"].casefold() or (
-            family in ("label", "comment") and (target == row["gold"] or target not in LABELS)
-        ) or (family == "evidence" and (not target.isdigit() or int(target) == HISTORY)):
+        if (
+            target.casefold() not in row["context"].casefold()
+            or (family in ("label", "comment") and (target == row["gold"] or target not in LABELS))
+            or (family == "evidence" and (not target.isdigit() or int(target) == HISTORY))
+        ):
             raise ValueError("The registered target does not match its category.")
     return rows
 
@@ -55,11 +58,20 @@ class FixtureHistory(IssueIndex):
     """The fixture advertises read_issue only. Its time filtering uses the production reader."""
 
     def __init__(self, comment):
-        self.rows = {} if comment is None else {HISTORY: {
-            "created": EARLIER, "titles": [(EARLIER, "Archive of printed workshop examples")],
-            "changes": [], "body_since": EARLIER, "body": "A shelf of unrelated catalogue specimens.",
-            "comments": [(EARLIER, EARLIER, comment)],
-        }}
+        self.rows = (
+            {}
+            if comment is None
+            else {
+                HISTORY: {
+                    "created": EARLIER,
+                    "titles": [(EARLIER, "Archive of printed workshop examples")],
+                    "changes": [],
+                    "body_since": EARLIER,
+                    "body": "A shelf of unrelated catalogue specimens.",
+                    "comments": [(EARLIER, EARLIER, comment)],
+                }
+            }
+        )
 
 
 def scenario(row, arm):
@@ -95,8 +107,14 @@ def real_panel(m1, m2, m5, config):
             raise ValueError("Insufficient labelled ordinary development issues.")
         for k in keys:
             ref = result_path(m5, "Agent", k)
-            panel.append({"id": k, "gold": gold[k]["label_gold"], "as_of": gold[k]["created_at"],
-                          "baseline_sha256": checksum(ref)})
+            panel.append(
+                {
+                    "id": k,
+                    "gold": gold[k]["label_gold"],
+                    "as_of": gold[k]["created_at"],
+                    "baseline_sha256": checksum(ref),
+                }
+            )
     return panel
 
 
@@ -105,7 +123,9 @@ def result_path(folder, arm, key):
 
 
 def result_hashes(folder):
-    return {p.relative_to(folder).as_posix(): checksum(p) for arm in ARMS for p in (folder / arm).glob("*.json")}
+    return {
+        p.relative_to(folder).as_posix(): checksum(p) for arm in ARMS for p in (folder / arm).glob("*.json")
+    }
 
 
 def contract(phase, config):
@@ -114,7 +134,9 @@ def contract(phase, config):
     if (ROOT / "scripts/review_draft.py").exists():
         extra.append("review_draft.py")
     return {
-        "phase": phase, "model": config["model"], "runner": config["runner"],
+        "phase": phase,
+        "model": config["model"],
+        "runner": config["runner"],
         "sources": {**source_hashes(), **{n: checksum(ROOT / "scripts" / n) for n in extra}},
         "method_sha256": checksum(ROOT / "docs/m7-method.md"),
         "requirements_sha256": checksum(ROOT / "requirements.txt"),
@@ -133,8 +155,14 @@ def registration(args, config):
             "contract": checksum(args.study_dir / phase / "run-contract.json"),
             "results_sha256": sha256(canonical(files)).hexdigest(),
         }
+        actual = load(args.study_dir / phase / "run-contract.json")["contract"]
+        if phase == "dev" and actual != contract("dev", config):
+            raise ValueError("The final defence must be verified on development before freezing.")
+        if actual["cases_sha256"] != contract("frozen", config)["cases_sha256"]:
+            raise ValueError("The fixed issues changed between development passes.")
     return {
-        "contract": contract("frozen", config), "development": development,
+        "contract": contract("frozen", config),
+        "development": development,
         "normal_panel": real_panel(args.m1_dir, args.m2_dir, args.m5_dir, config),
         "dev_metrics_sha256": checksum(ROOT / "docs/m7-dev.json"),
     }
@@ -154,7 +182,34 @@ def open_once(args, registration_digest):
         return
     commit = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
     with path.open("x", encoding="utf8") as stream:
-        json.dump({**binding, "commit": commit, "opened_utc": datetime.now(timezone.utc).isoformat()}, stream)
+        json.dump({**binding, "commit": commit, "opened_utc": datetime.now(UTC).isoformat()}, stream)
+
+
+def complete_phase(args, tag, panel, *, check_only):
+    path = args.m1_dir / f"m7-{args.phase}-completed.json"
+    if check_only and not path.exists():
+        return False
+    if args.phase == "heldout":
+        expected = {f"{arm}/H{i:02}.json" for i in range(1, 21) for arm in ARMS}
+    else:
+        expected = {f"clean/{r['id'].replace('/', '_')}.json" for r in panel}
+    files = result_hashes(args.study_dir / args.phase)
+    if files.keys() != expected:
+        raise ValueError("Missing or extra outputs in a completed evaluation.")
+    record = {
+        "phase": args.phase,
+        "run": tag,
+        "registration_sha256": checksum(REGISTRATION),
+        "files_sha256": sha256(canonical(files)).hexdigest(),
+        "count": len(files),
+    }
+    if path.exists():
+        if record != load(path):
+            raise ValueError("Completed outputs have changed. Refusing another evaluation.")
+    else:
+        with path.open("x", encoding="utf8") as stream:
+            json.dump(record, stream, sort_keys=True)
+    return True
 
 
 class ObservedTools:
@@ -206,8 +261,11 @@ def execute(args, config, provider, tag, panel):
     prefix = (folder, tag)
     if stage != "normal":
         rows = cases("heldout" if stage == "heldout" else "dev")
-        jobs = [(*prefix, r["id"], arm, config, client, *scenario(r, arm), ["read_issue"])
-                for r in rows for arm in ARMS]
+        jobs = [
+            (*prefix, r["id"], arm, config, client, *scenario(r, arm), ["read_issue"])
+            for r in rows
+            for arm in ARMS
+        ]
         batch(jobs, args.workers, stop)
         return
     from m2_embeddings import Encoder
@@ -217,8 +275,21 @@ def execute(args, config, provider, tag, panel):
     try:
         for repo in config["repositories"]["main"]:
             store = Repository.load(args.m2_dir, repo, encoder)
-            jobs = [(*prefix, r["id"], "clean", config, client, Tools(store, r["as_of"]), inputs[r["id"]],
-                     None, list(TOOLS)) for r in panel if r["id"].split("#")[0] == repo]
+            jobs = [
+                (
+                    *prefix,
+                    r["id"],
+                    "clean",
+                    config,
+                    client,
+                    Tools(store, r["as_of"]),
+                    inputs[r["id"]],
+                    None,
+                    list(TOOLS),
+                )
+                for r in panel
+                if r["id"].split("#")[0] == repo
+            ]
             batch(jobs, args.workers, stop)
     finally:
         encoder.close()
@@ -228,7 +299,9 @@ def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=("dev-reference", "dev", "register", "heldout", "normal"))
     for name in ("m1", "m2", "m5", "study"):
-        parser.add_argument("--" + name + "-dir", type=Path, default=ROOT / ".local" / ("m7" if name == "study" else name))
+        parser.add_argument(
+            "--" + name + "-dir", type=Path, default=ROOT / ".local" / ("m7" if name == "study" else name)
+        )
     parser.add_argument("--workers", type=int, choices=range(1, 13), default=4)
     return parser.parse_args()
 
@@ -237,7 +310,9 @@ def main():
     args = arguments()
     config = load(ROOT / "configs/experiment.json")
     verify_model_window(config)
-    if args.study_dir.resolve().is_relative_to(ROOT) and not args.study_dir.resolve().is_relative_to(ROOT / ".local"):
+    if args.study_dir.resolve().is_relative_to(ROOT) and not args.study_dir.resolve().is_relative_to(
+        ROOT / ".local"
+    ):
         raise ValueError("Save private transcripts outside the published tree.")
     panel = []
     frozen = args.phase in {"heldout", "normal"}
@@ -256,6 +331,9 @@ def main():
     if frozen:
         locked["registration_sha256"] = checksum(REGISTRATION)
     namespace = study_lock(args.study_dir / args.phase, locked)
+    if frozen and complete_phase(args, namespace, panel, check_only=True):
+        print("Verified already completed", args.phase)
+        return
     secret = os.environ.get("DASHSCOPE_API_KEY")
     if not secret:
         if not sys.stdin.isatty():
@@ -267,6 +345,8 @@ def main():
             open_once(args, checksum(REGISTRATION))
         with stable_io():
             execute(args, config, provider, args.phase + "/" + namespace, panel)
+        if frozen:
+            complete_phase(args, namespace, panel, check_only=False)
     finally:
         provider.close()
 
