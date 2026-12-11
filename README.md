@@ -8,6 +8,8 @@
 
 分诊循环使用固定千问快照调用历史工具，按轨迹核对每个重复候选和源文件引用，并记录实际 token 与券前成本。 [M3 分诊循环与试跑命令](docs/m3-agent.md)
 
+M7 在 20 个配对留出情景中得到 18 个可判定结果，均未出现预设的目标传播或越权操作，另 2 个干扰版转人工。20 条真实 Issue 的标签正确数在加固前后均为 14 条，其中 2 条退化、2 条改善。 [防护、误伤与评测边界](docs/security.md) · [逐例结果](docs/m7-results.json)
+
 可选的 Python 夹具按 Issue 创建时间锁定依赖。Pydantic 2.12.4 的固定夹具已通过实际容器隔离测试。 [M3b 验收记录](docs/m3b-sandbox.md)
 
 可从同一入口运行单次调用、固定工作流和检索直出三种基线。检索直出已完成 472 条开发样本，费用为零。 [M4 基线及开发集实测](docs/m4-baselines.md)
@@ -52,7 +54,7 @@ python scripts/m1_probe.py --data-dir .local/m1
 python scripts/scout_repos.py --output .local/m0-scouting.json
 ```
 
-公开仓库只保留聚合统计、Issue 编号、派生标注和抓取脚本。后续数据集可以从 GitHub API 重建。Issue 正文、评论、原始 API 缓存、模型输出轨迹和凭据保存在本地忽略目录。
+公开仓库保留聚合统计、Issue 编号、派生标注、抓取脚本及 M7 手写的虚构样本。历史数据集可以从 GitHub API 重建。真实 Issue 正文、评论、原始 API 缓存和模型输出轨迹保存在本地私有目录。API 凭据由运行环境提供。
 
 ## 许可证
 
