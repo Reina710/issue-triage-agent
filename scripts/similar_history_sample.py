@@ -55,7 +55,7 @@ class Targets:
         }
 
 
-def collect(m2, out):
+def collect(m2, out, *, end=END, select=None, filename="earlier-cases.json"):
     if out.resolve().is_relative_to(ROOT) and not out.resolve().is_relative_to(ROOT / ".local"):
         raise ValueError("Use a private data directory.")
     api = GitHub(out / "github", history_open())
@@ -64,7 +64,7 @@ def collect(m2, out):
         history = m2 / "histories" / (repo.replace("/", "_") + ".jsonl")
         sources[repo] = checksum(history)
         rows = {r["number"]: r for r in read_rows(history)}
-        selected = choose(rows)
+        selected = choose(rows) if select is None else select(repo, rows, api)
         owner, name = repo.split("/")
         targets = Targets(rows)
         for offset in range(0, len(selected), 18):
@@ -88,7 +88,7 @@ def collect(m2, out):
                 if (
                     issue["state"] != "CLOSED"
                     or not issue["closedAt"]
-                    or issue["closedAt"] >= END
+                    or issue["closedAt"] >= end
                     or issue["lastEditedAt"]
                 ):
                     continue
@@ -107,7 +107,7 @@ def collect(m2, out):
                         if e.get("label") and "duplicate" in e["label"]["name"].casefold()
                     }
                 )
-                g = derive(issue, repo, events, comments, mapping, END, targets)
+                g = derive(issue, repo, events, comments, mapping, end, targets)
                 if g.get("missing_closure") or g["duplicate_ambiguous"]:
                     continue
                 if not g["duplicate_gold"] and selected[n]:
@@ -130,12 +130,12 @@ def collect(m2, out):
                 )
         print(repo, "verified cases", sum(r["id"].startswith(repo + "#") for r in dataset), flush=True)
     result = {
-        "until": END,
+        "until": end,
         "histories": sources,
         "rows": dataset,
         "sha256": sha256(canonical(dataset)).hexdigest(),
     }
-    write_json(out / "earlier-cases.json", result)
+    write_json(out / filename, result)
     print("Earlier sample", dict(Counter("positive" if r["gold"] else "control" for r in dataset)))
 
 
