@@ -1,0 +1,126 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createServer } from "node:http";
+import test from "node:test";
+import { chromium } from "playwright";
+
+test("repository selection, job replay, guard log and narrow screen", async () => {
+  const repo = "example/demo";
+  const detail = {
+    answer: {
+      label: "docs",
+      reply_draft: "Review the example.",
+      missing_info: [],
+      duplicates: [],
+      files: [],
+    },
+    source: "historical_rehearsal",
+    links: [],
+    steps: [
+      {
+        step: 1,
+        decision: "tool_result",
+        tokens: 80,
+        tools: [{ name: "search_docs", refs: ["README.md:1-3"], error: null }],
+      },
+    ],
+  };
+  const summary = {
+    repositories: { [repo]: "dry_run" },
+    states: { done: 1 },
+    costs: [{ day: "2026-09-01", confirmed: 0.002, unconfirmed: 0 }],
+    paused: null,
+    feedback: {
+      up: 0,
+      down: 0,
+      reverted: 0,
+      applied: 0,
+      adopted: 0,
+      suggested: 0,
+    },
+    events: [{ at: 1000, repo, kind: "invalid_arguments", n: 1 }],
+    jobs: [
+      {
+        id: 1,
+        repo,
+        issue: 2,
+        title: "Example documentation",
+        state: "done",
+        fee: 0.002,
+        tries: 1,
+      },
+    ],
+  };
+  let filter = false;
+  const server = createServer(async (req, res) => {
+    const url = new URL(req.url, "http://localhost");
+    if (url.pathname === "/api/overview") {
+      filter ||= url.searchParams.get("repo") === repo;
+      res.setHeader("Content-Type", "application/json");
+      res.end(JSON.stringify(summary));
+      return;
+    }
+    if (url.pathname === "/api/jobs/1") {
+      res.end(JSON.stringify(detail));
+      return;
+    }
+    const assets = {
+      "/": "index.html",
+      "/app.js": "app.js",
+      "/style.css": "style.css",
+    };
+    if (!(url.pathname in assets)) {
+      res.writeHead(404).end();
+      return;
+    }
+    res.setHeader(
+      "Content-Type",
+      {
+        "/": "text/html; charset=utf-8",
+        "/app.js": "text/javascript",
+        "/style.css": "text/css",
+      }[url.pathname],
+    );
+    res.end(
+      await readFile(
+        new URL("./dist/" + assets[url.pathname], import.meta.url),
+      ),
+    );
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  let browser;
+  try {
+    browser = await chromium.launch({
+      executablePath: process.env.IA_BROWSER_PATH || undefined,
+    });
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    await page.goto("http://127.0.0.1:" + server.address().port);
+    await page.getByText("Example documentation").waitFor();
+    await page.getByRole("combobox").selectOption(repo);
+    await page.getByText("Example documentation").waitFor();
+    assert.equal(filter, true);
+    await page.getByRole("button", { name: "查看全部 →" }).click();
+    await page.getByRole("button", { name: /Example documentation/ }).click();
+    await page.getByText("Review the example.").waitFor();
+    await page.locator("summary").filter({ hasText: "search_docs" }).click();
+    await page.getByText("search_docs · README.md:1-3").waitFor();
+    await page.getByRole("button", { name: "运行日志" }).click();
+    await page.getByRole("cell", { name: "工具参数无效" }).waitFor();
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole("button", { name: "概览", exact: true }).click();
+    await page.getByRole("heading", { name: "每日云费" }).waitFor();
+    assert.equal(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+      true,
+    );
+    assert.deepEqual(errors, []);
+  } finally {
+    if (browser) await browser.close();
+    server.closeAllConnections();
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

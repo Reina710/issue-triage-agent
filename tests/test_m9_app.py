@@ -1,0 +1,377 @@
+import base64
+import copy
+import hmac
+import json
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
+from pathlib import Path
+from threading import Thread
+from time import time
+from urllib.error import HTTPError
+from urllib.request import ProxyHandler, Request, build_opener
+from uuid import uuid4
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from m2_tools import canonical
+from m3_agent import conservative
+from m9_agent import one
+from m9_github import AppAPI, collect_reactions, preview, publish
+from m9_history import sync
+from m9_queue import (
+    DailyLimit,
+    claim,
+    finish,
+    init,
+    policy,
+    receive,
+    reserve,
+    settle,
+    transaction,
+)
+from m9_server import server, summary
+from model_identity import ModelChanged
+
+REPO = "team/demo"
+T0 = "2026-09-03T08:00:00Z"
+CFG = {
+    "hourly_jobs": 5,
+    "daily_cny": 0.1,
+    "attempts": 2,
+    "repositories": {
+        REPO: {"repository_id": 8, "installation_id": 9, "maintainers": [15], "labels": {"bug": "defect"}}
+    },
+}
+RESULT = {
+    "answer": {**conservative(), "label": "bug"},
+    "steps": [],
+    "links": ["https://github.com/team/demo/issues/1"],
+    "guards": {},
+    "source": "installation",
+}
+KEY = b"example webhook test signing secret only"
+
+
+def event(num=1, action="opened"):
+    return {
+        "repository": {"full_name": REPO, "id": 8, "private": False},
+        "installation": {"id": 9},
+        "action": action,
+        "issue": {
+            "number": num,
+            "created_at": T0,
+            "updated_at": T0,
+            "state": "open",
+            "title": "Documentation example",
+            "body": "A public example.",
+            "labels": [],
+        },
+        "sender": {"id": 15, "type": "User"},
+    }
+
+
+@pytest.fixture
+def db(tmp_path):
+    p = tmp_path / "queue.sqlite"
+    init(p)
+    return p
+
+
+def accept(db, cfg, payload, guid=None, now=0):
+    return receive(db, cfg, guid or str(uuid4()), "issues", payload, canonical(payload), now)
+
+
+@contextmanager
+def listener(role, db, cfg, tmp_path):
+    with server(role, 0, db, lambda: cfg, KEY, tmp_path) as srv:
+        t = Thread(target=srv.serve_forever, daemon=True)
+        t.start()
+        try:
+            yield f"http://127.0.0.1:{srv.server_port}"
+        finally:
+            srv.shutdown()
+            t.join()
+
+
+def test_signed_http_binds_repo_installation_and_dashboard(db, tmp_path):
+    op = build_opener(ProxyHandler({}))
+    with listener("hook", db, CFG, tmp_path) as url, listener("dashboard", db, CFG, tmp_path) as dash:
+
+        def send(obj, valid, guid=None):
+            b = canonical(obj)
+            h = {
+                "X-GitHub-Event": "issues",
+                "X-GitHub-Delivery": guid or str(uuid4()),
+                "X-Hub-Signature-256": "sha256=" + hmac.digest(KEY if valid else b"other", b, "sha256").hex(),
+            }
+            with op.open(Request(url + "/webhook", b, headers=h)) as r:
+                return json.load(r)["status"]
+
+        with pytest.raises(HTTPError, match="401"):
+            send(event(), False)
+        guid = str(uuid4())
+        assert send(event(), True, guid) == "queued" and send(event(), True, guid) == "duplicate"
+        assert send(event(), True) == "unchanged"
+        for field, k, val in (
+            ("repository", "private", True),
+            ("repository", "id", 88),
+            ("installation", "id", 18),
+        ):
+            v = event(2)
+            v[field][k] = val
+            assert send(v, True) == "ignored"
+        with pytest.raises(HTTPError, match="400"):
+            send(event(3), True, guid)
+        with pytest.raises(HTTPError, match="404"):
+            op.open(url + "/api/overview")
+        with pytest.raises(HTTPError, match="403"):
+            op.open(Request(dash + "/api/overview", headers={"Host": "untrusted.invalid"}))
+        assert json.load(op.open(dash + "/api/overview"))["events"][0]["kind"] == "invalid_signature"
+        assert json.load(op.open(dash + "/api/overview"))["states"] == {"queued": 1}
+    init(db)
+    assert claim(db, CFG, time())["issue"] == 1
+
+
+def test_edit_supersedes_and_heartbeat_owner_cannot_finalize_new_lease(db):
+    assert accept(db, CFG, event()) == "queued"
+    first = claim(db, CFG, 0)
+    e = event(action="edited")
+    e["issue"].update(title="Updated title", updated_at="2026-09-03T08:05:00Z")
+    assert accept(db, CFG, e) == "queued"
+    finish(db, first, 4, result=RESULT)
+    assert accept(db, CFG, event()) == "unchanged"
+    advanced = copy.deepcopy(e)
+    advanced["issue"]["updated_at"] = "2026-09-03T08:07:00Z"
+    assert accept(db, CFG, advanced) == "unchanged"
+    old = copy.deepcopy(e)
+    old["issue"].update(title="Late", updated_at="2026-09-03T08:06:00Z")
+    assert accept(db, CFG, old) == "unchanged"
+    second = claim(db, CFG, 5)
+    replacement = claim(db, CFG, 190)
+    assert second["id"] == replacement["id"] and second["owner"] != replacement["owner"]
+    finish(db, second, 191, result={**RESULT, "source": "stale"})
+    finish(db, replacement, 191, result=RESULT)
+    assert summary(db, CFG)["states"] == {"superseded": 1, "done": 1}
+
+
+def test_rate_limits_retry_and_dead_letter_persist(db):
+    cfg = copy.deepcopy(CFG)
+    cfg["hourly_jobs"] = 1
+    accept(db, cfg, event())
+    accept(db, cfg, event(2))
+
+    def failure(*_):
+        raise TimeoutError
+
+    one(db, cfg, failure, lambda: 0)
+    assert claim(db, cfg, 16) is None
+    with transaction(db) as con:
+        assert con.execute("SELECT due FROM jobs WHERE id=1").fetchone()[0] == 15
+    job = claim(db, cfg, 3601)
+    assert job["id"] == 2
+    finish(db, job, 3601, result=RESULT)
+    one(db, cfg, failure, lambda: 7202)
+    assert summary(db, cfg)["states"] == {"dead": 1, "done": 1}
+    with transaction(db) as con:
+        assert tuple(con.execute("SELECT attempts,reason FROM dead_letters").fetchone()) == (
+            2,
+            "TimeoutError",
+        )
+
+
+def test_daily_reservations_concurrency_and_model_change_halt(db):
+    for i in (1, 2):
+        accept(db, CFG, event(i))
+    jobs = [claim(db, CFG, 0), claim(db, CFG, 0)]
+
+    def attempt(j):
+        try:
+            reserve(db, j, j["owner"], 1, 0, 0.08, 0.1)
+        except DailyLimit:
+            return False
+        return True
+
+    with ThreadPoolExecutor(2) as pool:
+        success = list(pool.map(attempt, jobs))
+    assert sum(success) == 1
+    winner = jobs[success.index(True)]
+    settle(db, winner["owner"], 1, 0.03)
+    other = jobs[success.index(False)]
+    reserve(db, other, other["owner"], 1, 0, 0.06, 0.1)
+    with pytest.raises(DailyLimit):
+        reserve(db, other, other["owner"], 2, 0, 0.02, 0.1)
+    finish(db, other, 2, error=DailyLimit())
+    assert summary(db, CFG)["costs"] == [{"day": "1970-01-01", "confirmed": 0.03, "unconfirmed": 0.06}]
+    finish(db, winner, 3, error=ModelChanged("model changed"))
+    assert claim(db, CFG, 86401) is None and summary(db, CFG)["paused"] == "ModelChanged"
+
+
+class FakeGithub:
+    def __init__(self):
+        self.issue = event()["issue"]
+        self.comments = []
+        self.votes = []
+        self.writes = []
+        self.lose = False
+
+    def call(self, p, path, method="GET", body=None):
+        if method == "GET":
+            if "/labels/" in path:
+                return {"name": "defect"}
+            return copy.deepcopy(self.issue)
+        self.writes.append((method, path))
+        if path.endswith("/labels"):
+            self.issue["labels"].append({"name": body["labels"][0]})
+            return self.issue["labels"]
+        if method == "PATCH":
+            self.comments[0]["body"] = body["body"]
+        else:
+            self.comments.append({"id": 77, "user": {"id": 10}, "body": body["body"]})
+        if self.lose:
+            raise TimeoutError("lost reply")
+        return self.comments[0]
+
+    def pages(self, p, path):
+        return iter(self.votes if path.endswith("/reactions") else self.comments)
+
+
+def processed(db, mode):
+    cfg = copy.deepcopy(CFG)
+    p = cfg["repositories"][REPO]
+    if mode != "dry_run":
+        p.update(mode=mode, consent="Written permission kept by test maintainer", bot_user_id=10)
+    accept(db, cfg, event())
+    job = claim(db, cfg, 0)
+    finish(db, job, 1, result=RESULT)
+    with transaction(db) as con:
+        row = con.execute("SELECT * FROM jobs WHERE id=?", (job["id"],)).fetchone()
+        _, digest = preview(row, policy(cfg, REPO))
+    return cfg, job["id"], digest
+
+
+@pytest.mark.parametrize("mode", ["dry_run", "comment", "label"])
+def test_publication_permissions_and_feedback(db, mode):
+    cfg, job, digest = processed(db, mode)
+    api = FakeGithub()
+    with pytest.raises(ValueError):
+        publish(db, cfg, job, "wrong", api, 4)
+    if mode == "dry_run":
+        with pytest.raises(ValueError):
+            publish(db, cfg, job, digest, api, 4)
+        assert not api.writes
+        return
+    assert publish(db, cfg, job, digest, api, 4) == "sent"
+    assert publish(db, cfg, job, digest, api, 5) == "already_sent" and len(api.writes) == 1
+    feedback = event(action="labeled" if mode == "comment" else "unlabeled")
+    feedback["label"] = {"name": "defect"}
+    accept(db, cfg, feedback)
+    accept(db, cfg, feedback)
+    if mode == "comment":
+        assert "AI 建议，仅供参考" in api.comments[0]["body"]
+        assert RESULT["links"][0] in api.comments[0]["body"]
+        api.votes = [{"user": {"id": 15}, "content": "+1"}, {"user": {"id": 99}, "content": "-1"}]
+        collect_reactions(db, cfg, api)
+        assert summary(db, cfg)["feedback"] == {
+            "up": 1,
+            "down": 0,
+            "adopted": 1,
+            "suggested": 1,
+            "applied": 0,
+            "reverted": 0,
+        }
+        api.votes = []
+        collect_reactions(db, cfg, api)
+        assert summary(db, cfg)["feedback"]["up"] == 0
+    else:
+        assert summary(db, cfg)["feedback"]["reverted"] == 1 and summary(db, cfg)["feedback"]["applied"] == 1
+
+
+def test_lost_comment_response_is_reconciled_without_second_post(db):
+    cfg, job, digest = processed(db, "comment")
+    api = FakeGithub()
+    api.lose = True
+    with pytest.raises(TimeoutError):
+        publish(db, cfg, job, digest, api, 1)
+    assert publish(db, cfg, job, digest, api, 2) == "sent" and len(api.writes) == 1
+
+
+def test_changed_issue_and_rehearsal_cannot_publish(db):
+    cfg, job, digest = processed(db, "comment")
+    api = FakeGithub()
+    api.issue["title"] = "Edited elsewhere"
+    with pytest.raises(ValueError, match="revision"):
+        publish(db, cfg, job, digest, api, 2)
+    api.issue = event()["issue"]
+    with transaction(db) as con:
+        con.execute(
+            "UPDATE jobs SET result=? WHERE id=?",
+            (json.dumps({**RESULT, "source": "historical_rehearsal"}), job),
+        )
+    with pytest.raises(ValueError):
+        publish(db, cfg, job, digest, api, 3)
+    assert not api.writes
+
+
+def test_consent_revoked_during_remote_read_blocks_the_write(db):
+    cfg, job, digest = processed(db, "comment")
+    revoked = copy.deepcopy(cfg)
+    revoked["repositories"][REPO]["mode"] = "dry_run"
+    versions = iter((cfg, revoked))
+    api = FakeGithub()
+    with pytest.raises(ValueError, match="superseded or paused"):
+        publish(db, lambda: next(versions), job, digest, api, 1)
+    assert not api.writes
+
+
+def test_app_jwt_and_repository_scoped_permissions(tmp_path, monkeypatch):
+    key, pub, sig = (tmp_path / n for n in ("temp.pem", "public.pem", "signature"))
+    subprocess.run(["openssl", "genrsa", "-out", str(key), "2048"], capture_output=True, check=True)
+    subprocess.run(
+        ["openssl", "rsa", "-in", str(key), "-pubout", "-out", str(pub)], capture_output=True, check=True
+    )
+    monkeypatch.setenv("IA_APP_CLIENT_ID", "example")
+    monkeypatch.setenv("IA_APP_PRIVATE_KEY", str(key))
+    api = AppAPI()
+
+    def grant(url, method, token, body):
+        assert (
+            url.endswith("/app/installations/9/access_tokens")
+            and method == "POST"
+            and body["repository_ids"] == [8]
+        )
+        assert body["permissions"]["issues"] in {"read", "write"}
+        header, claims, signature = token.split(".")
+        assert json.loads(base64.urlsafe_b64decode(header + "==="))["alg"] == "RS256"
+        values = json.loads(base64.urlsafe_b64decode(claims + "==="))
+        assert values["iss"] == "example" and 0 < values["exp"] - values["iat"] <= 600
+        sig.write_bytes(base64.urlsafe_b64decode(signature + "==="))
+        subprocess.run(
+            ["openssl", "dgst", "-sha256", "-verify", str(pub), "-signature", str(sig)],
+            input=(header + "." + claims).encode(),
+            capture_output=True,
+            check=True,
+        )
+        return {
+            "value": {
+                "expires_at": "2099-01-01T00:00:00Z",
+                "token": "fixture-" + body["permissions"]["issues"],
+            }
+        }
+
+    monkeypatch.setattr(api, "fetch", grant)
+    p = policy(CFG, REPO)
+    assert api.token(p) == "fixture-read" and api.token(p, True) == "fixture-write" and len(api.tokens) == 2
+
+
+def test_live_index_rejects_unenrolled_repository_before_touching_files(tmp_path):
+    class OtherRepo:
+        def call(self, *args):
+            return {"id": 999, "full_name": REPO, "private": False}
+
+    with pytest.raises(ValueError, match="enrolled"):
+        sync(tmp_path, REPO, policy(CFG, REPO), OtherRepo(), T0)
+    assert not list(tmp_path.iterdir())

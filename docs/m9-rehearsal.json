@@ -1,0 +1,28 @@
+{
+  "source": "signed loopback replay of historical development issues",
+  "mode": "dry_run",
+  "issues": [
+    {
+      "issue": "vitejs/vite#22560",
+      "label": "feature",
+      "calls": 1,
+      "tokens": 2104,
+      "verified_tool_objects": 0,
+      "evidence_links": 0,
+      "before_coupon_cny": 0.000566
+    },
+    {
+      "issue": "pydantic/pydantic#13465",
+      "label": "bug",
+      "calls": 6,
+      "tokens": 23949,
+      "verified_tool_objects": 5,
+      "evidence_links": 2,
+      "before_coupon_cny": 0.0029172
+    }
+  ],
+  "confirmed_calls": 7,
+  "before_coupon_cny": 0.0034832,
+  "github_writes": 0,
+  "live_installations_observed": 0
+}
