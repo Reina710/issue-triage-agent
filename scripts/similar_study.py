@@ -198,7 +198,7 @@ def measure(rows, model):
         return old, added, autos
 
     active = model["method"]
-    for method in set(("title", active)):
+    for method in {"title", active}:
         values = [(r, *compute(r, method)) for r in rows]
         result["delivery_" + method] = {
             "visible_old": sum(r["gold"] in old[:5] for r, old, added, auto in values if r["gold"]),
@@ -220,6 +220,14 @@ def measure(rows, model):
         }
     result["gold_seen_by_agent"] = sum(r["gold"] in r["seen"] for r in p)
     result["gold_in_pool"] = sum(any(v["issue"] == r["gold"] for v in r["ranked"]) for r in p)
+    result["gold_in_historical_index"] = sum(r["target_visible"] for r in p)
+    result["gold_body_visible"] = sum(r["target_body_visible"] for r in p)
+    pairs = Counter()
+    for r in p:
+        a = r["gold"] in [v["issue"] for v in order(r["ranked"], "title", model["weights"])[:3]]
+        b = r["gold"] in [v["issue"] for v in order(r["ranked"], active, model["weights"])[:3]]
+        pairs["both" if a and b else "title_only" if a else "selected_only" if b else "neither"] += 1
+    result["equal_top3_pairs"] = dict(pairs)
     result["mean_seconds"] = round(mean(r["seconds"] for r in rows), 4)
     result["median_seconds"] = round(median(r["seconds"] for r in rows), 4)
     return result
@@ -234,11 +242,26 @@ def score(a):
         sha256(canonical(contract)).hexdigest() != lock["hash"]
         or contract["retrieval"] != checksum(ROOT / "scripts/similar_reports.py")
         or contract["method"] != checksum(ROOT / "docs/similar-reports-method.md")
+        or contract["history"] != hist["histories"]
+        or any(
+            contract[name] != checksum(a.quality_dir / name / "run-contract.json")
+            for name in ("fresh", "confirmation")
+        )
         or contract["members"] != sha256(canonical(sorted(gold))).hexdigest()
         or contract["earlier"] != hist["sha256"]
     ):
         raise ValueError("Frozen retrieval or membership changed.")
     groups = {p: [] for p in ("train", "earlier_test", "main", "confirmation")}
+    clocks = {}
+    for repo, expected in hist["histories"].items():
+        source = a.m2_dir / "histories" / (repo.replace("/", "_") + ".jsonl")
+        if checksum(source) != expected:
+            raise ValueError("Historical source differs from the retrieval corpus.")
+        clocks[repo] = {
+            v["number"]: (v["created"], v["body_since"], v["titles"][0][0])
+            for v in read_rows(source)
+            if v["titles"]
+        }
     hashes = {}
     for k, (phase, when, target, negative) in gold.items():
         path = case_path(folder, phase, k)
@@ -250,7 +273,17 @@ def score(a):
             if r["prefix"] != checksum(case_path(parent, "Agent", k)):
                 raise ValueError("Shared Agent prefix changed.")
         hashes[k] = checksum(path)
-        groups[phase].append({**r, "gold": target, "negative": negative})
+        clock = clocks[k.split("#")[0]].get(target)
+        visible = bool(clock and max(clock[0], clock[2]) < when)
+        groups[phase].append(
+            {
+                **r,
+                "gold": target,
+                "negative": negative,
+                "target_visible": visible,
+                "target_body_visible": bool(visible and clock[1] < when),
+            }
+        )
     model = calibrate([(r["ranked"], r["gold"]) for r in groups["train"]])
     results = {phase: measure(rows, model) for phase, rows in groups.items()}
     method = model["method"]
@@ -283,11 +316,23 @@ def score(a):
     )
     if not chosen and all(improved(p, "title") for p in ("main", "confirmation")):
         chosen = "title"
+    gold_evidence = {r["id"]: r["evidence"] for r in hist["rows"]}
+    historical_audit = []
+    for r in sorted(groups["earlier_test"], key=lambda row: row["id"]):
+        if not r["gold"]:
+            continue
+        case = {"issue": r["id"], "target": r["gold"], "github_evidence_id": gold_evidence[r["id"]]}
+        for field, ranker in (("title_rank", "title"), ("selected_rank", method)):
+            ids = [v["issue"] for v in order(r["ranked"], ranker, model["weights"])]
+            case[field] = ids.index(r["gold"]) + 1 if r["gold"] in ids else None
+        historical_audit.append(case)
     return {
         "model": model,
         "groups": results,
         "purged": skipped,
         "historical_sha256": hist["sha256"],
+        "frozen_histories": hist["histories"],
+        "historical_positive_audit": historical_audit,
         "contract": lock["hash"],
         "rankings_sha256": sha256(canonical(hashes)).hexdigest(),
         "cold_index_seconds": {

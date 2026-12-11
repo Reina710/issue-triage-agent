@@ -1,0 +1,24 @@
+{
+  "existing_dashboard": [
+    {
+      "historical_candidates": 3,
+      "job": 1
+    },
+    {
+      "historical_candidates": 3,
+      "job": 2
+    }
+  ],
+  "new_development": {
+    "confirmation": {
+      "issues": 114,
+      "returned_links": 342,
+      "visible_hits": 8
+    },
+    "main": {
+      "issues": 189,
+      "returned_links": 566,
+      "visible_hits": 6
+    }
+  }
+}

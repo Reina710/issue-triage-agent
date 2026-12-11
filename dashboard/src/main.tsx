@@ -38,6 +38,7 @@ type Summary = {
   };
 };
 type Detail = {
+  can_search_similar?: boolean;
   answer: {
     label: string;
     needs_info: boolean;
@@ -165,6 +166,46 @@ function Series({ rows }: { rows: Cost[] }) {
     </>
   );
 }
+type SimilarReport = { issue: number; title: string; url: string; title_match: boolean; body_match: boolean;
+  shared_repro?: boolean; shared_symbol?: boolean };
+
+function SimilarReports({ id }: { id: number }) {
+  const [opened, setOpened] = useState(false);
+  const [rows, setRows] = useState<SimilarReport[] | null>(null);
+  const [error, setError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!opened || rows !== null) return;
+    const controller = new AbortController();
+    setError(false);
+    read<{ candidates: SimilarReport[] }>(`/api/jobs/${id}/similar`, controller.signal)
+      .then((data) => { if (!controller.signal.aborted) setRows(data.candidates); })
+      .catch(() => { if (!controller.signal.aborted) setError(true); });
+    return () => controller.abort();
+  }, [id, opened, rows, attempt]);
+  return (
+    <details className="step" onToggle={(event) => setOpened(event.currentTarget.open)}>
+      <summary>查找相似 Issue</summary>
+      {opened && (error ? (
+        <p role="status">历史检索暂不可用。 <button onClick={() => setAttempt(attempt + 1)}>重试</button></p>
+      ) : rows === null ? (
+        <p role="status">正在检索历史报告，首次查询需加载本地索引…</p>
+      ) : rows.length === 0 ? (
+        <p>没有可补充的历史候选。</p>
+      ) : (
+        <ul aria-label="供人工比较的历史报告">
+          {rows.map((row) => <li key={row.issue}>
+            <a href={row.url} target="_blank" rel="noreferrer">#{row.issue} {row.title}</a>
+            <small>{row.shared_repro ? " · 共享复现链接" : row.shared_symbol ? " · 共享代码标识符" :
+              row.title_match && row.body_match ? " · 标题检索与全文检索" :
+              row.body_match ? " · 全文检索" : row.title_match ? " · 标题检索" : " · 原分诊轨迹"}</small>
+          </li>)}
+        </ul>
+      ))}
+    </details>
+  );
+}
+
 function JobDetail({ id }: { id: number }) {
   const [info, setInfo] = useState<Detail | null>(null),
     [err, setErr] = useState("");
@@ -228,6 +269,7 @@ function JobDetail({ id }: { id: number }) {
           </p>
         </details>
       )}
+      {info.can_search_similar && <SimilarReports key={id} id={id} />}
       {info.links.length > 0 && (
         <div className="refs">
           {info.links.map((l) => (

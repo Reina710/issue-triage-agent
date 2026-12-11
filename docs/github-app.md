@@ -15,6 +15,8 @@
 
 ## 服务与权限
 
+在分诊记录中展开「查找相似 Issue」，仪表盘会用 Issue 创建时可见的标题与正文检索本地历史，至多补充三个链接。发布预览、标签和计费轮次独立于这次查询。工作进程会在私有数据目录记录本机的嵌入模型位置。旧演练也可用仪表盘现有的 `--bge-dir`、`--frozen-m2` 选项读取原始快照。 [检索效果与证据](similar-reports.md)
+
 接收器验证原始请求的 HMAC-SHA256，绑定公开仓库名、仓库数字 ID 和安装 ID。只有已登记的 `issues.opened` 与 `issues.edited` 会触发分诊。签名验证失败会计入日志。SQLite 保存投递号、每个 Issue 的内容版本、任务租约、费用和待处理结果。较新的编辑会替代排队中的旧内容。任务失败按指数退避重试，达到次数后进入死信。 [GitHub Webhook 签名规范](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [事件与权限](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
 
 默认每个仓库每小时可开始 12 个任务，每天最多预留 0.50 元，失败最多尝试 4 次。每次云端请求在发送前按输入上界预留费用，回执到达后按实结算。未确认的请求保留上界。达到单仓每日额度时任务延至下一个 UTC 日。原项目累计 20 元的总账本仍然生效。观测到模型快照或指纹变化时，队列进入暂停状态。 [仓库配置](../configs/github-app.json) · [队列和费用控制](../scripts/m9_queue.py)

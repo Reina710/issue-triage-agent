@@ -87,8 +87,8 @@ def accept(db, cfg, payload, guid=None, now=0):
 
 
 @contextmanager
-def listener(role, db, cfg, tmp_path):
-    with server(role, 0, db, lambda: cfg, KEY, tmp_path) as srv:
+def listener(role, db, cfg, tmp_path, similar=None):
+    with server(role, 0, db, lambda: cfg, KEY, tmp_path, similar=similar) as srv:
         t = Thread(target=srv.serve_forever, daemon=True)
         t.start()
         try:
@@ -96,6 +96,39 @@ def listener(role, db, cfg, tmp_path):
         finally:
             srv.shutdown()
             t.join()
+
+
+def test_similar_lookup_only_runs_on_request_and_preserves_publication(db, tmp_path):
+    cfg = copy.deepcopy(CFG)
+    accept(db, cfg, event())
+    job = claim(db, cfg, 1)
+    finish(db, job, 2, result=RESULT)
+    op = build_opener(ProxyHandler({}))
+
+    class Lookup:
+        settings = {"on_demand": "fusion"}
+        calls = 0
+
+        def query(self, queued, result, runs):
+            self.calls += 1
+            assert queued["id"] == job["id"] and queued["repo"] == REPO and not runs
+            return [{"issue": 7, "url": f"https://github.com/{REPO}/issues/7"}]
+
+    lookup = Lookup()
+    with transaction(db) as conn:
+        saved = dict(conn.execute("SELECT * FROM jobs WHERE id=?", (job["id"],)).fetchone())
+    original = preview(saved, policy(cfg, REPO))
+    with listener("dashboard", db, cfg, tmp_path, lookup) as url:
+        api = url + "/api/jobs/" + str(job["id"])
+        assert json.load(op.open(api))["can_search_similar"] and lookup.calls == 0
+        assert json.load(op.open(api + "/similar"))["candidates"][0]["issue"] == 7
+        cfg["repositories"][REPO]["installation_id"] += 1
+        with pytest.raises(HTTPError, match="404"):
+            op.open(api + "/similar")
+    with transaction(db) as conn:
+        after = dict(conn.execute("SELECT * FROM jobs WHERE id=?", (job["id"],)).fetchone())
+    assert lookup.calls == 1 and saved["result"] == after["result"]
+    assert preview(after, policy(CFG, REPO)) == original
 
 
 def test_signed_http_binds_repo_installation_and_dashboard(db, tmp_path):

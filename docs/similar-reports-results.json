@@ -1,0 +1,604 @@
+{
+  "automatic": false,
+  "cold_index_seconds": {
+    "pydantic/pydantic": 15.671999999998661,
+    "vitejs/vite": 14.51600000000326
+  },
+  "contract": "b9684392e57eb6f5e951bdafcabaeaa0ffd3570be4a8decd60e26906c6e8f6e9",
+  "frozen_histories": {
+    "pydantic/pydantic": "236e9e02b1c125260ae68430654255e03adaebfd80e0e06a8eb896506b2d67de",
+    "vitejs/vite": "ed6da8fcddee143cc7a465a12ce8f8733677114879a1542a98d36b1a8c17a921"
+  },
+  "groups": {
+    "confirmation": {
+      "delivery_pairwise": {
+        "extra_links": 342,
+        "extra_links_on_negatives": 285,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 95,
+        "new_auto_hits": 4,
+        "new_auto_negative": 3,
+        "old_auto_hits": 2,
+        "old_auto_negative": 2,
+        "visible_expanded": 8,
+        "visible_old": 6
+      },
+      "delivery_title": {
+        "extra_links": 342,
+        "extra_links_on_negatives": 285,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 95,
+        "new_auto_hits": 4,
+        "new_auto_negative": 3,
+        "old_auto_hits": 2,
+        "old_auto_negative": 2,
+        "visible_expanded": 8,
+        "visible_old": 6
+      },
+      "equal_top3_pairs": {
+        "both": 6,
+        "neither": 12,
+        "title_only": 1
+      },
+      "fusion": {
+        "top1": 6,
+        "top3": 7,
+        "top5": 8
+      },
+      "gold_body_visible": 18,
+      "gold_in_historical_index": 19,
+      "gold_in_pool": 15,
+      "gold_seen_by_agent": 8,
+      "issues": 114,
+      "mean_seconds": 0.6827,
+      "median_seconds": 0.6095,
+      "negative": 95,
+      "pairwise": {
+        "top1": 5,
+        "top3": 6,
+        "top5": 9
+      },
+      "positive": 19,
+      "title": {
+        "top1": 5,
+        "top3": 7,
+        "top5": 8
+      }
+    },
+    "earlier_test": {
+      "delivery_pairwise": {
+        "extra_links": 633,
+        "extra_links_on_negatives": 492,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 164,
+        "new_auto_hits": 0,
+        "new_auto_negative": 4,
+        "old_auto_hits": 0,
+        "old_auto_negative": 0,
+        "visible_expanded": 14,
+        "visible_old": 0
+      },
+      "delivery_title": {
+        "extra_links": 633,
+        "extra_links_on_negatives": 492,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 164,
+        "new_auto_hits": 0,
+        "new_auto_negative": 4,
+        "old_auto_hits": 0,
+        "old_auto_negative": 0,
+        "visible_expanded": 6,
+        "visible_old": 0
+      },
+      "equal_top3_pairs": {
+        "both": 6,
+        "neither": 33,
+        "selected_only": 8
+      },
+      "fusion": {
+        "top1": 8,
+        "top3": 12,
+        "top5": 15
+      },
+      "gold_body_visible": 43,
+      "gold_in_historical_index": 47,
+      "gold_in_pool": 23,
+      "gold_seen_by_agent": 0,
+      "issues": 211,
+      "mean_seconds": 0.5318,
+      "median_seconds": 0.5,
+      "negative": 164,
+      "pairwise": {
+        "top1": 7,
+        "top3": 14,
+        "top5": 14
+      },
+      "positive": 47,
+      "title": {
+        "top1": 4,
+        "top3": 6,
+        "top5": 8
+      }
+    },
+    "main": {
+      "delivery_pairwise": {
+        "extra_links": 566,
+        "extra_links_on_negatives": 506,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 169,
+        "new_auto_hits": 1,
+        "new_auto_negative": 11,
+        "old_auto_hits": 1,
+        "old_auto_negative": 11,
+        "visible_expanded": 6,
+        "visible_old": 3
+      },
+      "delivery_title": {
+        "extra_links": 566,
+        "extra_links_on_negatives": 506,
+        "extra_wrong_targets_on_positives": 0,
+        "negatives_with_extra_links": 169,
+        "new_auto_hits": 1,
+        "new_auto_negative": 11,
+        "old_auto_hits": 1,
+        "old_auto_negative": 11,
+        "visible_expanded": 5,
+        "visible_old": 3
+      },
+      "equal_top3_pairs": {
+        "both": 4,
+        "neither": 11,
+        "selected_only": 1
+      },
+      "fusion": {
+        "top1": 4,
+        "top3": 5,
+        "top5": 6
+      },
+      "gold_body_visible": 16,
+      "gold_in_historical_index": 16,
+      "gold_in_pool": 12,
+      "gold_seen_by_agent": 5,
+      "issues": 189,
+      "mean_seconds": 0.7302,
+      "median_seconds": 0.671,
+      "negative": 169,
+      "pairwise": {
+        "top1": 4,
+        "top3": 5,
+        "top5": 7
+      },
+      "positive": 16,
+      "title": {
+        "top1": 3,
+        "top3": 4,
+        "top5": 5
+      }
+    },
+    "train": {
+      "delivery_pairwise": {
+        "extra_links": 423,
+        "extra_links_on_negatives": 246,
+        "extra_wrong_targets_on_positives": 1,
+        "negatives_with_extra_links": 82,
+        "new_auto_hits": 2,
+        "new_auto_negative": 1,
+        "old_auto_hits": 0,
+        "old_auto_negative": 0,
+        "visible_expanded": 17,
+        "visible_old": 0
+      },
+      "delivery_title": {
+        "extra_links": 423,
+        "extra_links_on_negatives": 246,
+        "extra_wrong_targets_on_positives": 1,
+        "negatives_with_extra_links": 82,
+        "new_auto_hits": 2,
+        "new_auto_negative": 1,
+        "old_auto_hits": 0,
+        "old_auto_negative": 0,
+        "visible_expanded": 14,
+        "visible_old": 0
+      },
+      "equal_top3_pairs": {
+        "both": 10,
+        "neither": 38,
+        "selected_only": 7,
+        "title_only": 4
+      },
+      "fusion": {
+        "top1": 10,
+        "top3": 16,
+        "top5": 23
+      },
+      "gold_body_visible": 59,
+      "gold_in_historical_index": 59,
+      "gold_in_pool": 30,
+      "gold_seen_by_agent": 0,
+      "issues": 141,
+      "mean_seconds": 0.3981,
+      "median_seconds": 0.391,
+      "negative": 82,
+      "pairwise": {
+        "top1": 10,
+        "top3": 17,
+        "top5": 20
+      },
+      "positive": 59,
+      "title": {
+        "top1": 10,
+        "top3": 14,
+        "top5": 17
+      }
+    }
+  },
+  "historical_positive_audit": [
+    {
+      "github_evidence_id": "CE_lADOBWBCuM6o2vMkzwAAAAPFRhyK",
+      "issue": "pydantic/pydantic#11399",
+      "selected_rank": 3,
+      "target": 9400,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM6p69PSzwAAAAPLTHiT",
+      "issue": "pydantic/pydantic#11437",
+      "selected_rank": 1,
+      "target": 11316,
+      "title_rank": 7
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM6w0_vtzwAAAAP7AC4z",
+      "issue": "pydantic/pydantic#11681",
+      "selected_rank": 1,
+      "target": 11650,
+      "title_rank": 1
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM64CKlRzwAAAAQk8rPv",
+      "issue": "pydantic/pydantic#11908",
+      "selected_rank": 8,
+      "target": 1673,
+      "title_rank": 10
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM64Pz9bzwAAAAQnuEuE",
+      "issue": "pydantic/pydantic#11916",
+      "selected_rank": 15,
+      "target": 1478,
+      "title_rank": 4
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM67BOxizwAAAAQ21ZqE",
+      "issue": "pydantic/pydantic#11965",
+      "selected_rank": 1,
+      "target": 11659,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOBWBCuM7HYjp-zwAAAAR9f6yj",
+      "issue": "pydantic/pydantic#12185",
+      "selected_rank": 2,
+      "target": 11454,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOBWBCuM52tG5e",
+      "issue": "pydantic/pydantic#8980",
+      "selected_rank": 1,
+      "target": 8896,
+      "title_rank": 2
+    },
+    {
+      "github_evidence_id": "IC_kwDOBWBCuM59wI7b",
+      "issue": "pydantic/pydantic#9432",
+      "selected_rank": 1,
+      "target": 9249,
+      "title_rank": 1
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5wEE4Y",
+      "issue": "vitejs/vite#15496",
+      "selected_rank": 6,
+      "target": 8908,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5wED38",
+      "issue": "vitejs/vite#15520",
+      "selected_rank": 3,
+      "target": 5370,
+      "title_rank": 1
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5zQREw",
+      "issue": "vitejs/vite#15821",
+      "selected_rank": 2,
+      "target": 13624,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs51L5QU",
+      "issue": "vitejs/vite#16040",
+      "selected_rank": 12,
+      "target": 5370,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs52BXp6",
+      "issue": "vitejs/vite#16100",
+      "selected_rank": 15,
+      "target": 8237,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs53KLYQ",
+      "issue": "vitejs/vite#16172",
+      "selected_rank": null,
+      "target": 11672,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs56s-Cl",
+      "issue": "vitejs/vite#16434",
+      "selected_rank": null,
+      "target": 4759,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs58GukB",
+      "issue": "vitejs/vite#16528",
+      "selected_rank": null,
+      "target": 15192,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs58AUS_",
+      "issue": "vitejs/vite#16533",
+      "selected_rank": null,
+      "target": 15992,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs58O6ic",
+      "issue": "vitejs/vite#16551",
+      "selected_rank": 2,
+      "target": 16515,
+      "title_rank": 4
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5-DlxR",
+      "issue": "vitejs/vite#16691",
+      "selected_rank": null,
+      "target": 5196,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5-O8Gz",
+      "issue": "vitejs/vite#16707",
+      "selected_rank": 21,
+      "target": 2248,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5-Tovg",
+      "issue": "vitejs/vite#16716",
+      "selected_rank": null,
+      "target": 6757,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs5_WwnR",
+      "issue": "vitejs/vite#17334",
+      "selected_rank": null,
+      "target": 8427,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6Bd0cy",
+      "issue": "vitejs/vite#17400",
+      "selected_rank": null,
+      "target": 8427,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6BdzHc",
+      "issue": "vitejs/vite#17427",
+      "selected_rank": null,
+      "target": 13876,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6BdwqX",
+      "issue": "vitejs/vite#17449",
+      "selected_rank": 8,
+      "target": 6375,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6CESBi",
+      "issue": "vitejs/vite#17537",
+      "selected_rank": 1,
+      "target": 6714,
+      "title_rank": 1
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6DA6LT",
+      "issue": "vitejs/vite#17573",
+      "selected_rank": null,
+      "target": 11012,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6D1Jyj",
+      "issue": "vitejs/vite#17598",
+      "selected_rank": null,
+      "target": 16664,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6G0bWS",
+      "issue": "vitejs/vite#17798",
+      "selected_rank": null,
+      "target": 11853,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6LdIAN",
+      "issue": "vitejs/vite#17848",
+      "selected_rank": 6,
+      "target": 10059,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6YYPKF",
+      "issue": "vitejs/vite#19019",
+      "selected_rank": null,
+      "target": 19018,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6YYPRX",
+      "issue": "vitejs/vite#19021",
+      "selected_rank": null,
+      "target": 19018,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs6YYUYl",
+      "issue": "vitejs/vite#19022",
+      "selected_rank": null,
+      "target": 19018,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6oSAkgzwAAAAPCwQEF",
+      "issue": "vitejs/vite#19327",
+      "selected_rank": 2,
+      "target": 10838,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6qFTY3zwAAAAPMNBtZ",
+      "issue": "vitejs/vite#19429",
+      "selected_rank": 1,
+      "target": 19428,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6qQAUPzwAAAAPNGtBB",
+      "issue": "vitejs/vite#19438",
+      "selected_rank": null,
+      "target": 9572,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6qZzcFzwAAAAPN-opt",
+      "issue": "vitejs/vite#19456",
+      "selected_rank": null,
+      "target": 19410,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6qpv7DzwAAAAPPasK5",
+      "issue": "vitejs/vite#19468",
+      "selected_rank": null,
+      "target": 6179,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6rkD_pzwAAAAPVCRB7",
+      "issue": "vitejs/vite#19511",
+      "selected_rank": null,
+      "target": 9512,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6s38HWzwAAAAPf0Gpc",
+      "issue": "vitejs/vite#19595",
+      "selected_rank": null,
+      "target": 19110,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs6vZJU2zwAAAAPyeq11",
+      "issue": "vitejs/vite#19705",
+      "selected_rank": null,
+      "target": 19003,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs68qvIgzwAAAARAVngT",
+      "issue": "vitejs/vite#20263",
+      "selected_rank": null,
+      "target": 20176,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs7GMlo6zwAAAAR4xDb2",
+      "issue": "vitejs/vite#20619",
+      "selected_rank": 15,
+      "target": 15618,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "IC_kwDOD1jqbs7FVqzI",
+      "issue": "vitejs/vite#20802",
+      "selected_rank": 2,
+      "target": 6828,
+      "title_rank": 2
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs7R48tIzwAAAAS7_keP",
+      "issue": "vitejs/vite#20954",
+      "selected_rank": null,
+      "target": 17910,
+      "title_rank": null
+    },
+    {
+      "github_evidence_id": "CE_lADOD1jqbs7aB-mtzwAAAATs3YQW",
+      "issue": "vitejs/vite#21147",
+      "selected_rank": null,
+      "target": 10638,
+      "title_rank": null
+    }
+  ],
+  "historical_sha256": "df1ea3f28b4161e964ada4ccf2d8f21153c307c49447a18fa5a83e5832292a23",
+  "model": {
+    "method": "pairwise",
+    "threshold": 0.710579,
+    "train_auto_enabled": true,
+    "train_methods": {
+      "fusion": [
+        16,
+        10
+      ],
+      "pairwise": [
+        17,
+        10
+      ],
+      "title": [
+        14,
+        10
+      ]
+    },
+    "weights": [
+      -0.56396609,
+      0.75727726,
+      -0.0312423,
+      0.33161223,
+      0.40658529,
+      0.0,
+      0.42774568,
+      0.38748147,
+      0.21441902,
+      0.16988286
+    ]
+  },
+  "on_demand": "pairwise",
+  "purged": {
+    "earlier_test": 3,
+    "train": 19
+  },
+  "rankings_sha256": "a3451befea47d9c4f996ad96250c81cf7612cd58cd55c2dfbb78864bd794d0c5"
+}

@@ -1,0 +1,22 @@
+{
+  "automatic": false,
+  "dev_end": "2026-10-18T00:00:00Z",
+  "frozen_histories": {
+    "pydantic/pydantic": "236e9e02b1c125260ae68430654255e03adaebfd80e0e06a8eb896506b2d67de",
+    "vitejs/vite": "ed6da8fcddee143cc7a465a12ce8f8733677114879a1542a98d36b1a8c17a921"
+  },
+  "on_demand": "pairwise",
+  "study_contract": "b9684392e57eb6f5e951bdafcabaeaa0ffd3570be4a8decd60e26906c6e8f6e9",
+  "weights": [
+    -0.56396609,
+    0.75727726,
+    -0.0312423,
+    0.33161223,
+    0.40658529,
+    0.0,
+    0.42774568,
+    0.38748147,
+    0.21441902,
+    0.16988286
+  ]
+}

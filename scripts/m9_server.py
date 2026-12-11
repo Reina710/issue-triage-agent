@@ -100,7 +100,7 @@ def summary(path, settings, repo=None):
     }
 
 
-def handler(role, path, config, secret, assets, clock=time):
+def handler(role, path, config, secret, assets, clock=time, *, similar=None):
     class Handler(BaseHTTPRequestHandler):
         server_version = "IssueTriage"
 
@@ -174,13 +174,29 @@ def handler(role, path, config, secret, assets, clock=time):
                     return self.send(200, summary(path, config(), parse_qs(u.query).get("repo", [None])[0]))
                 except ValueError:
                     return self.send(400, {})
-            match = re.fullmatch(r"/api/jobs/([1-9]\d{0,16})", u.path)
+            match = re.fullmatch(r"/api/jobs/([1-9]\d{0,16})(/similar)?", u.path)
             if match:
+                settings = config()
                 with transaction(path) as db:
-                    row = db.execute("SELECT repo,result FROM jobs WHERE id=?", (int(match[1]),)).fetchone()
-                if not row or row["repo"] not in config()["repositories"] or not row["result"]:
+                    row = db.execute("SELECT * FROM jobs WHERE id=?", (int(match[1]),)).fetchone()
+                    if not row or row["repo"] not in settings["repositories"] or not row["result"]:
+                        return self.send(404, {})
+                    p = policy(settings, row["repo"])
+                    if row["repo_id"] != p["repository_id"] or row["installation"] != p["installation_id"]:
+                        return self.send(404, {})
+                    job = dict(row)
+                    runs = [r[0] for r in db.execute("SELECT DISTINCT run FROM fees WHERE job=?", (job["id"],))] if match[2] else []
+                result = json.loads(job["result"])
+                enabled = similar is not None and bool(similar.settings["on_demand"])
+                if not match[2]:
+                    return self.send(200, {**result, "can_search_similar": enabled})
+                if not enabled:
                     return self.send(404, {})
-                return self.send(200, json.loads(row["result"]))
+                try:
+                    candidates = similar.query(job, result, runs)
+                except (OSError, ValueError, KeyError, RuntimeError):
+                    return self.send(503, {"error": "historical_search_unavailable"})
+                return self.send(200, {"candidates": candidates})
             static = {
                 "/": ("index.html", "text/html; charset=utf-8"),
                 "/app.js": ("app.js", "text/javascript; charset=utf-8"),
@@ -195,5 +211,5 @@ def handler(role, path, config, secret, assets, clock=time):
     return Handler
 
 
-def server(role, port, path, config, secret, assets):
-    return ThreadingHTTPServer(("127.0.0.1", port), handler(role, path, config, secret, assets))
+def server(role, port, path, config, secret, assets, *, similar=None):
+    return ThreadingHTTPServer(("127.0.0.1", port), handler(role, path, config, secret, assets, similar=similar))

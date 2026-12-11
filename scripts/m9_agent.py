@@ -142,6 +142,8 @@ def delivery(raw, replay, job, *, candidate_replay=None):
             if not data.get("ok"):
                 continue
             if not local and a["name"] in {"search_issues", "read_issue"}:
+                items["result_sha256"] = h
+                items["refs"] = list(evidence_from(data))
                 observations.append((e["step"], a["name"], data["data"]))
             for ref, (issue, path) in evidence_from(data).items():
                 base = "https://github.com/" + job["repo"]

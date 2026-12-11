@@ -5,15 +5,18 @@ import json
 import os
 import sys
 import time
+from contextlib import closing
 from getpass import getpass
 from pathlib import Path
 from threading import Thread
 
+from m1_github import write_json
 from m2_embeddings import Encoder
 from m9_agent import execute, one
 from m9_github import AppAPI, collect_reactions, preview, publish
 from m9_queue import init, policy, transaction
 from m9_server import server
+from m9_similar import SimilarSearch
 from study_engine import ROOT
 
 
@@ -52,7 +55,8 @@ def main():
         assets = ROOT / "dashboard/dist"
         if not all((assets / f).is_file() for f in ("index.html", "app.js", "style.css")):
             parser.error("Build the React dashboard first.")
-        with server("dashboard", a.dashboard_port, path, lambda: settings(a.config), b"", assets) as dash:
+        with (closing(SimilarSearch(d, bge=a.bge_dir, frozen=a.frozen_m2)) as lookup,
+              server("dashboard", a.dashboard_port, path, lambda: settings(a.config), b"", assets, similar=lookup) as dash):
             dash.serve_forever()
         return
     if a.mode == "serve":
@@ -64,8 +68,9 @@ def main():
             parser.error("Build the React dashboard first.")
         load_config = lambda: settings(a.config)
         with (
+            closing(SimilarSearch(d, bge=a.bge_dir, frozen=a.frozen_m2)) as lookup,
             server("hook", a.hook_port, path, load_config, secret, assets) as hook,
-            server("dashboard", a.dashboard_port, path, load_config, b"", assets) as dash,
+            server("dashboard", a.dashboard_port, path, load_config, b"", assets, similar=lookup) as dash,
         ):
             t = Thread(target=hook.serve_forever, daemon=True)
             t.start()
@@ -105,6 +110,12 @@ def main():
             parser.error("Provide the Beijing credential in the worker environment.")
         secret = getpass("Run credential: ")
     encoder = Encoder(a.bge_dir)
+    paths_file = d / "similar-sources.json"
+    paths = json.loads(paths_file.read_bytes()) if paths_file.is_file() else {}
+    paths["bge"] = str(a.bge_dir.resolve())
+    if a.frozen_m2:
+        paths["frozen"] = str(a.frozen_m2.resolve())
+    write_json(paths_file, paths)
 
     def analyze(job, p):
         result = execute(path, d, a.ledger_dir, encoder, api, job, p, secret, a.frozen_m2)

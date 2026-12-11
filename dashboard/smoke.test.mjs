@@ -7,6 +7,7 @@ import { chromium } from "playwright";
 test("repository selection, job replay, guard log and narrow screen", async () => {
   const repo = "example/demo";
   const detail = {
+    can_search_similar: true,
     answer: {
       label: "docs",
       reply_draft: "Review the example.",
@@ -78,6 +79,7 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     ],
   };
   let filter = false;
+  let searches = 0;
   const server = createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
     if (url.pathname === "/api/overview") {
@@ -88,6 +90,12 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     }
     if (url.pathname === "/api/jobs/1") {
       res.end(JSON.stringify(detail));
+      return;
+    }
+    if (url.pathname === "/api/jobs/1/similar") {
+      searches += 1;
+      res.end(JSON.stringify({ candidates: [{ issue: 5, title: "Earlier array report",
+        url: "https://github.com/example/demo/issues/5", title_match: true, body_match: true }] }));
       return;
     }
     const assets = {
@@ -130,6 +138,13 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     await page.getByRole("button", { name: "查看全部 →" }).click();
     await page.getByRole("button", { name: /Example documentation/ }).click();
     await page.getByText("Review the example.").waitFor();
+    assert.equal(searches, 0);
+    await page.getByText("查找相似 Issue").click();
+    const similarLink = page.getByRole("link", { name: "#5 Earlier array report" });
+    assert.equal(await similarLink.getAttribute("href"), "https://github.com/example/demo/issues/5");
+    await page.getByText("查找相似 Issue").click();
+    await page.getByText("查找相似 Issue").click();
+    assert.equal(searches, 1);
     const candidateLink = page.getByRole("link", { name: "#1", exact: true });
     assert.equal(await candidateLink.count(), 0);
     await page.getByText("查看供人工复核的历史 Issue").click();
