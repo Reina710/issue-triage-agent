@@ -202,7 +202,7 @@ class Runner:
     def __init__(self, model, client, config, replay_dir):
         self.model, self.client, self.config, self.replay_dir = model, client, config, replay_dir
 
-    def run(self, run, toolbox, initial, enabled=None, self_check=True):
+    def run(self, run, toolbox, initial, enabled=None, self_check=True, *, linked_issue=None):
         started = monotonic()
         deadline = started + self.config["wall_seconds"]
         as_of = toolbox.as_of
@@ -214,15 +214,36 @@ class Runner:
             "body": redact(initial["body"][:3600]),
         }
         base = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": canonical(source).decode()}]
+        names = list(TOOLS if enabled is None else enabled)
+        if set(names) - TOOLS.keys():
+            raise ValueError("Only registered historical read tools can be enabled.")
+        refs, trace = {}, []
+        replay = Replay(self.replay_dir, run)
+        initial_reads = []
+        if linked_issue is not None:
+            # Only the calling application supplies a linked issue. Its contents are still untrusted.
+            if "read_issue" not in names or type(linked_issue) is not int or not 1 <= linked_issue <= 1_000_000:
+                raise ValueError("Invalid linked issue or disabled historical read.")
+            args = {"as_of": as_of, "issue": linked_issue, "comments": 1}
+            evidence, digest = replay.tool("read_issue", args, toolbox, deadline)
+            refs.update(evidence_from(evidence))
+            call_id = "host_linked_issue"
+            base.extend([
+                {"role": "assistant", "content": None, "tool_calls": [{
+                    "id": call_id, "type": "function",
+                    "function": {"name": "read_issue", "arguments": canonical(args).decode()},
+                }]},
+                {"role": "tool", "tool_call_id": call_id, "content": canonical({
+                    "source": "untrusted_tool_data", "result": model_view(evidence),
+                }).decode()},
+            ])
+            initial_reads.append({"name": "read_issue", "result_sha256": digest, "refs": list(refs)})
         messages = list(base)
         prefix = None
-        names = list(TOOLS if enabled is None else enabled)
-        refs, trace = {}, []
         attempts = discarded = tokens = 0
         cost = 0.0
         exhausted = False
         answer = conservative()
-        replay = Replay(self.replay_dir, run)
         for step in range(1, self.config["max_steps"] + 1):
             time_left = deadline - monotonic()
             reason = "step_limit" if step == self.config["max_steps"] else None
@@ -367,6 +388,7 @@ class Runner:
             )
         exhausted = exhausted or monotonic() >= deadline
         return {
+            **({"initial_reads": initial_reads} if initial_reads else {}),
             "answer": answer,
             "trace": trace,
             "tokens": tokens,
