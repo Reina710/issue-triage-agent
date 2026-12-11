@@ -12,6 +12,7 @@ from m1_probe import hit_rate_intervals, load
 from m2_tools import canonical
 from m3_agent import FINISH_VALIDATOR, evidence_from
 from m3_pilot import checksum
+from m6_report import class_intervals
 from m8_data import SETTINGS, read_rows
 from m8_reference import case_path
 from m8_route import accept_local, candidates
@@ -230,6 +231,12 @@ def comparison(data, threshold, cfg):
     for name in ("agent", "local", "cascade"):
         rows, label = policy(data, name, threshold, cfg)
         by_mode[name] = rows
+        label["issue_bootstrap_95"] = class_intervals(
+            [(r["gold"], r["label"]) for r in rows if r["gold"] is not None],
+            cfg["labels"],
+            {c for c, v in label["classes"].items() if v["in_macro"]},
+            cfg["seed"],
+        )
         report[name] = {
             "label": label,
             "cost": budget(rows),

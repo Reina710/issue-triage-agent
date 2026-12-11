@@ -65,7 +65,7 @@ class Classifier:
             local_files_only=True,
             trust_remote_code=False,
             use_safetensors=True,
-            attn_implementation="eager",
+            attn_implementation=cfg["attention"],
         )
         if not base_model.config.tie_word_embeddings:
             raise ValueError("The six-letter output requires the tied Qwen language-model head.")
@@ -197,7 +197,7 @@ def train(a, cfg):
     params = [p for p in model.model.parameters() if p.requires_grad]
     if any(p.dtype != torch.float32 for p in params):
         raise ValueError("Expected float32 trainable LoRA parameters.")
-    optimizer = torch.optim.AdamW(params, lr=cfg["learning_rate"], weight_decay=0.01)
+    optimizer = torch.optim.AdamW(params, lr=cfg["learning_rate"], weight_decay=cfg["weight_decay"])
     rng = random.Random(cfg["seed"])
     logs = []
     batch, accum = cfg["batch_size"], cfg["accumulate"]
