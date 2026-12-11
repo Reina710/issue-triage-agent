@@ -1,0 +1,7 @@
+# Install these in the separate GPU Python environment described in docs/m8-method.md.
+torch==2.5.1
+transformers==4.48.3
+peft==0.14.0
+accelerate==1.3.0
+safetensors==0.5.3
+numpy==1.26.4
