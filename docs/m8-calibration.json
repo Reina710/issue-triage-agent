@@ -1,0 +1,2553 @@
+{
+  "comparison": {
+    "issues": [
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.992816686630249,
+        "id": "pydantic/pydantic#12671",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8387875556945801,
+        "id": "pydantic/pydantic#12687",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7891689538955688,
+        "id": "pydantic/pydantic#12697",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9176893830299377,
+        "id": "pydantic/pydantic#12700",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.9758070111274719,
+        "id": "pydantic/pydantic#12708",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.9307382702827454,
+        "id": "pydantic/pydantic#12722",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6359396576881409,
+        "id": "pydantic/pydantic#12768",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7220672369003296,
+        "id": "pydantic/pydantic#12769",
+        "label_gold": "docs",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5141822099685669,
+        "id": "pydantic/pydantic#12801",
+        "label_gold": "bug",
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.841905951499939,
+        "id": "pydantic/pydantic#12874",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7938215732574463,
+        "id": "pydantic/pydantic#12936",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.7190757989883423,
+        "id": "pydantic/pydantic#12942",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9856727123260498,
+        "id": "pydantic/pydantic#12945",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7143300175666809,
+        "id": "pydantic/pydantic#12963",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6367658376693726,
+        "id": "pydantic/pydantic#12967",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8334673643112183,
+        "id": "pydantic/pydantic#12978",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.44046568870544434,
+        "id": "pydantic/pydantic#12987",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.822034478187561,
+        "id": "pydantic/pydantic#13009",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "invalid_or_wontfix",
+        "cascade_label": "invalid_or_wontfix",
+        "confidence": 0.6314212679862976,
+        "id": "pydantic/pydantic#13012",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7561873197555542,
+        "id": "pydantic/pydantic#13017",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.80769944190979,
+        "id": "pydantic/pydantic#13022",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8011259436607361,
+        "id": "pydantic/pydantic#13074",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6848242878913879,
+        "id": "pydantic/pydantic#13097",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8438239097595215,
+        "id": "pydantic/pydantic#13107",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.4822579622268677,
+        "id": "pydantic/pydantic#13148",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7228427529335022,
+        "id": "pydantic/pydantic#13161",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8991749286651611,
+        "id": "pydantic/pydantic#13207",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.8827501535415649,
+        "id": "pydantic/pydantic#13236",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7408230900764465,
+        "id": "pydantic/pydantic#13242",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9341681599617004,
+        "id": "pydantic/pydantic#13272",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.884818434715271,
+        "id": "pydantic/pydantic#13287",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9509602785110474,
+        "id": "pydantic/pydantic#13406",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6438325047492981,
+        "id": "pydantic/pydantic#13419",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6497182250022888,
+        "id": "pydantic/pydantic#13453",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.49778062105178833,
+        "id": "pydantic/pydantic#13460",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6861890554428101,
+        "id": "pydantic/pydantic#13465",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7114979028701782,
+        "id": "pydantic/pydantic#13520",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.9291855096817017,
+        "id": "pydantic/pydantic#13602",
+        "label_gold": "duplicate",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7287582755088806,
+        "id": "pydantic/pydantic#13631",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7978414297103882,
+        "id": "pydantic/pydantic#13664",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.3303338587284088,
+        "id": "pydantic/pydantic#13675",
+        "label_gold": "bug",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7213394641876221,
+        "id": "pydantic/pydantic#13687",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.729132890701294,
+        "id": "pydantic/pydantic#13713",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7952479720115662,
+        "id": "pydantic/pydantic#13716",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.733551025390625,
+        "id": "pydantic/pydantic#13739",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.8161513209342957,
+        "id": "pydantic/pydantic#13760",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.94917893409729,
+        "id": "pydantic/pydantic#13780",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.6696802973747253,
+        "id": "pydantic/pydantic#13802",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.486854612827301,
+        "id": "pydantic/pydantic#13809",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8087120056152344,
+        "id": "pydantic/pydantic#13834",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "invalid_or_wontfix",
+        "cascade_label": "invalid_or_wontfix",
+        "confidence": 0.9375870227813721,
+        "id": "pydantic/pydantic#13842",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7458094358444214,
+        "id": "pydantic/pydantic#13845",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8966661095619202,
+        "id": "pydantic/pydantic#13857",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.623729407787323,
+        "id": "pydantic/pydantic#13870",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.8414490818977356,
+        "id": "pydantic/pydantic#13900",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8235191106796265,
+        "id": "pydantic/pydantic#13908",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.5980603694915771,
+        "id": "pydantic/pydantic#13925",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.8144100904464722,
+        "id": "pydantic/pydantic#13927",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8199421763420105,
+        "id": "pydantic/pydantic#13950",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8436446785926819,
+        "id": "pydantic/pydantic#13957",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.9559347033500671,
+        "id": "pydantic/pydantic#13974",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9159075021743774,
+        "id": "pydantic/pydantic#13976",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.8001070022583008,
+        "id": "pydantic/pydantic#14010",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.9373050928115845,
+        "id": "vitejs/vite#21438",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6660568714141846,
+        "id": "vitejs/vite#21466",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7200708985328674,
+        "id": "vitejs/vite#21468",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8973179459571838,
+        "id": "vitejs/vite#21474",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9912041425704956,
+        "id": "vitejs/vite#21500",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8998801708221436,
+        "id": "vitejs/vite#21543",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9601801633834839,
+        "id": "vitejs/vite#21602",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9622292518615723,
+        "id": "vitejs/vite#21644",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.5591409802436829,
+        "id": "vitejs/vite#21655",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.4335050582885742,
+        "id": "vitejs/vite#21663",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6983463168144226,
+        "id": "vitejs/vite#21673",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5488262176513672,
+        "id": "vitejs/vite#21684",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.7789634466171265,
+        "id": "vitejs/vite#21712",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.6854182481765747,
+        "id": "vitejs/vite#21713",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9030781388282776,
+        "id": "vitejs/vite#21715",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.5607640147209167,
+        "id": "vitejs/vite#21723",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.4044671654701233,
+        "id": "vitejs/vite#21768",
+        "label_gold": null,
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8591397404670715,
+        "id": "vitejs/vite#21771",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8732280135154724,
+        "id": "vitejs/vite#21825",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8223050832748413,
+        "id": "vitejs/vite#21836",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.942008376121521,
+        "id": "vitejs/vite#21843",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8463773131370544,
+        "id": "vitejs/vite#21849",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8852824568748474,
+        "id": "vitejs/vite#21856",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.915293276309967,
+        "id": "vitejs/vite#21884",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8971874713897705,
+        "id": "vitejs/vite#21893",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5347782373428345,
+        "id": "vitejs/vite#21898",
+        "label_gold": null,
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8647383451461792,
+        "id": "vitejs/vite#21904",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9312924146652222,
+        "id": "vitejs/vite#21913",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9776198863983154,
+        "id": "vitejs/vite#21915",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.625219464302063,
+        "id": "vitejs/vite#21921",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "invalid_or_wontfix",
+        "cascade_label": "invalid_or_wontfix",
+        "confidence": 0.4250984787940979,
+        "id": "vitejs/vite#21922",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.7433198690414429,
+        "id": "vitejs/vite#21929",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7463686466217041,
+        "id": "vitejs/vite#21955",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7262551188468933,
+        "id": "vitejs/vite#21957",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9727979302406311,
+        "id": "vitejs/vite#21961",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.6431865096092224,
+        "id": "vitejs/vite#21968",
+        "label_gold": "duplicate",
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7313414216041565,
+        "id": "vitejs/vite#21970",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.8381257653236389,
+        "id": "vitejs/vite#21981",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6640958189964294,
+        "id": "vitejs/vite#22005",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.36027875542640686,
+        "id": "vitejs/vite#22032",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7848811745643616,
+        "id": "vitejs/vite#22033",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5260702967643738,
+        "id": "vitejs/vite#22040",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.672243058681488,
+        "id": "vitejs/vite#22042",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.7070457935333252,
+        "id": "vitejs/vite#22046",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.5621844530105591,
+        "id": "vitejs/vite#22048",
+        "label_gold": null,
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6447804570198059,
+        "id": "vitejs/vite#22049",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7682013511657715,
+        "id": "vitejs/vite#22082",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8098469972610474,
+        "id": "vitejs/vite#22107",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8312676548957825,
+        "id": "vitejs/vite#22122",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6622542142868042,
+        "id": "vitejs/vite#22124",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.8922742009162903,
+        "id": "vitejs/vite#22139",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.6836192607879639,
+        "id": "vitejs/vite#22177",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5216510891914368,
+        "id": "vitejs/vite#22183",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.7124839425086975,
+        "id": "vitejs/vite#22194",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7725548148155212,
+        "id": "vitejs/vite#22209",
+        "label_gold": "docs",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.843604326248169,
+        "id": "vitejs/vite#22228",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.8023205399513245,
+        "id": "vitejs/vite#22237",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9750834703445435,
+        "id": "vitejs/vite#22240",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.7723292112350464,
+        "id": "vitejs/vite#22252",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6738739609718323,
+        "id": "vitejs/vite#22302",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8786554336547852,
+        "id": "vitejs/vite#22319",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7868338227272034,
+        "id": "vitejs/vite#22326",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8581724166870117,
+        "id": "vitejs/vite#22329",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6855728030204773,
+        "id": "vitejs/vite#22350",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.8510150909423828,
+        "id": "vitejs/vite#22398",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8021712303161621,
+        "id": "vitejs/vite#22410",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.5067145824432373,
+        "id": "vitejs/vite#22426",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7807437181472778,
+        "id": "vitejs/vite#22435",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8637222051620483,
+        "id": "vitejs/vite#22452",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7372376322746277,
+        "id": "vitejs/vite#22500",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7335424423217773,
+        "id": "vitejs/vite#22521",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.9979445338249207,
+        "id": "vitejs/vite#22560",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8744973540306091,
+        "id": "vitejs/vite#22567",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.5829377174377441,
+        "id": "vitejs/vite#22582",
+        "label_gold": null,
+        "local_label": "duplicate",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8064016699790955,
+        "id": "vitejs/vite#22586",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7961656451225281,
+        "id": "vitejs/vite#22620",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6959426403045654,
+        "id": "vitejs/vite#22634",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9517710208892822,
+        "id": "vitejs/vite#22662",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7550031542778015,
+        "id": "vitejs/vite#22676",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9287423491477966,
+        "id": "vitejs/vite#22756",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7406883239746094,
+        "id": "vitejs/vite#22826",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8049332499504089,
+        "id": "vitejs/vite#22835",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8308842182159424,
+        "id": "vitejs/vite#22844",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9043489694595337,
+        "id": "vitejs/vite#22892",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7770297527313232,
+        "id": "vitejs/vite#22895",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.830791175365448,
+        "id": "vitejs/vite#22929",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7104149460792542,
+        "id": "vitejs/vite#22930",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8462098836898804,
+        "id": "vitejs/vite#22933",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.8051390647888184,
+        "id": "vitejs/vite#22943",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5201080441474915,
+        "id": "vitejs/vite#22944",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8956974744796753,
+        "id": "vitejs/vite#22950",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5713891983032227,
+        "id": "vitejs/vite#22971",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8838499188423157,
+        "id": "vitejs/vite#22999",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.5869029760360718,
+        "id": "vitejs/vite#23001",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9910416007041931,
+        "id": "vitejs/vite#23004",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.924246072769165,
+        "id": "vitejs/vite#23062",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7776341438293457,
+        "id": "vitejs/vite#23117",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9684449434280396,
+        "id": "vitejs/vite#23122",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8620223999023438,
+        "id": "vitejs/vite#23134",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8802504539489746,
+        "id": "vitejs/vite#23146",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.502713680267334,
+        "id": "vitejs/vite#23182",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8954737186431885,
+        "id": "vitejs/vite#23197",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.8095766305923462,
+        "id": "vitejs/vite#23204",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9564083814620972,
+        "id": "vitejs/vite#23314",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8020966053009033,
+        "id": "vitejs/vite#23348",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.845616340637207,
+        "id": "vitejs/vite#23392",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.8262761235237122,
+        "id": "vitejs/vite#23430",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9406937956809998,
+        "id": "vitejs/vite#23451",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6515523195266724,
+        "id": "vitejs/vite#23459",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9459231495857239,
+        "id": "vitejs/vite#23471",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "docs",
+        "cascade_label": "docs",
+        "confidence": 0.9888883233070374,
+        "id": "vitejs/vite#23475",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "duplicate",
+        "cascade_label": "duplicate",
+        "confidence": 0.9958797693252563,
+        "id": "vitejs/vite#23481",
+        "label_gold": "duplicate",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "invalid_or_wontfix",
+        "cascade_label": "invalid_or_wontfix",
+        "confidence": 0.3373819887638092,
+        "id": "vitejs/vite#23488",
+        "label_gold": null,
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9191033244132996,
+        "id": "vitejs/vite#23508",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8814490437507629,
+        "id": "vitejs/vite#23523",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.7761569619178772,
+        "id": "vitejs/vite#23526",
+        "label_gold": null,
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9222944974899292,
+        "id": "vitejs/vite#23545",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8583853840827942,
+        "id": "vitejs/vite#23547",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9159998893737793,
+        "id": "vitejs/vite#23570",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8883610963821411,
+        "id": "vitejs/vite#23571",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8888290524482727,
+        "id": "vitejs/vite#23651",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7355214953422546,
+        "id": "vitejs/vite#23669",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8990768194198608,
+        "id": "vitejs/vite#23670",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.8743791580200195,
+        "id": "vitejs/vite#23672",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8471742272377014,
+        "id": "vitejs/vite#23679",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "invalid_or_wontfix",
+        "cascade_label": "invalid_or_wontfix",
+        "confidence": 0.9680225849151611,
+        "id": "vitejs/vite#23724",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      }
+    ],
+    "mean_warm_local_seconds": 1.0108306878306879,
+    "methods": {
+      "agent": {
+        "accuracy": {
+          "count": 61,
+          "issue_bootstrap_95": [
+            0.571429,
+            0.758242
+          ],
+          "n": 91,
+          "rate": 0.6703296703296703,
+          "wilson_95": [
+            0.56857,
+            0.758291
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0.5531428,
+          "mean_cny": 0.002926681,
+          "saving_fraction": 0.0,
+          "saving_interval_unconfirmed": [
+            0.0,
+            0.0
+          ]
+        },
+        "file_hit": {
+          "count": 16,
+          "issue_bootstrap_95": [
+            0.163934,
+            0.377049
+          ],
+          "n": 61,
+          "rate": 0.26229508196721313,
+          "wilson_95": [
+            0.168388,
+            0.384367
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 50,
+              "f1": 0.819672131147541,
+              "gold": 54,
+              "in_macro": true,
+              "predicted": 68
+            },
+            "docs": {
+              "correct": 5,
+              "f1": 0.5882352941176471,
+              "gold": 12,
+              "in_macro": false,
+              "predicted": 5
+            },
+            "duplicate": {
+              "correct": 3,
+              "f1": 0.2608695652173913,
+              "gold": 20,
+              "in_macro": true,
+              "predicted": 3
+            },
+            "feature": {
+              "correct": 3,
+              "f1": 0.6,
+              "gold": 5,
+              "in_macro": false,
+              "predicted": 5
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 2
+            },
+            "question": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 8
+            }
+          },
+          "correct": 61,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.738732,
+                  0.885719
+                ],
+                "precision": [
+                  0.625,
+                  0.835821
+                ],
+                "recall": [
+                  0.849057,
+                  0.982759
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.249632,
+                  0.833333
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.142619,
+                  0.714286
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.482759
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  0.318182
+                ]
+              },
+              "feature": {
+                "f1": [
+                  0.0,
+                  0.909091
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              },
+              "question": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              }
+            },
+            "macro_f1": [
+              0.408333,
+              0.667812
+            ]
+          },
+          "macro_f1": 0.5402708481824662,
+          "n": 91
+        },
+        "negative_flag": {
+          "count": 6,
+          "issue_bootstrap_95": [
+            0.011834,
+            0.065089
+          ],
+          "n": 169,
+          "rate": 0.03550295857988166,
+          "wilson_95": [
+            0.016371,
+            0.075282
+          ]
+        },
+        "positive_hit": {
+          "count": 2,
+          "issue_bootstrap_95": [
+            0.0,
+            0.3125
+          ],
+          "n": 16,
+          "rate": 0.125,
+          "wilson_95": [
+            0.034977,
+            0.360228
+          ]
+        },
+        "upgrades": {
+          "count": 189,
+          "issue_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "n": 189,
+          "rate": 1.0,
+          "wilson_95": [
+            0.98008,
+            1.0
+          ]
+        }
+      },
+      "cascade": {
+        "accuracy": {
+          "count": 61,
+          "issue_bootstrap_95": [
+            0.571429,
+            0.758242
+          ],
+          "n": 91,
+          "rate": 0.6703296703296703,
+          "wilson_95": [
+            0.56857,
+            0.758291
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0.5531428,
+          "mean_cny": 0.002926681,
+          "saving_fraction": 0.0,
+          "saving_interval_unconfirmed": [
+            0.0,
+            0.0
+          ]
+        },
+        "file_hit": {
+          "count": 16,
+          "issue_bootstrap_95": [
+            0.163934,
+            0.377049
+          ],
+          "n": 61,
+          "rate": 0.26229508196721313,
+          "wilson_95": [
+            0.168388,
+            0.384367
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 50,
+              "f1": 0.819672131147541,
+              "gold": 54,
+              "in_macro": true,
+              "predicted": 68
+            },
+            "docs": {
+              "correct": 5,
+              "f1": 0.5882352941176471,
+              "gold": 12,
+              "in_macro": false,
+              "predicted": 5
+            },
+            "duplicate": {
+              "correct": 3,
+              "f1": 0.2608695652173913,
+              "gold": 20,
+              "in_macro": true,
+              "predicted": 3
+            },
+            "feature": {
+              "correct": 3,
+              "f1": 0.6,
+              "gold": 5,
+              "in_macro": false,
+              "predicted": 5
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 2
+            },
+            "question": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 8
+            }
+          },
+          "correct": 61,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.738732,
+                  0.885719
+                ],
+                "precision": [
+                  0.625,
+                  0.835821
+                ],
+                "recall": [
+                  0.849057,
+                  0.982759
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.249632,
+                  0.833333
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.142619,
+                  0.714286
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.482759
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  0.318182
+                ]
+              },
+              "feature": {
+                "f1": [
+                  0.0,
+                  0.909091
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              },
+              "question": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              }
+            },
+            "macro_f1": [
+              0.408333,
+              0.667812
+            ]
+          },
+          "macro_f1": 0.5402708481824662,
+          "n": 91
+        },
+        "negative_flag": {
+          "count": 6,
+          "issue_bootstrap_95": [
+            0.011834,
+            0.065089
+          ],
+          "n": 169,
+          "rate": 0.03550295857988166,
+          "wilson_95": [
+            0.016371,
+            0.075282
+          ]
+        },
+        "positive_hit": {
+          "count": 2,
+          "issue_bootstrap_95": [
+            0.0,
+            0.3125
+          ],
+          "n": 16,
+          "rate": 0.125,
+          "wilson_95": [
+            0.034977,
+            0.360228
+          ]
+        },
+        "upgrades": {
+          "count": 189,
+          "issue_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "n": 189,
+          "rate": 1.0,
+          "wilson_95": [
+            0.98008,
+            1.0
+          ]
+        }
+      },
+      "local": {
+        "accuracy": {
+          "count": 68,
+          "issue_bootstrap_95": [
+            0.648352,
+            0.835165
+          ],
+          "n": 91,
+          "rate": 0.7472527472527473,
+          "wilson_95": [
+            0.649203,
+            0.825273
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0,
+          "mean_cny": 0.0,
+          "saving_fraction": 1.0,
+          "saving_interval_unconfirmed": [
+            1.0,
+            1.0
+          ]
+        },
+        "file_hit": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 61,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.059244
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 52,
+              "f1": 0.832,
+              "gold": 54,
+              "in_macro": true,
+              "predicted": 71
+            },
+            "docs": {
+              "correct": 10,
+              "f1": 0.9090909090909091,
+              "gold": 12,
+              "in_macro": false,
+              "predicted": 10
+            },
+            "duplicate": {
+              "correct": 1,
+              "f1": 0.09090909090909091,
+              "gold": 20,
+              "in_macro": true,
+              "predicted": 2
+            },
+            "feature": {
+              "correct": 5,
+              "f1": 0.7692307692307693,
+              "gold": 5,
+              "in_macro": false,
+              "predicted": 8
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "question": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            }
+          },
+          "correct": 68,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.75,
+                  0.896
+                ],
+                "precision": [
+                  0.621622,
+                  0.828947
+                ],
+                "recall": [
+                  0.903846,
+                  1.0
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.736842,
+                  1.0
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  0.583333,
+                  1.0
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.272727
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  0.0,
+                  0.166667
+                ]
+              },
+              "feature": {
+                "f1": [
+                  0.4,
+                  1.0
+                ],
+                "precision": [
+                  0.25,
+                  1.0
+                ],
+                "recall": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              },
+              "question": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              }
+            },
+            "macro_f1": [
+              0.386555,
+              0.567261
+            ]
+          },
+          "macro_f1": 0.46145454545454545,
+          "n": 91
+        },
+        "negative_flag": {
+          "count": 169,
+          "issue_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "n": 169,
+          "rate": 1.0,
+          "wilson_95": [
+            0.977775,
+            1.0
+          ]
+        },
+        "positive_hit": {
+          "count": 5,
+          "issue_bootstrap_95": [
+            0.125,
+            0.5625
+          ],
+          "n": 16,
+          "rate": 0.3125,
+          "wilson_95": [
+            0.141646,
+            0.555956
+          ]
+        },
+        "upgrades": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 189,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.01992
+          ]
+        }
+      }
+    },
+    "paired_delta_f1_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "paired_saving_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "reference_calls": 1081,
+    "reference_unconfirmed_upper_cny": 0,
+    "unconfirmed_requests": 0
+  },
+  "data": {
+    "calibration_gold": {
+      "bug": 54,
+      "docs": 12,
+      "duplicate": 20,
+      "feature": 5
+    },
+    "calibration_inputs_sha256": "602f203604781156807de1c4e8ae2fa77744e87903cc28170d47e061be9087d5",
+    "calibration_keys_sha256": "7fc3227217eaf5a7949a0cb4de4bae4141739af1cabf26d84f50c8762440f8d5",
+    "calibration_labelled": 91,
+    "calibration_n": 189,
+    "initial_inputs_sha256": "34e0f9d9229356943de2bcac40771cef57941d60e91843faf52717961b512fed",
+    "no_supervision": 73,
+    "parent_dev_sha256": "5fee1bdfb86fea4d7a935f199482cb8751dc424009f4864fb238138fa11de85b",
+    "purged_related": 1,
+    "sources": {
+      "both": 69,
+      "gold": 68,
+      "teacher": 72
+    },
+    "teacher_labels": {
+      "bug": 100,
+      "docs": 3,
+      "duplicate": 26,
+      "feature": 10,
+      "invalid_or_wontfix": 1,
+      "question": 1
+    },
+    "teacher_results_sha256": "3d36a15427c571a4f9d00b1e9d87653634a17d8cecc738a32825a0de0df041d2",
+    "total_dev": 472,
+    "train_gold": {
+      "bug": 81,
+      "docs": 18,
+      "duplicate": 30,
+      "feature": 8
+    },
+    "train_n": 209,
+    "training_sha256": "f304c3a6fcd9e72815431312f93620f8ca4ab29412cf8f5d9684f57fc254e05b"
+  },
+  "reference_decisions_sha256": "e6c3f9dc447856048ee52cecaed19eebd48d0ec6da37590fb0282e335fec20c1",
+  "threshold": null,
+  "threshold_grid": [
+    {
+      "before_coupon_cny": 0.027774,
+      "escalated": 10,
+      "loss": 0.07418138209300007,
+      "macro_f1": 0.4660894660894661,
+      "mean_cny": 0.000146952,
+      "quality_ok": false,
+      "saving_fraction": 0.9497887344823073,
+      "saving_interval_unconfirmed": [
+        0.9497887344823073,
+        0.9497887344823073
+      ],
+      "threshold": 0.5
+    },
+    {
+      "before_coupon_cny": 0.053989,
+      "escalated": 18,
+      "loss": 0.06745495016971775,
+      "macro_f1": 0.4728158980127484,
+      "mean_cny": 0.000285656,
+      "quality_ok": false,
+      "saving_fraction": 0.9023959093384204,
+      "saving_interval_unconfirmed": [
+        0.9023959093384204,
+        0.9023959093384204
+      ],
+      "threshold": 0.55
+    },
+    {
+      "before_coupon_cny": 0.0765236,
+      "escalated": 25,
+      "loss": 0.06745495016971775,
+      "macro_f1": 0.4728158980127484,
+      "mean_cny": 0.000404887,
+      "quality_ok": false,
+      "saving_fraction": 0.8616567005843699,
+      "saving_interval_unconfirmed": [
+        0.8616567005843699,
+        0.8616567005843699
+      ],
+      "threshold": 0.6
+    },
+    {
+      "before_coupon_cny": 0.1002284,
+      "escalated": 34,
+      "loss": 0.11839584818246618,
+      "macro_f1": 0.421875,
+      "mean_cny": 0.000530309,
+      "quality_ok": false,
+      "saving_fraction": 0.81880194409111,
+      "saving_interval_unconfirmed": [
+        0.81880194409111,
+        0.81880194409111
+      ],
+      "threshold": 0.65
+    },
+    {
+      "before_coupon_cny": 0.1417148,
+      "escalated": 48,
+      "loss": 0.12294801353679691,
+      "macro_f1": 0.41732283464566927,
+      "mean_cny": 0.000749814,
+      "quality_ok": false,
+      "saving_fraction": 0.7438006966736257,
+      "saving_interval_unconfirmed": [
+        0.7438006966736257,
+        0.7438006966736257
+      ],
+      "threshold": 0.7
+    },
+    {
+      "before_coupon_cny": 0.2099176,
+      "escalated": 71,
+      "loss": 0.07201687992849792,
+      "macro_f1": 0.46825396825396826,
+      "mean_cny": 0.001110675,
+      "quality_ok": false,
+      "saving_fraction": 0.6205001674070421,
+      "saving_interval_unconfirmed": [
+        0.6205001674070421,
+        0.6205001674070421
+      ],
+      "threshold": 0.75
+    },
+    {
+      "before_coupon_cny": 0.2591592,
+      "escalated": 88,
+      "loss": 0.06865180056341857,
+      "macro_f1": 0.4716190476190476,
+      "mean_cny": 0.001371213,
+      "quality_ok": false,
+      "saving_fraction": 0.5314786706073007,
+      "saving_interval_unconfirmed": [
+        0.5314786706073007,
+        0.5314786706073007
+      ],
+      "threshold": 0.8
+    },
+    {
+      "before_coupon_cny": 0.361952,
+      "escalated": 122,
+      "loss": 0.036138616777507515,
+      "macro_f1": 0.5041322314049587,
+      "mean_cny": 0.00191509,
+      "quality_ok": false,
+      "saving_fraction": 0.3456445605004712,
+      "saving_interval_unconfirmed": [
+        0.3456445605004712,
+        0.3456445605004712
+      ],
+      "threshold": 0.85
+    },
+    {
+      "before_coupon_cny": 0.4479576,
+      "escalated": 150,
+      "loss": 0.036138616777507515,
+      "macro_f1": 0.5041322314049587,
+      "mean_cny": 0.002370146,
+      "quality_ok": false,
+      "saving_fraction": 0.19015921385942292,
+      "saving_interval_unconfirmed": [
+        0.19015921385942292,
+        0.19015921385942292
+      ],
+      "threshold": 0.9
+    },
+    {
+      "before_coupon_cny": 0.5038442,
+      "escalated": 170,
+      "loss": 0.03269509060670861,
+      "macro_f1": 0.5075757575757576,
+      "mean_cny": 0.002665842,
+      "quality_ok": false,
+      "saving_fraction": 0.0891245443310481,
+      "saving_interval_unconfirmed": [
+        0.0891245443310481,
+        0.0891245443310481
+      ],
+      "threshold": 0.95
+    },
+    {
+      "before_coupon_cny": 0.5409534,
+      "escalated": 184,
+      "loss": 0.03952569169960474,
+      "macro_f1": 0.5007451564828614,
+      "mean_cny": 0.002862187,
+      "quality_ok": false,
+      "saving_fraction": 0.022036624177337205,
+      "saving_interval_unconfirmed": [
+        0.022036624177337205,
+        0.022036624177337205
+      ],
+      "threshold": 0.99
+    },
+    {
+      "before_coupon_cny": 0.5531428,
+      "escalated": 189,
+      "loss": 0.0,
+      "macro_f1": 0.5402708481824662,
+      "mean_cny": 0.002926681,
+      "quality_ok": true,
+      "saving_fraction": 0.0,
+      "saving_interval_unconfirmed": [
+        0.0,
+        0.0
+      ],
+      "threshold": null
+    }
+  ]
+}

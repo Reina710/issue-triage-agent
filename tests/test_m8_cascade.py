@@ -116,7 +116,6 @@ def test_dev_threshold_preserves_macro_f1_and_considers_cloud_calls():
                 "gold": gold,
                 "local": {"label": local, "confidence": 0.94 if easy else 0.51},
                 "search": found(),
-                "retrieved": candidates(found()),
                 "agent": {"label": gold, "duplicates": [], "files": []},
                 "fee": 1,
                 "unconfirmed_upper": 0,
@@ -128,6 +127,14 @@ def test_dev_threshold_preserves_macro_f1_and_considers_cloud_calls():
     assert winner["macro_f1"] == 1
     assert not next(g for g in grid if g["threshold"] == 0.5)["quality_ok"]
     assert label_scores(["bug"] * 19, ["bug"] * 19, CFG["labels"], 20)["macro_f1"] is None
+
+
+def test_bootstrap_draw_can_omit_entire_classes():
+    result = label_scores(["bug", "bug"], ["bug", "docs"], CFG["labels"], 0)
+    assert result["macro_f1"] == pytest.approx(2 / 3)
+    assert not result["classes"]["docs"]["in_macro"]
+    assert result["classes"]["duplicate"]["f1"] is None
+    assert label_scores([], [], CFG["labels"], 0)["macro_f1"] is None
 
 
 def test_shared_uncertain_charges_have_paired_saving_bounds():

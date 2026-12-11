@@ -1,0 +1,139 @@
+{
+  "calibration_report_sha256": "dd6cd4c2fff94926e1e8d7cbdea0a0b753955ecc016911899ba1f75b36263e52",
+  "locks": {
+    "calibration_predictions_sha256": "41e346f21caac3645ee6456ce19964acdc860a528b123ab50387ffed8d98f290",
+    "calibration_reference_contract": "5ba0df4430d535dd3ab933b2a1ce270c6faf296e279aaa908c55d09940099635",
+    "cascade_config_sha256": "50830faa95816c709c75c90d96a73dc1c273a01cefcb7eab2d2d3845a47237f5",
+    "config_sha256": "2fa8b32a4f7745cd07f0ee696b7183ae12bc50a10078a459613e33d44123997b",
+    "development": {
+      "calibration_gold": {
+        "bug": 54,
+        "docs": 12,
+        "duplicate": 20,
+        "feature": 5
+      },
+      "calibration_inputs_sha256": "602f203604781156807de1c4e8ae2fa77744e87903cc28170d47e061be9087d5",
+      "calibration_keys_sha256": "7fc3227217eaf5a7949a0cb4de4bae4141739af1cabf26d84f50c8762440f8d5",
+      "calibration_labelled": 91,
+      "calibration_n": 189,
+      "initial_inputs_sha256": "34e0f9d9229356943de2bcac40771cef57941d60e91843faf52717961b512fed",
+      "no_supervision": 73,
+      "parent_dev_sha256": "5fee1bdfb86fea4d7a935f199482cb8751dc424009f4864fb238138fa11de85b",
+      "purged_related": 1,
+      "sources": {
+        "both": 69,
+        "gold": 68,
+        "teacher": 72
+      },
+      "teacher_labels": {
+        "bug": 100,
+        "docs": 3,
+        "duplicate": 26,
+        "feature": 10,
+        "invalid_or_wontfix": 1,
+        "question": 1
+      },
+      "teacher_results_sha256": "3d36a15427c571a4f9d00b1e9d87653634a17d8cecc738a32825a0de0df041d2",
+      "total_dev": 472,
+      "train_gold": {
+        "bug": 81,
+        "docs": 18,
+        "duplicate": 30,
+        "feature": 8
+      },
+      "train_n": 209,
+      "training_sha256": "f304c3a6fcd9e72815431312f93620f8ca4ab29412cf8f5d9684f57fc254e05b"
+    },
+    "method_sha256": "16f38fac8f3ea6b91b21963f7b669601806641886ddafff67ade9d169cac6d1e",
+    "requirements_sha256": "af579b364cf197d57e0b1f04a0d90f1058cf571923b6c8e24adfd0b690557376",
+    "runtime_sources": {
+      "delivery.py": "cc095eda5642ea5263bbb6ff8c8c297fa13456ea3f40a1eaf5f8f15a976c40cc",
+      "heldout_protocol.py": "67e495114426b026e87e657fd113772e1ce132d7a65462916e26d6ebd569286d",
+      "m1_gold.py": "a3936e71e5d34ff0a11d763f439f1efd312638cd9ed755c3b1230f89baee3249",
+      "m1_probe.py": "d11890da794157e90b241dfe6ae7c4fdca4e643b76dc7646063503bb3227a192",
+      "m2_benchmark.py": "829bd71cbc647603c3fb63fe3f446e64f88c0b120b63823f4e793b13c3d722c4",
+      "m2_collect.py": "9b3f95290e7880e56b20775141cd8b37e2ed18ac1f7f2957a5264bba2ec21e52",
+      "m2_embeddings.py": "a4ee34d79fdd005d2cfe02a568e3a07c97c81c8796b3abc2b0c156b6c42d0635",
+      "m2_search.py": "9d757f754c8f5f8cb7ba8ee26e433aaa47826750dcc1a697da3abb77759d224a",
+      "m2_snapshot.py": "841f2c72768f2f47cfba56f148d69a988ef1c7ca61010387c939b2ab14bb4f9a",
+      "m2_tools.py": "4cbbe99f146417e5368537cdfb2cbe9858a203bdd65b4b135de17ba00c113aec",
+      "m3_agent.py": "317187f58b8c018653b14e43a6a8b5eb3146188aa1fd753109fe32a638e8a499",
+      "m3_bailian.py": "88d718204aa100c4792dd935e7d1f534ff0ec60c1c0c76d413cbb6cc947d2285",
+      "m3_pilot.py": "f6af7b4ab465008dc5b9dc21d0f8ca353064aa47ab2f16cf536017ff6f335861",
+      "m4_baselines.py": "7a241cb7c14b9f4289223c0a1586f3ee32bc1bd6056557341fada92fccc12862",
+      "m8_data.py": "18cce822e3cfd9ac403853429a2eab085dc1fc6c8cacebd65e47d3e9d9564bdc",
+      "m8_eval.py": "a8bf1928440b86af6bd185bd25a2c8e3a390a21146a61469a63d51e976a2032a",
+      "m8_live.py": "59a6d15879bc8d5e5d06ceaac02fbfd1704d9a817d95d4433f06aa35e32c1bda",
+      "m8_local.py": "045c2e09203d6d781c75192d577717fe8dc00cd5ffe3a216cc7f3a8082ad793a",
+      "m8_metrics.py": "9cf0a94c4abcc72519f67de714496a9d258fc7ad482ee1310739a54f9e0632d1",
+      "m8_protocol.py": "140da897d4a84e3a40e765103abe15d6d8c98310e86b31bf3b79095058c5853f",
+      "m8_reference.py": "f37c1375bb3364a7b678a702ace69022dcb25c32fcd1599c64e7b27135097e06",
+      "m8_route.py": "31e4812129df4ab4301482e9d6f6e561b5c61db86f037bf0d554a75a76b71c56",
+      "model_identity.py": "98640b30740469213fc83d52464c1c87949b510dea48445211f9095c9eb95949",
+      "pilot_billing.py": "a4e89cb35c7862e1a3b4905589275770928be3667e5c89df5604e1ea87388d94",
+      "pilot_compat.py": "a54becbc21035cd7078cecf384c7612dd3328880700a015262f985f1059868e1",
+      "study_engine.py": "d1b860faecbc27215130c80918cd38fab1888cc4d54155d34133ac1acd2d5a3b",
+      "study_io.py": "8b5bcef9eed2ba73d93417ed086c99b95d1d8bc7e2ac4c721151d8511a6341d4",
+      "study_report.py": "491b5089f72c819fc02b996e7f396fecd999a7b9644d85ffc3b0f72311bd1a7f",
+      "study_transport.py": "5b55317a40693195e370075a4224a3231fba9f73205316ac6254b057452e5df7",
+      "transport_accounting.py": "aef570e011e99253d85c401378e066ef5a606d1e09e9bf6c7bfe7e46a5f862b3"
+    },
+    "training": {
+      "adapter_config_sha256": "88f4a1308f23a2243088e051ccc5facdf6f3c42c92250f9b7ca86ce94223f136",
+      "adapter_sha256": "c06cc84cbb082d8c14c58b6b365352c83bb0d58828a35a4cdbe4fa29f2442d24",
+      "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "base_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+      "compute_capability": [
+        7,
+        5
+      ],
+      "epoch_loss": [
+        1.170489,
+        0.780215
+      ],
+      "examples": 209,
+      "gpu": "NVIDIA GeForce GTX 1660 Ti",
+      "gpu_total_mib": 6144,
+      "packages": {
+        "accelerate": "1.3.0",
+        "numpy": "1.26.4",
+        "peft": "0.14.0",
+        "safetensors": "0.5.3",
+        "tokenizers": "0.21.4",
+        "torch": "2.5.1+cu121",
+        "transformers": "4.48.3"
+      },
+      "peak_allocated_mib": 4075.8,
+      "peak_reserved_mib": 4162.0,
+      "python": "3.12.14",
+      "settings_sha256": "50830faa95816c709c75c90d96a73dc1c273a01cefcb7eab2d2d3845a47237f5",
+      "torch_cuda": "12.1",
+      "trainable_parameters": 1089536,
+      "training_sha256": "f304c3a6fcd9e72815431312f93620f8ca4ab29412cf8f5d9684f57fc254e05b",
+      "training_source_sha256": "045c2e09203d6d781c75192d577717fe8dc00cd5ffe3a216cc7f3a8082ad793a",
+      "wall_seconds": 735.796
+    }
+  },
+  "maximum_absolute_macro_f1_loss": 0.02,
+  "min_class_support": 20,
+  "minimum_mean_cloud_fee_saving": 0.5,
+  "prior_m6_opening_log_sha256": "2167b5ca6fb02261b2b0dd4a84e60100667aa7ce9485e8bb9b31cf423c15613f",
+  "reason": "Secondary paired M8 comparison on the original heldout_time after dev-only training and threshold registration. The M6 results were already public. No cross-repository holdout is used.",
+  "reference_decisions_sha256": "e6c3f9dc447856048ee52cecaed19eebd48d0ec6da37590fb0282e335fec20c1",
+  "registered_at_utc": "2026-12-11T02:59:46.550970+00:00",
+  "threshold": null,
+  "threshold_grid": [
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "time_membership_sha256": "6badf64103c38d1bf3a382a79c142dbfe46a8eac99dc89b59ed199e033155f58"
+}

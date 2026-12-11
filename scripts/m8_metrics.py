@@ -15,7 +15,7 @@ from m3_pilot import checksum
 from m6_report import class_intervals
 from m8_data import SETTINGS, read_rows
 from m8_reference import case_path
-from m8_route import accept_local, candidates
+from m8_route import local_answer, route
 from pilot_billing import unconfirmed
 from study_engine import ROOT
 from study_report import at_deadline, bill
@@ -100,7 +100,6 @@ def observations(phase, folder, m1):
                     **row,
                     "local": prediction,
                     "search": found,
-                    "retrieved": candidates(found),
                     "agent": agent["answer"],
                     "agent_seconds": agent["elapsed_seconds"],
                     "fee": fee,
@@ -125,7 +124,7 @@ def label_scores(golds, predicted, labels, min_support):
             "predicted": guessed,
             "correct": tp,
             "f1": 2 * tp / (support + guessed) if support + guessed else None,
-            "in_macro": support >= min_support,
+            "in_macro": support > 0 and support >= min_support,
         }
     vals = [v["f1"] for v in records.values() if v["in_macro"]]
     return {
@@ -136,13 +135,22 @@ def label_scores(golds, predicted, labels, min_support):
     }
 
 
+def delivered(case, mode, threshold):
+    if mode == "agent":
+        return False, case["agent"]
+    if mode == "local":
+        return True, local_answer(case["local"], case["search"])
+    if mode != "cascade":
+        raise ValueError("Unknown comparison mode.")
+    out = route(case["local"], threshold, lambda: case["search"], lambda: {"answer": case["agent"]})
+    return out["route"] == "local", out["result"]["answer"]
+
+
 def policy(data, mode, threshold, cfg):
     chosen = []
     for r in data:
-        direct = mode == "local" or (mode == "cascade" and accept_local(r["local"], threshold, r["search"]))
-        label = r["local"]["label"] if direct else r["agent"]["label"]
-        dup = r["retrieved"] if direct else r["agent"]["duplicates"]
-        paths = [] if direct else r["agent"]["files"]
+        direct, answer = delivered(r, mode, threshold)
+        label, dup, paths = answer["label"], answer["duplicates"], answer.get("files", [])
         chosen.append(
             {
                 "id": r["id"],
