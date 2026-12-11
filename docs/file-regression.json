@@ -1,0 +1,240 @@
+{
+  "cases": [
+    {
+      "issue": "pydantic/pydantic#14021",
+      "m6": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 2,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 6,
+        "final_file_field": "missing_or_invalid",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "pydantic/pydantic#14041",
+      "m6": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "pydantic/pydantic#14310",
+      "m6": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 2,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "pydantic/pydantic#14322",
+      "m6": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 1,
+        "submitted_gold": false,
+        "ungrounded_removed": 1
+      },
+      "m8": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#23860",
+      "m6": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 2,
+        "submitted_gold": true,
+        "ungrounded_removed": 1
+      },
+      "m8": {
+        "code_tool_calls": 0,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#23905",
+      "m6": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": null,
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 1
+      },
+      "m8": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": null,
+        "gold_seen_in_tool_results": true,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#23946",
+      "m6": {
+        "code_tool_calls": 0,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 0,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#23958",
+      "m6": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#24019",
+      "m6": {
+        "code_tool_calls": 1,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 3,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": false,
+        "hit": false,
+        "submitted_file_count": 0,
+        "submitted_gold": false,
+        "ungrounded_removed": 0
+      }
+    },
+    {
+      "issue": "vitejs/vite#24117",
+      "m6": {
+        "code_tool_calls": 5,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      },
+      "m8": {
+        "code_tool_calls": 2,
+        "final_file_field": "list",
+        "final_reason": "token_reserve",
+        "gold_seen_in_tool_results": true,
+        "hit": true,
+        "submitted_file_count": 1,
+        "submitted_gold": true,
+        "ungrounded_removed": 0
+      }
+    }
+  ],
+  "paired": {
+    "both": 3,
+    "neither": 3,
+    "old_only": 4
+  },
+  "source": "archived time decisions only"
+}

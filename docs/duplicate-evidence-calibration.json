@@ -1,0 +1,241 @@
+{
+  "comparison_n": 189,
+  "negatives": 252,
+  "positives": 19,
+  "purged": 1,
+  "selected": {
+    "add": 2.3,
+    "gains": 1,
+    "keep": 1.15,
+    "losses": 0,
+    "net_negatives": 1
+  },
+  "threshold_grid": [
+    {
+      "add": 1.25,
+      "gains": 2,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 29
+    },
+    {
+      "add": 1.25,
+      "gains": 2,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 27
+    },
+    {
+      "add": 1.25,
+      "gains": 2,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 27
+    },
+    {
+      "add": 1.25,
+      "gains": 2,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 26
+    },
+    {
+      "add": 1.4,
+      "gains": 2,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 24
+    },
+    {
+      "add": 1.4,
+      "gains": 2,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 21
+    },
+    {
+      "add": 1.4,
+      "gains": 2,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 21
+    },
+    {
+      "add": 1.4,
+      "gains": 2,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 20
+    },
+    {
+      "add": 1.55,
+      "gains": 2,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 16
+    },
+    {
+      "add": 1.55,
+      "gains": 2,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 13
+    },
+    {
+      "add": 1.55,
+      "gains": 2,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 13
+    },
+    {
+      "add": 1.55,
+      "gains": 2,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 12
+    },
+    {
+      "add": 1.7,
+      "gains": 2,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 13
+    },
+    {
+      "add": 1.7,
+      "gains": 2,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 9
+    },
+    {
+      "add": 1.7,
+      "gains": 2,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 9
+    },
+    {
+      "add": 1.7,
+      "gains": 2,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 8
+    },
+    {
+      "add": 1.85,
+      "gains": 1,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 9
+    },
+    {
+      "add": 1.85,
+      "gains": 1,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 5
+    },
+    {
+      "add": 1.85,
+      "gains": 1,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 5
+    },
+    {
+      "add": 1.85,
+      "gains": 1,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 4
+    },
+    {
+      "add": 2.0,
+      "gains": 1,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 8
+    },
+    {
+      "add": 2.0,
+      "gains": 1,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 4
+    },
+    {
+      "add": 2.0,
+      "gains": 1,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 4
+    },
+    {
+      "add": 2.0,
+      "gains": 1,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 3
+    },
+    {
+      "add": 2.15,
+      "gains": 1,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 7
+    },
+    {
+      "add": 2.15,
+      "gains": 1,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 3
+    },
+    {
+      "add": 2.15,
+      "gains": 1,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 3
+    },
+    {
+      "add": 2.15,
+      "gains": 1,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 2
+    },
+    {
+      "add": 2.3,
+      "gains": 1,
+      "keep": 0.0,
+      "losses": 0,
+      "net_negatives": 6
+    },
+    {
+      "add": 2.3,
+      "gains": 1,
+      "keep": 0.5,
+      "losses": 0,
+      "net_negatives": 2
+    },
+    {
+      "add": 2.3,
+      "gains": 1,
+      "keep": 0.85,
+      "losses": 0,
+      "net_negatives": 2
+    },
+    {
+      "add": 2.3,
+      "gains": 1,
+      "keep": 1.15,
+      "losses": 0,
+      "net_negatives": 1
+    }
+  ],
+  "tune_keys_sha256": "1953516872ab7fa05a31e2cd81a80cc076f5a46297259c7910a7b885867ca7cb",
+  "tune_n": 282
+}
