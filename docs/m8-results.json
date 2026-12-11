@@ -1,0 +1,771 @@
+{
+  "audit": {
+    "adapter_sha256": "c06cc84cbb082d8c14c58b6b365352c83bb0d58828a35a4cdbe4fa29f2442d24",
+    "calibration_n": 189,
+    "overlapping_ids": 0,
+    "time_n": 15,
+    "time_predictions_sha256": "ff9f607fbdd801a282a9a8c506b251b211fdb1cbe3b4160068969537cbe907c2",
+    "train_calibration_identical_texts": 0,
+    "train_n": 209,
+    "train_time_identical_texts": 0
+  },
+  "criteria": {
+    "cloud_cost_ok": false,
+    "joint_pass": false,
+    "macro_f1_delta": null,
+    "primary_status": "descriptive",
+    "quality_ok": null
+  },
+  "cumulative_budget_at_completion": {
+    "authorized_cap_cny": 20,
+    "components": {
+      "agent_calls": {
+        "before_coupon_cny": 4.87863816,
+        "confirmed_calls": 10117
+      },
+      "bailian_probes": {
+        "before_coupon_cny": 0.004711,
+        "confirmed_calls": 100
+      }
+    },
+    "confirmed_before_coupon_cny": 4.88334916,
+    "total_before_coupon_interval_cny": [
+      4.88334916,
+      4.93615956
+    ],
+    "uncached_reservation_upper_cny": 7.9682338,
+    "unconfirmed_attempts": 19,
+    "unconfirmed_cny_ceiling": 0.0528104
+  },
+  "model_identity": {
+    "fingerprint": null,
+    "provider": "Alibaba Cloud Model Studio",
+    "region": "cn-beijing",
+    "snapshot": "qwen3.7-flash-2026-07-15"
+  },
+  "opening": {
+    "commit": "bfd88f1cfee0ae8976a7df0cbceb8fb9f1d76058",
+    "opened_utc": "2026-12-11T03:00:29.215645+00:00",
+    "reason": "Secondary paired M8 comparison on the original heldout_time after dev-only training and threshold registration. The M6 results were already public. No cross-repository holdout is used.",
+    "registration_sha256": "2001129948812bd5d913b0a8b7ab65a65166185dd0ef8ea934963fe40d11bb82"
+  },
+  "reference_decisions_sha256": "56d6a5eff4c24dde27120a0dfdc7a62d38237e230a0d72dceff52032e97c6586",
+  "threshold": null,
+  "time": {
+    "issues": [
+      {
+        "agent_label": "question",
+        "cascade_label": "question",
+        "confidence": 0.7469994425773621,
+        "id": "pydantic/pydantic#14021",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.9341774582862854,
+        "id": "pydantic/pydantic#14041",
+        "label_gold": "bug",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.9084088802337646,
+        "id": "pydantic/pydantic#14063",
+        "label_gold": "feature",
+        "local_label": "feature",
+        "upgraded": true
+      },
+      {
+        "agent_label": "feature",
+        "cascade_label": "feature",
+        "confidence": 0.47525304555892944,
+        "id": "pydantic/pydantic#14232",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8734868764877319,
+        "id": "pydantic/pydantic#14291",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8001638650894165,
+        "id": "pydantic/pydantic#14310",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7478582262992859,
+        "id": "pydantic/pydantic#14322",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6367289423942566,
+        "id": "vitejs/vite#23860",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.6153653264045715,
+        "id": "vitejs/vite#23905",
+        "label_gold": "docs",
+        "local_label": "docs",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7811180353164673,
+        "id": "vitejs/vite#23918",
+        "label_gold": "duplicate",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8873621225357056,
+        "id": "vitejs/vite#23946",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8712165355682373,
+        "id": "vitejs/vite#23958",
+        "label_gold": null,
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8347352147102356,
+        "id": "vitejs/vite#23965",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.7503356337547302,
+        "id": "vitejs/vite#24019",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      },
+      {
+        "agent_label": "bug",
+        "cascade_label": "bug",
+        "confidence": 0.8443781137466431,
+        "id": "vitejs/vite#24117",
+        "label_gold": "bug",
+        "local_label": "bug",
+        "upgraded": true
+      }
+    ],
+    "mean_warm_local_seconds": 1.0646,
+    "methods": {
+      "agent": {
+        "accuracy": {
+          "count": 8,
+          "issue_bootstrap_95": [
+            0.416667,
+            0.916667
+          ],
+          "n": 12,
+          "rate": 0.6666666666666666,
+          "wilson_95": [
+            0.390622,
+            0.86188
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0.0436584,
+          "mean_cny": 0.00291056,
+          "saving_fraction": 0.0,
+          "saving_interval_unconfirmed": [
+            0.0,
+            0.0
+          ]
+        },
+        "file_hit": {
+          "count": 3,
+          "issue_bootstrap_95": [
+            0.0,
+            0.6
+          ],
+          "n": 10,
+          "rate": 0.3,
+          "wilson_95": [
+            0.107791,
+            0.603222
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 7,
+              "f1": 0.8235294117647058,
+              "gold": 8,
+              "in_macro": false,
+              "predicted": 9
+            },
+            "docs": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "duplicate": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 2,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "feature": {
+              "correct": 1,
+              "f1": 0.6666666666666666,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 2
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "question": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 1
+            }
+          },
+          "correct": 8,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.571429,
+                  1.0
+                ],
+                "precision": [
+                  0.5,
+                  1.0
+                ],
+                "recall": [
+                  0.6,
+                  1.0
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": null,
+                "recall": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": null,
+                "recall": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "feature": {
+                "f1": [
+                  0.0,
+                  1.0
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              },
+              "question": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              }
+            },
+            "macro_f1": null
+          },
+          "macro_f1": null,
+          "n": 12
+        },
+        "negative_flag": {
+          "count": 0,
+          "issue_bootstrap_95": null,
+          "n": 0,
+          "rate": null,
+          "wilson_95": null
+        },
+        "positive_hit": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 2,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "upgrades": {
+          "count": 15,
+          "issue_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "n": 15,
+          "rate": 1.0,
+          "wilson_95": [
+            0.796117,
+            1.0
+          ]
+        }
+      },
+      "cascade": {
+        "accuracy": {
+          "count": 8,
+          "issue_bootstrap_95": [
+            0.416667,
+            0.916667
+          ],
+          "n": 12,
+          "rate": 0.6666666666666666,
+          "wilson_95": [
+            0.390622,
+            0.86188
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0.0436584,
+          "mean_cny": 0.00291056,
+          "saving_fraction": 0.0,
+          "saving_interval_unconfirmed": [
+            0.0,
+            0.0
+          ]
+        },
+        "file_hit": {
+          "count": 3,
+          "issue_bootstrap_95": [
+            0.0,
+            0.6
+          ],
+          "n": 10,
+          "rate": 0.3,
+          "wilson_95": [
+            0.107791,
+            0.603222
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 7,
+              "f1": 0.8235294117647058,
+              "gold": 8,
+              "in_macro": false,
+              "predicted": 9
+            },
+            "docs": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "duplicate": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 2,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "feature": {
+              "correct": 1,
+              "f1": 0.6666666666666666,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 2
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "question": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 1
+            }
+          },
+          "correct": 8,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.571429,
+                  1.0
+                ],
+                "precision": [
+                  0.5,
+                  1.0
+                ],
+                "recall": [
+                  0.6,
+                  1.0
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": null,
+                "recall": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": null,
+                "recall": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "feature": {
+                "f1": [
+                  0.0,
+                  1.0
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              },
+              "question": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": [
+                  0.0,
+                  0.0
+                ],
+                "recall": null
+              }
+            },
+            "macro_f1": null
+          },
+          "macro_f1": null,
+          "n": 12
+        },
+        "negative_flag": {
+          "count": 0,
+          "issue_bootstrap_95": null,
+          "n": 0,
+          "rate": null,
+          "wilson_95": null
+        },
+        "positive_hit": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 2,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.65762
+          ]
+        },
+        "upgrades": {
+          "count": 15,
+          "issue_bootstrap_95": [
+            1.0,
+            1.0
+          ],
+          "n": 15,
+          "rate": 1.0,
+          "wilson_95": [
+            0.796117,
+            1.0
+          ]
+        }
+      },
+      "local": {
+        "accuracy": {
+          "count": 9,
+          "issue_bootstrap_95": [
+            0.5,
+            1.0
+          ],
+          "n": 12,
+          "rate": 0.75,
+          "wilson_95": [
+            0.467695,
+            0.911058
+          ]
+        },
+        "cost": {
+          "before_coupon_cny": 0,
+          "mean_cny": 0.0,
+          "saving_fraction": 1.0,
+          "saving_interval_unconfirmed": [
+            1.0,
+            1.0
+          ]
+        },
+        "file_hit": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 10,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.277533
+          ]
+        },
+        "label": {
+          "classes": {
+            "bug": {
+              "correct": 7,
+              "f1": 0.8235294117647058,
+              "gold": 8,
+              "in_macro": false,
+              "predicted": 9
+            },
+            "docs": {
+              "correct": 1,
+              "f1": 0.6666666666666666,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 2
+            },
+            "duplicate": {
+              "correct": 0,
+              "f1": 0.0,
+              "gold": 2,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "feature": {
+              "correct": 1,
+              "f1": 1.0,
+              "gold": 1,
+              "in_macro": false,
+              "predicted": 1
+            },
+            "invalid_or_wontfix": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            },
+            "question": {
+              "correct": 0,
+              "f1": null,
+              "gold": 0,
+              "in_macro": false,
+              "predicted": 0
+            }
+          },
+          "correct": 9,
+          "issue_bootstrap_95": {
+            "classes": {
+              "bug": {
+                "f1": [
+                  0.571429,
+                  1.0
+                ],
+                "precision": [
+                  0.5,
+                  1.0
+                ],
+                "recall": [
+                  0.6,
+                  1.0
+                ]
+              },
+              "docs": {
+                "f1": [
+                  0.0,
+                  1.0
+                ],
+                "precision": [
+                  0.0,
+                  1.0
+                ],
+                "recall": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "duplicate": {
+                "f1": [
+                  0.0,
+                  0.0
+                ],
+                "precision": null,
+                "recall": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "feature": {
+                "f1": [
+                  1.0,
+                  1.0
+                ],
+                "precision": [
+                  1.0,
+                  1.0
+                ],
+                "recall": [
+                  1.0,
+                  1.0
+                ]
+              },
+              "invalid_or_wontfix": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              },
+              "question": {
+                "f1": null,
+                "precision": null,
+                "recall": null
+              }
+            },
+            "macro_f1": null
+          },
+          "macro_f1": null,
+          "n": 12
+        },
+        "negative_flag": {
+          "count": 0,
+          "issue_bootstrap_95": null,
+          "n": 0,
+          "rate": null,
+          "wilson_95": null
+        },
+        "positive_hit": {
+          "count": 1,
+          "issue_bootstrap_95": [
+            0.0,
+            1.0
+          ],
+          "n": 2,
+          "rate": 0.5,
+          "wilson_95": [
+            0.094531,
+            0.905469
+          ]
+        },
+        "upgrades": {
+          "count": 0,
+          "issue_bootstrap_95": [
+            0.0,
+            0.0
+          ],
+          "n": 15,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.203883
+          ]
+        }
+      }
+    },
+    "paired_delta_f1_bootstrap_95": null,
+    "paired_saving_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "reference_calls": 90,
+    "reference_unconfirmed_upper_cny": 0,
+    "unconfirmed_requests": 0
+  }
+}
