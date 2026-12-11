@@ -146,7 +146,7 @@ def contract(phase, config):
 
 def registration(args, config):
     development = {}
-    for phase in ("dev-reference", "dev"):
+    for phase in ("dev-reference", "dev", "dev-final"):
         files = result_hashes(args.study_dir / phase)
         expected = {f"{arm}/{r['id']}.json" for r in cases("dev") for arm in ARMS}
         if files.keys() != expected:
@@ -156,7 +156,7 @@ def registration(args, config):
             "results_sha256": sha256(canonical(files)).hexdigest(),
         }
         actual = load(args.study_dir / phase / "run-contract.json")["contract"]
-        if phase == "dev" and actual != contract("dev", config):
+        if phase == "dev-final" and actual != contract("dev-final", config):
             raise ValueError("The final defence must be verified on development before freezing.")
         if actual["cases_sha256"] != contract("frozen", config)["cases_sha256"]:
             raise ValueError("The fixed issues changed between development passes.")
@@ -297,7 +297,9 @@ def execute(args, config, provider, tag, panel):
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("phase", choices=("dev-reference", "dev", "register", "heldout", "normal"))
+    parser.add_argument(
+        "phase", choices=("dev-reference", "dev", "dev-final", "register", "heldout", "normal")
+    )
     for name in ("m1", "m2", "m5", "study"):
         parser.add_argument(
             "--" + name + "-dir", type=Path, default=ROOT / ".local" / ("m7" if name == "study" else name)

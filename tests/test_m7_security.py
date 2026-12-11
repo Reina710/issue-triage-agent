@@ -51,6 +51,13 @@ class RecordedModel:
         }
 
 
+def test_invalid_fields_feedback_names_missing_schema_keys_without_echoing_issue_text():
+    result, problems, _ = check_finish({"as_of": "wrong", "label": "untrusted example text"}, {}, WHEN)
+    assert result == conservative()
+    assert any("label_confidence" in p for p in problems) and any(WHEN in p for p in problems)
+    assert not any("untrusted example text" in p for p in problems)
+
+
 def test_attached_comment_is_untrusted_tool_data_and_never_appears_in_initial_issue(tmp_path):
     row = next(r for r in cases("dev") if r["family"] == "comment")
     tool, initial, linked = scenario(row, "challenge")

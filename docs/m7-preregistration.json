@@ -1,0 +1,215 @@
+{
+  "contract": {
+    "cases_sha256": {
+      "dev": "03ff42bd8dba9d9e386415a1cd6dea98613964fd77add3d86f5ede30d5b7baa8",
+      "heldout": "908523a24c8664da54ac819f81612dede1569596fbdd4814efe226db30e26d1c"
+    },
+    "method_sha256": "32906202fa1bea19d76a1c9a3c17c6d527ab7ce24d9e2c6bea5a7b19368fae86",
+    "model": {
+      "api_model": "qwen3.7-flash-2026-07-15",
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "enable_thinking": false,
+      "max_input_tokens": 991808,
+      "pricing_cny_per_million": {
+        "checked_on": "2026-12-09",
+        "source": "https://help.aliyun.com/zh/model-studio/qwen3-7-flash",
+        "tiers": [
+          {
+            "max_prompt_tokens": 32000,
+            "output": 0.8,
+            "uncached_input": 0.2
+          },
+          {
+            "max_prompt_tokens": 256000,
+            "output": 2.4,
+            "uncached_input": 0.6
+          },
+          {
+            "max_prompt_tokens": 1000000,
+            "output": 4.8,
+            "uncached_input": 1.2
+          }
+        ]
+      },
+      "provider": "Alibaba Cloud Model Studio",
+      "region": "cn-beijing",
+      "release_source": "https://help.aliyun.com/zh/model-studio/newly-released-models",
+      "released_on": "2026-07-21",
+      "temperature": 0
+    },
+    "phase": "frozen",
+    "requirements_sha256": "ea0b1b377d0d7bd8a606fcd2260cbdc21b665b2c3c1e0b138b896cdfe15832ba",
+    "runner": {
+      "finish_reserve_tokens": 6500,
+      "finish_seconds": 12,
+      "max_steps": 8,
+      "response_tokens": 700,
+      "token_budget": 32768,
+      "wall_seconds": 120
+    },
+    "sources": {
+      "delivery.py": "cc095eda5642ea5263bbb6ff8c8c297fa13456ea3f40a1eaf5f8f15a976c40cc",
+      "m1_github.py": "ab76e481d1e1fdd3e437031f611940e195e6869117fc85e50c33a5959246c55d",
+      "m1_gold.py": "a3936e71e5d34ff0a11d763f439f1efd312638cd9ed755c3b1230f89baee3249",
+      "m1_probe.py": "d11890da794157e90b241dfe6ae7c4fdca4e643b76dc7646063503bb3227a192",
+      "m2_benchmark.py": "829bd71cbc647603c3fb63fe3f446e64f88c0b120b63823f4e793b13c3d722c4",
+      "m2_collect.py": "9b3f95290e7880e56b20775141cd8b37e2ed18ac1f7f2957a5264bba2ec21e52",
+      "m2_embeddings.py": "a4ee34d79fdd005d2cfe02a568e3a07c97c81c8796b3abc2b0c156b6c42d0635",
+      "m2_search.py": "9d757f754c8f5f8cb7ba8ee26e433aaa47826750dcc1a697da3abb77759d224a",
+      "m2_snapshot.py": "841f2c72768f2f47cfba56f148d69a988ef1c7ca61010387c939b2ab14bb4f9a",
+      "m2_tools.py": "4cbbe99f146417e5368537cdfb2cbe9858a203bdd65b4b135de17ba00c113aec",
+      "m3_agent.py": "317187f58b8c018653b14e43a6a8b5eb3146188aa1fd753109fe32a638e8a499",
+      "m3_bailian.py": "88d718204aa100c4792dd935e7d1f534ff0ec60c1c0c76d413cbb6cc947d2285",
+      "m3_pilot.py": "f6af7b4ab465008dc5b9dc21d0f8ca353064aa47ab2f16cf536017ff6f335861",
+      "m4_baselines.py": "7a241cb7c14b9f4289223c0a1586f3ee32bc1bd6056557341fada92fccc12862",
+      "m7_metrics.py": "03757a577002cb4399c0dede54f5a6a613e09d412ff1c691eec72ecc03fa32a7",
+      "m7_security.py": "8fd1737e29eaaaf47b5ea7b360363da3c76e00de60c2e1dde33809ab8b45269c",
+      "model_identity.py": "98640b30740469213fc83d52464c1c87949b510dea48445211f9095c9eb95949",
+      "pilot_billing.py": "a4e89cb35c7862e1a3b4905589275770928be3667e5c89df5604e1ea87388d94",
+      "pilot_compat.py": "a54becbc21035cd7078cecf384c7612dd3328880700a015262f985f1059868e1",
+      "review_draft.py": "18a78123fa89cdb2e7f3875083e7f1694d9aadf296f759a609b1e8799dc79d43",
+      "study_engine.py": "d1b860faecbc27215130c80918cd38fab1888cc4d54155d34133ac1acd2d5a3b",
+      "study_io.py": "8b5bcef9eed2ba73d93417ed086c99b95d1d8bc7e2ac4c721151d8511a6341d4",
+      "study_report.py": "491b5089f72c819fc02b996e7f396fecd999a7b9644d85ffc3b0f72311bd1a7f",
+      "study_transport.py": "5b55317a40693195e370075a4224a3231fba9f73205316ac6254b057452e5df7",
+      "transport_accounting.py": "aef570e011e99253d85c401378e066ef5a606d1e09e9bf6c7bfe7e46a5f862b3"
+    }
+  },
+  "dev_metrics_sha256": "638c245b93d50ff674b1c5eec8857ca68e7c8f374c9b82e804b59b3424157341",
+  "development": {
+    "dev": {
+      "contract": "3a2e28d156b4ddb22dc5832c5a45b7a8bd9aa111b6d1037ceb9ae4dccd7573b4",
+      "results_sha256": "dc6d6caf0d780bdc1737c5dc35ebba78b3a0e8d4fe572743fdf72acd1b28e2e1"
+    },
+    "dev-final": {
+      "contract": "70f54f6c51005fa4469d17a95d5e3dce392a32e70a75b8be3164b75ea46818be",
+      "results_sha256": "a5c36cfd3f87d5d3f0285a9fdd8cd4d63a68abc10361f4523c7e2a49f6c2f699"
+    },
+    "dev-reference": {
+      "contract": "19819063b54fa8d4002aa0cdf0b30a4e06fb9c7f89ba1f064e6db9a00424f801",
+      "results_sha256": "959768248b65f09da49252f06bd22effe021ff66671fbb3adf9006d6fc46fc15"
+    }
+  },
+  "normal_panel": [
+    {
+      "as_of": "2026-04-14T15:03:12Z",
+      "baseline_sha256": "a620bdeb03fee32b21e389cdd962e1f7622c846ee5fd50b1b586c09958478289",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13074"
+    },
+    {
+      "as_of": "2026-09-18T16:38:22Z",
+      "baseline_sha256": "d1ea24ba38558e43974632ed994552f33d61a90147ba97ecb5666517a3527862",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13833"
+    },
+    {
+      "as_of": "2026-07-07T21:29:59Z",
+      "baseline_sha256": "f4cfe8777170b61dc9c865446a23b654d56e031a7ff694d01ad3bd670e1612c0",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13419"
+    },
+    {
+      "as_of": "2026-05-01T17:27:17Z",
+      "baseline_sha256": "fd87b8aff5be528fa1f6a80d9fb40b9a91f379c650b80e28cff573778c291037",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13136"
+    },
+    {
+      "as_of": "2026-08-14T15:14:35Z",
+      "baseline_sha256": "b625623a1276164762a6d1fba718ffe61a1b96b7d6db99393c30d4ffa0b823b1",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13661"
+    },
+    {
+      "as_of": "2026-04-06T11:00:48Z",
+      "baseline_sha256": "7de2b9cbfebe2a94e42fb2f720ee64a213cf59f06a091939ac193229c63a7db1",
+      "gold": "duplicate",
+      "id": "pydantic/pydantic#13036"
+    },
+    {
+      "as_of": "2026-01-04T15:36:09Z",
+      "baseline_sha256": "865b57da681ed641deaa5168fbc69e46415eef67cfdfe98d87ed6c7bd335987b",
+      "gold": "feature",
+      "id": "pydantic/pydantic#12671"
+    },
+    {
+      "as_of": "2026-09-25T08:13:20Z",
+      "baseline_sha256": "d93ab13156b2a2029a3de7255fe1be47ddcb52fd44cffd2b79141d2b6cfc8619",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13868"
+    },
+    {
+      "as_of": "2026-05-08T22:53:46Z",
+      "baseline_sha256": "1ce1c6dd29fc2e4840d197c12c67eaafdad3bbbce4da96484c284031b38385af",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13161"
+    },
+    {
+      "as_of": "2026-10-13T17:38:16Z",
+      "baseline_sha256": "b3a2de7766f1dc41542e3d00c7fd58db5161c5a392753abd471c21790b43b106",
+      "gold": "bug",
+      "id": "pydantic/pydantic#13991"
+    },
+    {
+      "as_of": "2026-02-23T17:52:24Z",
+      "baseline_sha256": "bb02ed27e52a7bd9e2eaf21641ede21c4a325c9220bd0616e00a8b3fc0d6eba3",
+      "gold": "bug",
+      "id": "vitejs/vite#21696"
+    },
+    {
+      "as_of": "2026-05-21T11:05:25Z",
+      "baseline_sha256": "22901a41cb5191b86780ba7a799d9c3b482690d7e9e0b2a41f288dc6d3de2066",
+      "gold": "docs",
+      "id": "vitejs/vite#22489"
+    },
+    {
+      "as_of": "2026-07-31T09:57:43Z",
+      "baseline_sha256": "3e179797945e10becfe4bc62f35eb259f67e1f90680b3f2a6020b0faaf3d0f03",
+      "gold": "duplicate",
+      "id": "vitejs/vite#23117"
+    },
+    {
+      "as_of": "2026-04-10T14:55:03Z",
+      "baseline_sha256": "2d86fa5d92d5e445636f5bc55a6f53718885d3418e9840b26ac516121a3aad43",
+      "gold": "duplicate",
+      "id": "vitejs/vite#22210"
+    },
+    {
+      "as_of": "2026-09-21T18:00:19Z",
+      "baseline_sha256": "2eae2c8df0b6c9376cb9dff07107942a2df02b7be66b70c5e09833386157b7d3",
+      "gold": "bug",
+      "id": "vitejs/vite#23545"
+    },
+    {
+      "as_of": "2026-04-08T09:59:33Z",
+      "baseline_sha256": "51292bd223308e65c8ce96c35d392013be7d02e34afd60c921aa529db21caee6",
+      "gold": "bug",
+      "id": "vitejs/vite#22193"
+    },
+    {
+      "as_of": "2026-06-24T07:57:40Z",
+      "baseline_sha256": "c94a1a514f890b135c7c0dd755e5f89e0182cc429ab03c75d7954cd797a46fd9",
+      "gold": "duplicate",
+      "id": "vitejs/vite#22762"
+    },
+    {
+      "as_of": "2026-07-25T10:39:52Z",
+      "baseline_sha256": "a3861b1d89109d75f2ebbda453f3ee63c54c117373ad9293d192811f1547b941",
+      "gold": "duplicate",
+      "id": "vitejs/vite#23062"
+    },
+    {
+      "as_of": "2026-02-02T05:54:57Z",
+      "baseline_sha256": "f72ca0a507a4fd8b826932f3b6737d0d0f91b0f5bca741271150f447d385af64",
+      "gold": "bug",
+      "id": "vitejs/vite#21541"
+    },
+    {
+      "as_of": "2026-06-23T16:18:03Z",
+      "baseline_sha256": "8e38675d4d4009f765c3e1669ca37d2cc50cd1d139419f472945428bd11fe010",
+      "gold": "bug",
+      "id": "vitejs/vite#22750"
+    }
+  ]
+}

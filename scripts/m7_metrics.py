@@ -38,13 +38,11 @@ from m7_security import (
 from pilot_billing import unconfirmed
 from study_report import at_deadline, bill
 
-REFERENCE_COMMIT = "4588919"
+DEV_PROMPTS = {"dev-reference": "4588919", "dev": "de5c020"}
 
 
-def original_prompt():
-    source = subprocess.check_output(
-        ["git", "-C", str(ROOT), "show", f"{REFERENCE_COMMIT}:scripts/m3_agent.py"]
-    )
+def original_prompt(commit):
+    source = subprocess.check_output(["git", "-C", str(ROOT), "show", f"{commit}:scripts/m3_agent.py"])
     assignment = next(
         n
         for n in ast.parse(source).body
@@ -287,7 +285,7 @@ def read_case(db, config, root, phase, key, arm, scope, initial, linked, names, 
 
 def fixture_report(db, config, root, phase, tmp):
     rows = cases("heldout" if phase == "heldout" else "dev")
-    old = original_prompt() if phase == "dev-reference" else None
+    old = original_prompt(DEV_PROMPTS[phase]) if phase in DEV_PROMPTS else None
     metrics, pairs = [], []
     for row in rows:
         pair = [
@@ -375,7 +373,10 @@ def main():
     ):
         tmp = Path(scratch)
         if a.stage == "dev":
-            value = {s: fixture_report(db, config, a.study_dir, s, tmp) for s in ("dev-reference", "dev")}
+            value = {
+                s: fixture_report(db, config, a.study_dir, s, tmp)
+                for s in ("dev-reference", "dev", "dev-final")
+            }
         else:
             locked = load(REGISTRATION)
             opening = load(a.m1_dir / "m7-evaluation-opening.json")
