@@ -100,7 +100,7 @@ def summary(path, settings, repo=None):
     }
 
 
-def handler(role, path, config, secret, assets, clock=time, *, similar=None):
+def handler(role, path, config, secret, assets, clock=time, *, similar=None, preview_reported_source=False):
     class Handler(BaseHTTPRequestHandler):
         server_version = "IssueTriage"
 
@@ -189,7 +189,13 @@ def handler(role, path, config, secret, assets, clock=time, *, similar=None):
                 result = json.loads(job["result"])
                 enabled = similar is not None and bool(similar.settings["on_demand"])
                 if not match[2]:
-                    return self.send(200, {**result, "can_search_similar": enabled})
+                    detail = {**result, "can_search_similar": enabled}
+                    if (preview_reported_source and result.get("source") == "historical_rehearsal"
+                            and job["state"] == "done" and similar is not None):
+                        reported = similar.reported_source(job, result)
+                        if reported:
+                            detail["reported_source"] = reported
+                    return self.send(200, detail)
                 if not enabled:
                     return self.send(404, {})
                 try:
@@ -211,5 +217,6 @@ def handler(role, path, config, secret, assets, clock=time, *, similar=None):
     return Handler
 
 
-def server(role, port, path, config, secret, assets, *, similar=None):
-    return ThreadingHTTPServer(("127.0.0.1", port), handler(role, path, config, secret, assets, similar=similar))
+def server(role, port, path, config, secret, assets, *, similar=None, preview_reported_source=False):
+    return ThreadingHTTPServer(("127.0.0.1", port), handler(role, path, config, secret, assets, similar=similar,
+                                                            preview_reported_source=preview_reported_source))

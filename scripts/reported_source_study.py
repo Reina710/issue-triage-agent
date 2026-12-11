@@ -8,12 +8,12 @@ from pathlib import Path
 from m1_github import write_json
 from m1_probe import load
 from m2_tools import canonical
+from m3_pilot import checksum
 from m8_data import input_text
 from m8_reference import case_path
 from m9_similar import SimilarSearch
 from repair_history_study import cases
 from study_engine import ROOT
-from m3_pilot import checksum
 
 
 def run(data):

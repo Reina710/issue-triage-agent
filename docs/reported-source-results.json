@@ -1,0 +1,113 @@
+{
+  "development_passed": true,
+  "gains": [
+    {
+      "group": "confirmation",
+      "id": "pydantic/pydantic#12928",
+      "path": "pydantic/mypy.py",
+      "repair_prs": [
+        12929
+      ],
+      "source": "https://github.com/pydantic/pydantic/blob/fbf9c6e7b3937168e1b7648fdc1f1421d9d14b29/pydantic/mypy.py#L1-L3"
+    },
+    {
+      "group": "additional",
+      "id": "pydantic/pydantic#13579",
+      "path": "pydantic/functional_validators.py",
+      "repair_prs": [
+        13680
+      ],
+      "source": "https://github.com/pydantic/pydantic/blob/27f95c789b20aa23306e5ce559327db0e9a10a6e/pydantic/functional_validators.py#L1-L3"
+    },
+    {
+      "group": "main",
+      "id": "pydantic/pydantic#13870",
+      "path": "pydantic/_internal/_docs_extraction.py",
+      "repair_prs": [
+        13874
+      ],
+      "source": "https://github.com/pydantic/pydantic/blob/a9a0e1d1f7805a1b7cc5b5d42e862594a570cf74/pydantic/_internal/_docs_extraction.py#L1-L3"
+    },
+    {
+      "group": "additional",
+      "id": "pydantic/pydantic#13971",
+      "path": "pydantic/json_schema.py",
+      "repair_prs": [
+        13980
+      ],
+      "source": "https://github.com/pydantic/pydantic/blob/68a839f0712c367f17be497b6850ebcb6825d76c/pydantic/json_schema.py#L1-L3"
+    },
+    {
+      "group": "additional",
+      "id": "vitejs/vite#22547",
+      "path": "packages/vite/src/node/config.ts",
+      "repair_prs": [
+        22555
+      ],
+      "source": "https://github.com/vitejs/vite/blob/23de98e1424294a96c5ebe9cdf5d199d287272aa/packages/vite/src/node/config.ts#L1-L3"
+    },
+    {
+      "group": "additional",
+      "id": "vitejs/vite#22690",
+      "path": "packages/vite/src/shared/utils.ts",
+      "repair_prs": [
+        22687
+      ],
+      "source": "https://github.com/vitejs/vite/blob/d18e98544d8a9daf39bf5da557d6307212e9ccd7/packages/vite/src/shared/utils.ts#L1-L3"
+    },
+    {
+      "group": "additional",
+      "id": "vitejs/vite#22700",
+      "path": "packages/vite/src/node/plugins/importAnalysisBuild.ts",
+      "repair_prs": [
+        22759
+      ],
+      "source": "https://github.com/vitejs/vite/blob/3527191cad6c935a3d129506cc9a893c84009037/packages/vite/src/node/plugins/importAnalysisBuild.ts#L1-L3"
+    },
+    {
+      "group": "main",
+      "id": "vitejs/vite#23508",
+      "path": "packages/vite/src/node/plugins/css.ts",
+      "repair_prs": [
+        23688
+      ],
+      "source": "https://github.com/vitejs/vite/blob/bd3a3a96552a900f31c56b0d8be229dcd20618f4/packages/vite/src/node/plugins/css.ts#L1-L3"
+    }
+  ],
+  "gates": {
+    "precision": true,
+    "reach": true,
+    "workload": true
+  },
+  "groups": {
+    "additional": {
+      "added_matches": 5,
+      "added_on_scored": 6,
+      "automatic_hits": 18,
+      "issues": 169,
+      "links_added": 11,
+      "scored": 44,
+      "visible_hits": 23
+    },
+    "confirmation": {
+      "added_matches": 1,
+      "added_on_scored": 1,
+      "automatic_hits": 22,
+      "issues": 114,
+      "links_added": 4,
+      "scored": 33,
+      "visible_hits": 23
+    },
+    "main": {
+      "added_matches": 2,
+      "added_on_scored": 5,
+      "automatic_hits": 34,
+      "issues": 189,
+      "links_added": 13,
+      "scored": 61,
+      "visible_hits": 36
+    }
+  },
+  "predictions_sha256": "0fe30b6a614dc2ece67e8e3ea3cdba528d13068847284872b58f9cfe9da17fc4",
+  "protocol_sha256": "18caafe3e904a68865f40e18263af778c4490601aee942f358855fe4751f8861"
+}

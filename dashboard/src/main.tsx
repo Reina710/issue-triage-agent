@@ -39,6 +39,7 @@ type Summary = {
 };
 type Detail = {
   can_search_similar?: boolean;
+  reported_source?: { path: string; url: string; ref: string };
   answer: {
     label: string;
     needs_info: boolean;
@@ -256,6 +257,11 @@ function JobDetail({ id }: { id: number }) {
       )}
       {answer.files.length > 0 && (
         <p>候选文件 · {answer.files.map((a) => a.path).join("、")}</p>
+      )}
+      {info.reported_source && (
+        <p>报告人点名的源码 · <a href={info.reported_source.url} target="_blank" rel="noreferrer">
+          {info.reported_source.path}
+        </a></p>
       )}
       {info.review_issue && (
         <details className="step">

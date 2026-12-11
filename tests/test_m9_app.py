@@ -87,8 +87,9 @@ def accept(db, cfg, payload, guid=None, now=0):
 
 
 @contextmanager
-def listener(role, db, cfg, tmp_path, similar=None):
-    with server(role, 0, db, lambda: cfg, KEY, tmp_path, similar=similar) as srv:
+def listener(role, db, cfg, tmp_path, similar=None, *, preview_reported_source=False):
+    with server(role, 0, db, lambda: cfg, KEY, tmp_path, similar=similar,
+                preview_reported_source=preview_reported_source) as srv:
         t = Thread(target=srv.serve_forever, daemon=True)
         t.start()
         try:
@@ -102,12 +103,17 @@ def test_similar_lookup_only_runs_on_request_and_preserves_publication(db, tmp_p
     cfg = copy.deepcopy(CFG)
     accept(db, cfg, event())
     job = claim(db, cfg, 1)
-    finish(db, job, 2, result=RESULT)
+    archived_result = {**RESULT, "source": "historical_rehearsal"}
+    finish(db, job, 2, result=archived_result)
     op = build_opener(ProxyHandler({}))
 
     class Lookup:
         settings = {"on_demand": "fusion"}
         calls = 0
+
+        def reported_source(self, queued, result):
+            assert queued["id"] == job["id"] and result == archived_result
+            return {"path": "src/module.py", "url": f"https://github.com/{REPO}/blob/" + "a"*40 + "/src/module.py#L1-L3"}
 
         def query(self, queued, result, runs):
             self.calls += 1
@@ -119,8 +125,12 @@ def test_similar_lookup_only_runs_on_request_and_preserves_publication(db, tmp_p
         saved = dict(conn.execute("SELECT * FROM jobs WHERE id=?", (job["id"],)).fetchone())
     original = preview(saved, policy(cfg, REPO))
     with listener("dashboard", db, cfg, tmp_path, lookup) as url:
+        assert "reported_source" not in json.load(op.open(url + "/api/jobs/" + str(job["id"])))
+    with listener("dashboard", db, cfg, tmp_path, lookup, preview_reported_source=True) as url:
         api = url + "/api/jobs/" + str(job["id"])
-        assert json.load(op.open(api))["can_search_similar"] and lookup.calls == 0
+        detail = json.load(op.open(api))
+        assert detail["can_search_similar"] and lookup.calls == 0
+        assert detail["reported_source"]["path"] == "src/module.py" and detail["answer"] == RESULT["answer"]
         assert json.load(op.open(api + "/similar"))["candidates"][0]["issue"] == 7
         cfg["repositories"][REPO]["installation_id"] += 1
         with pytest.raises(HTTPError, match="404"):

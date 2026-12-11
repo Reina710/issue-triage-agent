@@ -21,7 +21,6 @@ from m3_pilot import checksum
 from m8_data import input_text, read_rows
 from study_engine import ROOT
 
-
 START = "2024-01-01T00:00:00Z"
 
 

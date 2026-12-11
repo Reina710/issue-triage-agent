@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from time import monotonic
@@ -9,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from m3_agent import Replay, conservative
 from m9_agent import delivery
 from named_file import append_named
+from reported_source import source_link
 
 WHEN = "2026-06-02T00:00:00Z"
 SHA = "a" * 40
@@ -132,3 +134,58 @@ def test_named_file_refuses_a_receipt_from_another_commit(tmp_path):
             tmp_path,
             monotonic() + 20,
         )
+
+
+def test_detail_link_requires_an_earlier_revision_and_an_actual_read():
+    revision = {"observed_at": "2026-06-01T00:00:00Z", "commit": SHA}
+    snapshot = SimpleNamespace(
+        revision=lambda _: revision,
+        entries=lambda *_: [(FILE, b"oid", 10)],
+        read_file=lambda *_: {
+            **revision,
+            "path": FILE,
+            "ref": FILE + ":1-2",
+            "start": 1,
+            "end": 2,
+            "lines": ["# lexer", "class Lexer:"],
+        },
+    )
+    names = [tuple(FILE.split("/"))]
+    link = source_link(snapshot, REPO, WHEN, names, [], monotonic() + 10)
+    assert link["url"] == f"https://github.com/{REPO}/blob/{SHA}/{FILE}#L1-L2"
+    assert source_link(snapshot, REPO, WHEN, names, [FILE], monotonic() + 10) is None
+    assert (
+        source_link(
+            snapshot, REPO, WHEN, names, ["a", "b", "c", "d", "e"], monotonic() + 10
+        )
+        is None
+    )
+    revision["observed_at"] = WHEN
+    with pytest.raises(ValueError, match="earlier"):
+        source_link(snapshot, REPO, WHEN, names, [], monotonic() + 10)
+
+
+def test_public_development_and_independent_measures_reconcile():
+    root = Path(__file__).resolve().parents[1] / "docs"
+    study = json.loads((root / "reported-source-results.json").read_bytes())
+    independent = json.loads((root / "named-file-independent.json").read_bytes())
+    parts = study["groups"].values()
+    assert sum(p["visible_hits"] - p["automatic_hits"] for p in parts) == len(
+        study["gains"]
+    )
+    assert (
+        sum(p["issues"] for p in parts) == 472
+        and sum(p["scored"] for p in parts) == 138
+    )
+    assert all(g["repair_prs"] and g["source"] for g in study["gains"])
+    fresh = independent["cases"]
+    assert independent["scored"] == len({r["id"] for r in fresh}) == len(fresh)
+    assert independent["hits"] == sum(
+        any(r["path"] in pr["source_paths"] for pr in r["pulls"]) for r in fresh
+    )
+    assert independent["passed"] == (
+        len(fresh) >= 10 and independent["hits"] >= 0.6 * len(fresh)
+    )
+    assert independent["predictions_sha256"] in (
+        root / "reported-source-method.md"
+    ).read_text(encoding="utf8")

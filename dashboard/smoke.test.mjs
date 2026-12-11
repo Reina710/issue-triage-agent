@@ -8,6 +8,8 @@ test("repository selection, job replay, guard log and narrow screen", async () =
   const repo = "example/demo";
   const detail = {
     can_search_similar: true,
+    reported_source: { path: "src/parser.ts", ref: "src/parser.ts:1-3",
+      url: "https://github.com/example/demo/blob/" + "a".repeat(40) + "/src/parser.ts#L1-L3" },
     answer: {
       label: "docs",
       reply_draft: "Review the example.",
@@ -138,6 +140,8 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     await page.getByRole("button", { name: "查看全部 →" }).click();
     await page.getByRole("button", { name: /Example documentation/ }).click();
     await page.getByText("Review the example.").waitFor();
+    assert.equal(await page.getByRole("link", { name: "src/parser.ts", exact: true }).getAttribute("href"), detail.reported_source.url);
+    assert.equal(await page.getByText(/候选文件/).count(), 0);
     assert.equal(searches, 0);
     await page.getByText("查找相似 Issue").click();
     const similarLink = page.getByRole("link", { name: "#5 Earlier array report" });

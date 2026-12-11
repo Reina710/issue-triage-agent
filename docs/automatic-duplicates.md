@@ -36,6 +36,25 @@ Pydantic 的一对报告说明了漏报。两人都遇到 `model_dump(exclude_de
 
 事后对照原文与当时的仓库树，在有修复标准答案的工单中有 38 条能解析出路径，其中 35 条点名了至少一个实际修复文件。8 条属于现有分诊遗漏的工单。报告人写明的路径可能排在第二个名额之后，这为单独检验“保留已有候选后，追加一条已读源码”提供了依据。 [路径覆盖与现行策略的对照](explicit-source-results.json)
 
+### 这八条能否交付
+
+把上限放回五个、合计至多多给一个文件后，自动追加只在 472 张工单中触发 10 次，仍然没有新增命中。在这八条漏掉的工单中，五条的原 Agent 收尾留有校验问题，另外三条旧回执没有通过现行格式校验。它们均没有进入自动补选。 [自动追加对照](named-file-results.json) · [预先固定的条件](named-file-method.md)
+
+离线详情另设“报告人点名的源码”。打开记录时，用报告原文到创建当时的仓库树解析路径，读取文件开头并给出固定提交的源码链接。该链接供维护者查看。Agent 的自动候选、收费调用和发布草稿保持原样。
+
+| 开发面板 | 有合并修复的工单 | 自动候选命中 | 加入人工来源链接后可见的命中 | 所有工单多显示的链接 |
+| --- | ---: | ---: | ---: | ---: |
+| 主组，189 条 | 61 | 34 | 36 | 13 |
+| 复核组，114 条 | 33 | 22 | 23 | 4 |
+| 其余开发，169 条 | 44 | 18 | 23 | 11 |
+| 合计，472 条 | **138** | **74** | **82** | **28** |
+
+28 条新增链接中，12 条有修复文件可核对，8 条吻合，其余 16 条缺少这项标准答案。以 Pydantic #12928 为例，报告点名的 `pydantic/mypy.py` 可在创建时的提交打开，随后的 PR 也修改了它。 [8 条增益及当时的源码链接](reported-source-results.json) · [该工单](https://github.com/pydantic/pydantic/issues/12928) · [合并修复](https://github.com/pydantic/pydantic/pull/12929/files)
+
+我们在查看新样本的修复结果之前固定了 162 个源码路径预测。其中 58 条有可核验的同仓合并修复，报告里第一个可解析的路径在 **32/58（55.2%）** 的工单里确实被修改。Pydantic 为 18/39，Vite 为 14/19。此前定的启用门槛为 60%，至少要命中 35 条。这组专门抽查原文路径的可靠性，没有运行完整 Agent。Pydantic #8768 说明了差别。原文路径指向 `_model_construction.py`，合并修复改的是 `_generate_schema.py`。 [冻结的抽样与门槛](reported-source-method.md) · [58 个配对及修复 PR](named-file-independent.json) · [该修复的变更文件](https://github.com/pydantic/pydantic/pull/8806/files)
+
+该入口仅供显式开启的本地历史演练预览。已有本地队列和 M2 冻结快照时，可给 `m9_app.py dashboard` 加上 `--frozen-m2 .local/m2 --preview-reported-source`。默认分诊记录、对外草稿和自动定位指标不包含它。
+
 ## 复算
 
 使用原私有数据目录时可运行下列命令复核两份报告。首次生成所需的固定权重、抽样、候选和特征分别由 `duplicate_pairs.py`、`automatic_history.py`、`duplicate_pair_study.py` 生成。正式时间留出、mypy 与时间探测题没有重新评分。
@@ -44,4 +63,7 @@ Pydantic 的一对报告说明了漏报。两人都遇到 `model_dump(exclude_de
 python scripts/automatic_study.py verify --data .local --policy configs/automatic-duplicate-calibration.json --report docs/automatic-duplicate-results.json
 python scripts/duplicate_target_review.py verify --data .local --pair-policy configs/automatic-duplicate-calibration.json --policy configs/duplicate-target-review-calibration.json --report docs/duplicate-target-review-results.json
 python scripts/repair_backfill_study.py verify --explicit-source --data .local --report docs/explicit-source-results.json
+python scripts/named_file_study.py verify --data .local --report docs/named-file-results.json
+python scripts/reported_source_study.py verify --data .local --report docs/reported-source-results.json
+python scripts/named_file_audit.py verify --data .local --report docs/named-file-independent.json
 ```

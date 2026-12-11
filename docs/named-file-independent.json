@@ -1,0 +1,1107 @@
+{
+  "cases": [
+    {
+      "commit": "5463055671c34e74e5dcde3f13f57e7672424ddd",
+      "created": "2024-02-09T00:06:46Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8768",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM5-vCMFzwAAAAK-_yJ6",
+          "pr": 8806,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "a7ace5a0079823ad1387c86a5b12da3d2e61e2b7b3ee11e5949e695c09ec5eb0",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "c66288a633e8ce6a520fd53c6c73c1982b5646cf",
+      "created": "2024-06-20T14:07:27Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9706",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6M8DsbzwAAAAMd4btP",
+          "pr": 9764,
+          "source_paths": [
+            "pydantic/_internal/_std_types_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "8168da99a4c94262357263025e7f1156c94e4879e8bf4ae87a81be3997dde077",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "5de67f7c4f775b5319af9be157f9c7b68995eb1e",
+      "created": "2024-01-15T20:23:33Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8555",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM58InxWzwAAAAM8wt6M",
+          "pr": 9654,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py",
+            "pydantic/_internal/_known_annotated_metadata.py",
+            "pydantic/json_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "41215102112b5cd0b394f1b9c90eccfd293e0019392a92d493f054d0b24194a2",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "8b42832f6b45917aafe38ab21544d4229f53a6e2",
+      "created": "2024-06-03T14:41:39Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9549",
+      "path": "pydantic/type_adapter.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6K9XdOzwAAAAMykTD5",
+          "pr": 10020,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "43b7d74533a6af481b9e7be5175514b760c12f95466b4f9a7003e9ffe03e6066",
+      "ref": "pydantic/type_adapter.py:1-3"
+    },
+    {
+      "commit": "21563d72ef3ce3df232ebbb1ecc2cac3205c657b",
+      "created": "2024-11-01T00:16:35Z",
+      "hit": true,
+      "id": "pydantic/pydantic#10750",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6cpMknzwAAAAOB-aIP",
+          "pr": 10751,
+          "source_paths": [
+            "pydantic/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "27de8fae08a764312e5b5a4bd5021ac8151a577196dbcf0c943627ac07d623d0",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "8db4072388fe5af72175b11007259e739bf2908a",
+      "created": "2024-12-02T13:23:12Z",
+      "hit": false,
+      "id": "pydantic/pydantic#11024",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6hpH8ezwAAAAOoJC4h",
+          "pr": 11143,
+          "source_paths": [
+            "pydantic/_internal/_generics.py"
+          ]
+        }
+      ],
+      "read_sha256": "7082a55db96018f44c6b4408bb1562442401eafbe3f2115fbb99394723187e78",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "c067c1b9d0e5ffdf5b0fd53bf0e138cb5924f750",
+      "created": "2024-01-04T16:38:58Z",
+      "hit": true,
+      "id": "pydantic/pydantic#8488",
+      "path": "pydantic/config.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM57JF8IzwAAAAKnkuX5",
+          "pr": 8495,
+          "source_paths": [
+            "pydantic/config.py"
+          ]
+        }
+      ],
+      "read_sha256": "999146d877bbd5e60a65ccfc4b68e2032e5294695ad81eabc602a0162c014b58",
+      "ref": "pydantic/config.py:1-3"
+    },
+    {
+      "commit": "7af856a1098406aea84bcadfd0f3de6b7901526c",
+      "created": "2024-04-11T19:13:47Z",
+      "hit": true,
+      "id": "pydantic/pydantic#9216",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6FaxzUzwAAAALmThUe",
+          "pr": 9223,
+          "source_paths": [
+            "pydantic/aliases.py",
+            "pydantic/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "4ca3ce5228bdc2a7eb6f5c85c6ecef91edad55dbb3541e073d75c0aea69ea6eb",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "6c38dc93f40a47f4d1350adca9ec0d72502e223f",
+      "created": "2025-03-31T16:26:12Z",
+      "hit": false,
+      "id": "pydantic/pydantic#11661",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6wfOQhzwAAAAP6-y_h",
+          "pr": 11670,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "d536ee1eb4b4dadbb188cc0237c2e669de76a896efcc93346942bd4f131affb7",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "a2846da63905181ad3c98b2c87a68165e0193233",
+      "created": "2025-03-18T14:33:59Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11574",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6ukRe-zwAAAAPuPgvY",
+          "pr": 11579,
+          "source_paths": [
+            "pydantic/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "0cafad57437b35f068209ff8ad226e5f6c5407f5ebe95257ad7e5000a8d24906",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "f839721eab806e812d9b5276c961cfd78a056812",
+      "created": "2025-10-08T08:06:04Z",
+      "hit": false,
+      "id": "pydantic/pydantic#12353",
+      "path": "pydantic/functional_validators.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM7QRzWTzwAAAASx7WFb",
+          "pr": 12355,
+          "source_paths": [
+            "pydantic/_internal/_decorators.py"
+          ]
+        }
+      ],
+      "read_sha256": "925a21180140bcb3a6874e83cdff749ae484ebd128f3b4665e6a5cb9d8ff00ba",
+      "ref": "pydantic/functional_validators.py:1-3"
+    },
+    {
+      "commit": "f9f4aee799ceb65b25b2f95a3c030b7df2e929d1",
+      "created": "2024-11-22T14:36:45Z",
+      "hit": false,
+      "id": "pydantic/pydantic#10946",
+      "path": "pydantic/type_adapter.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6f8SL4zwAAAAOXQAAG",
+          "pr": 10947,
+          "source_paths": [
+            "pydantic/networks.py",
+            "pydantic/types.py"
+          ]
+        }
+      ],
+      "read_sha256": "efeb1e377f3be3d8d4d9e768cedeea567737526f0fcdad73448716e3b8ada6b8",
+      "ref": "pydantic/type_adapter.py:1-3"
+    },
+    {
+      "commit": "88c75cd5adbfbfea4ff1aceb597c93f238db8dcb",
+      "created": "2025-06-04T11:16:14Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11948",
+      "path": "pydantic/functional_validators.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM650KvXzwAAAAQ4JPI3",
+          "pr": 11954,
+          "source_paths": [
+            "pydantic/functional_validators.py"
+          ]
+        }
+      ],
+      "read_sha256": "3a2e0283330b7f005003046c10f07fdacf22865f2e4ad532d1287d27ff24050d",
+      "ref": "pydantic/functional_validators.py:1-3"
+    },
+    {
+      "commit": "1dcddac2c5e1ac2361fc897f804f44338a1d8067",
+      "created": "2025-03-28T16:36:10Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11646",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6wOtBKzwAAAAP6-Pju",
+          "pr": 11666,
+          "source_paths": [
+            "pydantic/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "aa6a5bad5d7817dd1cf2f0349b1ed9186944dd6a2580615259675b1b446bc2bd",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "903041574c49de873498b36daea5aadd5db63e50",
+      "created": "2024-05-21T15:24:30Z",
+      "hit": true,
+      "id": "pydantic/pydantic#9472",
+      "path": "pydantic/fields.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6JmdlSzwAAAAMFIIRt",
+          "pr": 9484,
+          "source_paths": [
+            "pydantic/fields.py"
+          ]
+        }
+      ],
+      "read_sha256": "1577e08459ca072d66397faad857b63c03a0f949922571e6027f30d6c5cf9595",
+      "ref": "pydantic/fields.py:1-3"
+    },
+    {
+      "commit": "714c0df09f48cd24579dd2b1c744d9b5da4f2911",
+      "created": "2024-08-26T22:14:20Z",
+      "hit": true,
+      "id": "pydantic/pydantic#10239",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6USgnJzwAAAANEKvcd",
+          "pr": 10242,
+          "source_paths": [
+            "pydantic/_internal/_model_construction.py"
+          ]
+        }
+      ],
+      "read_sha256": "85a684e2807fa7913f705d0c2c575811d0ef89ea4bdafb53855433de77934283",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "3259d7c2f173a0d7b872adecba49ff42d8b7cc2f",
+      "created": "2024-03-27T16:21:24Z",
+      "hit": true,
+      "id": "pydantic/pydantic#9122",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6DzMT5zwAAAALrVGUD",
+          "pr": 9168,
+          "source_paths": [
+            "pydantic/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "f57cafbcfa2876001564a7c187bb5671b47e132f3a5eff4c8cbdb8c2353a9d29",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "5e1c553cba335a40b701511c339b10a0ec58b08a",
+      "created": "2024-03-11T05:31:18Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8984",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6B1ajOzwAAAAON3ESt",
+          "pr": 10809,
+          "source_paths": [
+            "pydantic/_internal/_core_utils.py",
+            "pydantic/errors.py"
+          ]
+        }
+      ],
+      "read_sha256": "e04c8428599f7c044ec21f933a4c2da17f5d221ed32dde06a5202c858823ef68",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "19400114fd6abdca33d4617e25725e02a1f0854f",
+      "created": "2024-10-14T02:16:47Z",
+      "hit": false,
+      "id": "pydantic/pydantic#10618",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6aDRMKzwAAAANsAfZP",
+          "pr": 10621,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "8eb2a8b0c56f3c6ffd0de68851076ea942923277ed03c2e62f4e9b004287cea2",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "aee6057378ccfec02126bf9c984a9b6d6b411777",
+      "created": "2024-12-03T12:58:52Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11033",
+      "path": "pydantic/json_schema.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6h0yctzwAAAAOoCW9m",
+          "pr": 11085,
+          "source_paths": [
+            "pydantic/_internal/_core_metadata.py",
+            "pydantic/_internal/_core_utils.py",
+            "pydantic/functional_validators.py",
+            "pydantic/json_schema.py"
+          ]
+        }
+      ],
+      "read_sha256": "03191782946132a7070223af201b311fc6c75a365c3e3beee77635c1718d0080",
+      "ref": "pydantic/json_schema.py:1-3"
+    },
+    {
+      "commit": "b9fb3f110d6653653fb48a44430e7d2fca886ae9",
+      "created": "2025-03-15T16:38:46Z",
+      "hit": false,
+      "id": "pydantic/pydantic#11561",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6uLkyuzwAAAAPpXdc5",
+          "pr": 11568,
+          "source_paths": [
+            "pydantic/fields.py"
+          ]
+        }
+      ],
+      "read_sha256": "e11ddcef3e94fc809a7351df3d000a5a156dcf666a43b6fe5c013c82f9859fbc",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "b785d5b1db4eccb922dd2bf17faea5fc842e6a57",
+      "created": "2024-01-27T14:26:24Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8652",
+      "path": "pydantic/_internal/_core_utils.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM59Yo3JzwAAAAM2Fz4d",
+          "pr": 10064,
+          "source_paths": [
+            "pydantic/_internal/_config.py",
+            "pydantic/_internal/_model_construction.py",
+            "pydantic/config.py"
+          ]
+        }
+      ],
+      "read_sha256": "815b68c618e6fd4336c6828bf5e0adc85bdc951efa58dfd2503b80767a787f72",
+      "ref": "pydantic/_internal/_core_utils.py:1-3"
+    },
+    {
+      "commit": "00ff77ed37589d924d3c10e0d5a48a7ef679a0d7",
+      "created": "2024-05-31T23:28:32Z",
+      "hit": true,
+      "id": "pydantic/pydantic#9536",
+      "path": "pydantic/validate_call_decorator.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6KzVNDzwAAAAMYy7aK",
+          "pr": 9760,
+          "source_paths": [
+            "pydantic/_internal/_typing_extra.py",
+            "pydantic/_internal/_validate_call.py",
+            "pydantic/validate_call_decorator.py"
+          ]
+        }
+      ],
+      "read_sha256": "777d0767db8bd38740c7af75273abc214b992cd6dfcc0db0d734c7779137ec27",
+      "ref": "pydantic/validate_call_decorator.py:1-3"
+    },
+    {
+      "commit": "1f051eb2bbaedc91b18728e5d2a358f761b525ee",
+      "created": "2025-08-14T09:00:27Z",
+      "hit": true,
+      "id": "pydantic/pydantic#12165",
+      "path": "pydantic/type_adapter.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM7F-KBnzwAAAASu5DFg",
+          "pr": 12324,
+          "source_paths": [
+            "pydantic/type_adapter.py"
+          ]
+        }
+      ],
+      "read_sha256": "5553df1f74beee4723764fd49d61dc1156c8e35c08d5e0d27f8084b54b5ab076",
+      "ref": "pydantic/type_adapter.py:1-3"
+    },
+    {
+      "commit": "32f405bcf6171602ffe754f1fca1681c5ddee96e",
+      "created": "2024-12-09T19:04:18Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11073",
+      "path": "pydantic/validate_call_decorator.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6imdRlzwAAAAOkytgZ",
+          "pr": 11093,
+          "source_paths": [
+            "pydantic/_internal/_generate_schema.py",
+            "pydantic/_internal/_namespace_utils.py",
+            "pydantic/validate_call_decorator.py"
+          ]
+        }
+      ],
+      "read_sha256": "d80c286d6261bb1fc56cb2c636c46fc24e902cf3545f5ef4716d9c06aadbbd72",
+      "ref": "pydantic/validate_call_decorator.py:1-3"
+    },
+    {
+      "commit": "3e871258bd5ea7caa7f18c0b810d8b1e915bd8f2",
+      "created": "2024-01-25T03:29:26Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8633",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM59I7xwzwAAAAKz9Ffl",
+          "pr": 8642,
+          "source_paths": [
+            "pydantic/_internal/_model_construction.py"
+          ]
+        }
+      ],
+      "read_sha256": "e14a61c41b7377a2e856578501619ba7ad8ffd44a9ce011c2f7a456b5ae91d56",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "bdb04ac7ffa804279b167e3bc4773f82b726196b",
+      "created": "2024-10-22T10:55:09Z",
+      "hit": false,
+      "id": "pydantic/pydantic#10684",
+      "path": "pydantic/v1/tools.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6bRnyPzwAAAANzZLVS",
+          "pr": 10662,
+          "source_paths": [
+            "pydantic/networks.py"
+          ]
+        }
+      ],
+      "read_sha256": "80bd0b924cce1c16ff37e07d8ebf91234aa7546ead45823d5c379f72ffb2f768",
+      "ref": "pydantic/v1/tools.py:1-3"
+    },
+    {
+      "commit": "3f84e44103ec3e913f43db144db75fc1af6293ac",
+      "created": "2024-01-03T23:21:41Z",
+      "hit": false,
+      "id": "pydantic/pydantic#8480",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM57EfXQzwAAAAKs4XyK",
+          "pr": 8537,
+          "source_paths": [
+            "pydantic/types.py"
+          ]
+        }
+      ],
+      "read_sha256": "c831fcd303a4ae53a385ffa2c466478a147d211dee802f417a642c5e00d40148",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "4e055d56471651bca5ce8907c671bc6339d309fe",
+      "created": "2025-01-09T21:01:54Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11248",
+      "path": "pydantic/networks.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6loE4VzwAAAAO8fERY",
+          "pr": 11330,
+          "source_paths": [
+            "pydantic/networks.py"
+          ]
+        }
+      ],
+      "read_sha256": "cfa5756f887ea770b2e231ef493576a0c88352f34cfad49a9dd75083858751f8",
+      "ref": "pydantic/networks.py:1-3"
+    },
+    {
+      "commit": "625dd4284b266c17f0b70d282f237dd3ee7ec9f2",
+      "created": "2025-04-17T08:03:32Z",
+      "hit": true,
+      "id": "pydantic/pydantic#11765",
+      "path": "pydantic/config.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6y6xx-zwAAAAQHSKBh",
+          "pr": 11766,
+          "source_paths": [
+            "pydantic/config.py"
+          ]
+        }
+      ],
+      "read_sha256": "51e637223c7ddc3d86e96ffff7bcb66834eac0c362054b5ca4fb35680583f140",
+      "ref": "pydantic/config.py:1-3"
+    },
+    {
+      "commit": "5d5b8af26ba92fdaacfe22b8bb508c2e002d7809",
+      "created": "2024-09-14T22:01:20Z",
+      "hit": true,
+      "id": "pydantic/pydantic#10411",
+      "path": "pydantic/_internal/_config.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6WmTB0zwAAAANSGnSZ",
+          "pr": 10412,
+          "source_paths": [
+            "pydantic/_internal/_config.py"
+          ]
+        }
+      ],
+      "read_sha256": "06b05c7e8eda5cde8597f8c9b8da02eb12b92d3afd6e860db0687b572793ed47",
+      "ref": "pydantic/_internal/_config.py:1-3"
+    },
+    {
+      "commit": "e108fd175401b66c669f7e96e6c52c8e8d5efea2",
+      "created": "2024-06-27T18:24:36Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9780",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6Nyg0kzwAAAAMaD16v",
+          "pr": 9781,
+          "source_paths": [
+            "pydantic/_internal/_typing_extra.py"
+          ]
+        }
+      ],
+      "read_sha256": "6f2fd92e9d695e5d4e02e15ecacaa3fbb2baea634ed8c5f9d89c9bcb8a1dddbd",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "a3b7214a1d6ac8e32c29e9d4436ea6a9e253ead7",
+      "created": "2024-03-21T13:04:57Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9069",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6DI43rzwAAAALZSsYY",
+          "pr": 9097,
+          "source_paths": [
+            "pydantic/_internal/_typing_extra.py"
+          ]
+        }
+      ],
+      "read_sha256": "72a6ffd27479e3c933aee7695010506c8cdeef79f2dfa83a1811f7527a7c28f9",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "f5d6acfe19fca38fad802458dab2b4c859182d7b",
+      "created": "2024-08-15T20:34:02Z",
+      "hit": false,
+      "id": "pydantic/pydantic#10150",
+      "path": "pydantic/validate_call_decorator.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6TKIEozwAAAANQoBH3",
+          "pr": 10380,
+          "source_paths": [
+            "pydantic/_internal/_fields.py",
+            "pydantic/_internal/_validate_call.py"
+          ]
+        }
+      ],
+      "read_sha256": "8b80a49712a4da9482b97522a7c586bb178b276c45a429f9c07d6adfbf907592",
+      "ref": "pydantic/validate_call_decorator.py:1-3"
+    },
+    {
+      "commit": "f794f6598bf23895bed6d01242efb47aa50ecff6",
+      "created": "2024-03-25T11:51:38Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9098",
+      "path": "pydantic/main.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6DdjqlzwAAAALcz9ty",
+          "pr": 9134,
+          "source_paths": [
+            "pydantic/_internal/_model_construction.py"
+          ]
+        }
+      ],
+      "read_sha256": "4b53cec3dadfc8dbeaab7f2c7361e048fae0b40334f69acdd79eb9694c7af589",
+      "ref": "pydantic/main.py:1-3"
+    },
+    {
+      "commit": "3e871258bd5ea7caa7f18c0b810d8b1e915bd8f2",
+      "created": "2024-01-24T18:53:31Z",
+      "hit": true,
+      "id": "pydantic/pydantic#8629",
+      "path": "pydantic/fields.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM59GneZzwAAAAK-00Dw",
+          "pr": 8801,
+          "source_paths": [
+            "pydantic/fields.py"
+          ]
+        }
+      ],
+      "read_sha256": "0d9bdaf3b93529150363a15540791a97fb9fb5a9448dabaadfe360c55e3a011a",
+      "ref": "pydantic/fields.py:1-3"
+    },
+    {
+      "commit": "0672da169cb11816080ad724ff012966d67e9f4b",
+      "created": "2024-08-25T15:19:12Z",
+      "hit": true,
+      "id": "pydantic/pydantic#10228",
+      "path": "pydantic/_internal/_repr.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6UIxIhzwAAAANaZfjl",
+          "pr": 10479,
+          "source_paths": [
+            "pydantic/_internal/_repr.py"
+          ]
+        }
+      ],
+      "read_sha256": "8089293a42d0cd5f03142c6b0cfbc4942a69571155ed6cd8e3d291f130d059d9",
+      "ref": "pydantic/_internal/_repr.py:1-3"
+    },
+    {
+      "commit": "534a446032adaa7576f7ac7aa9c2c41d55695d7f",
+      "created": "2024-03-14T09:03:47Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9012",
+      "path": "pydantic/version.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6CSNXxzwAAAASuqFeZ",
+          "pr": 12322,
+          "source_paths": [
+            "docs/plugins/main.py"
+          ]
+        }
+      ],
+      "read_sha256": "1a7d2b9ca00669c5f3ae984e68e445b9b20b139a5e2f875b83466d8b7be141de",
+      "ref": "pydantic/version.py:1-3"
+    },
+    {
+      "commit": "b844ea7ae652b88fd002ef040d606ae3262c1010",
+      "created": "2024-04-16T06:38:44Z",
+      "hit": false,
+      "id": "pydantic/pydantic#9257",
+      "path": "pydantic/_internal/_model_construction.py",
+      "pulls": [
+        {
+          "event": "CE_lADOBWBCuM6F03_PzwAAAALq50DZ",
+          "pr": 9279,
+          "source_paths": [
+            "pydantic/_internal/_known_annotated_metadata.py"
+          ]
+        }
+      ],
+      "read_sha256": "53a998e925e84ed7b078d0bca3b1adc113f3a306177e1eca13f27ff4b23bb7e1",
+      "ref": "pydantic/_internal/_model_construction.py:1-3"
+    },
+    {
+      "commit": "22b299429599834bf1855b53264a28ae5ff8f888",
+      "created": "2024-07-07T17:32:50Z",
+      "hit": true,
+      "id": "vitejs/vite#17627",
+      "path": "packages/vite/src/node/server/index.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6Os8ZwzwAAAAMl2NP2",
+          "pr": 17628,
+          "source_paths": [
+            "packages/vite/src/node/index.ts",
+            "packages/vite/src/node/server/hmr.ts",
+            "packages/vite/src/node/server/index.ts"
+          ]
+        }
+      ],
+      "read_sha256": "8322620ef00c6ceccf777b0207e5ff212b33c1c97be09d0833fe5069be54d991",
+      "ref": "packages/vite/src/node/server/index.ts:1-3"
+    },
+    {
+      "commit": "993d45bf45400157e0a7bec91e038fc87d598dac",
+      "created": "2024-09-16T16:01:10Z",
+      "hit": true,
+      "id": "vitejs/vite#18117",
+      "path": "packages/vite/src/node/plugins/css.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6Wu3hrzwAAAANbBeAz",
+          "pr": 18125,
+          "source_paths": [
+            "packages/vite/src/node/plugins/css.ts"
+          ]
+        }
+      ],
+      "read_sha256": "e058cd3abe315450f53e9039fdf8e47e71fcf1fcdc3225ea10f0fea14845702f",
+      "ref": "packages/vite/src/node/plugins/css.ts:1-3"
+    },
+    {
+      "commit": "fdb36e076969c763d4249f6db890f8bf26e9f5d1",
+      "created": "2025-02-05T07:05:13Z",
+      "hit": true,
+      "id": "vitejs/vite#19360",
+      "path": "packages/vite/src/node/plugins/manifest.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6ozk4GzwAAAAPFGVmX",
+          "pr": 19361,
+          "source_paths": [
+            "packages/vite/src/node/plugins/manifest.ts"
+          ]
+        }
+      ],
+      "read_sha256": "89183207808145b78e9b4f39cf486cd90ff0a35506ab7fcde9072937f78919b6",
+      "ref": "packages/vite/src/node/plugins/manifest.ts:1-3"
+    },
+    {
+      "commit": "f19ffbcf3111df45206e95909592b2b75ec76e10",
+      "created": "2025-01-29T21:19:28Z",
+      "hit": false,
+      "id": "vitejs/vite#19316",
+      "path": "packages/vite/src/node/cli.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6oC-LJzwAAAAPEEg1a",
+          "pr": 19347,
+          "source_paths": [
+            "packages/vite/src/node/optimizer/scan.ts"
+          ]
+        },
+        {
+          "event": "CE_lADOD1jqbs6oC-LJzwAAAAPE81Jr",
+          "pr": 19356,
+          "source_paths": [
+            "packages/vite/src/node/idResolver.ts",
+            "packages/vite/src/node/optimizer/scan.ts",
+            "packages/vite/src/node/server/pluginContainer.ts"
+          ]
+        }
+      ],
+      "read_sha256": "ab339824c9b3c660161ecd30dddc31bf9beee5fa5e32c4583da20b0e58cd2eb0",
+      "ref": "packages/vite/src/node/cli.ts:1-3"
+    },
+    {
+      "commit": "8ce86833f2eccb8a845f87e2fba20abf5dfecd6b",
+      "created": "2024-08-31T01:02:56Z",
+      "hit": true,
+      "id": "vitejs/vite#17984",
+      "path": "packages/vite/src/node/plugins/css.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6U6773zwAAAAN0vajM",
+          "pr": 18001,
+          "source_paths": [
+            "packages/vite/src/node/plugins/css.ts",
+            "packages/vite/src/types/shims.d.ts",
+            "packages/vite/types/cssPreprocessorOptions.d.ts"
+          ]
+        }
+      ],
+      "read_sha256": "b048885cb556a3653211254112fb716c06d6bb83dbb4b03c3a2e86b5202f826d",
+      "ref": "packages/vite/src/node/plugins/css.ts:1-3"
+    },
+    {
+      "commit": "b05c405f6884f9612fd8b6c1e7587a553cf58baf",
+      "created": "2024-04-07T19:26:36Z",
+      "hit": false,
+      "id": "vitejs/vite#16375",
+      "path": "packages/vite/src/shared/hmr.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6E6c_EzwAAAAO8VHZY",
+          "pr": 18840,
+          "source_paths": [
+            "packages/vite/src/node/plugins/importAnalysis.ts"
+          ]
+        }
+      ],
+      "read_sha256": "211351cc6e30e3d2074bec4edf96cde23ce26680034b7a7f11bff3ae084f0da6",
+      "ref": "packages/vite/src/shared/hmr.ts:1-3"
+    },
+    {
+      "commit": "29a260cb16025408defc2e8186d1fbf17ee099ac",
+      "created": "2024-06-13T14:57:22Z",
+      "hit": false,
+      "id": "vitejs/vite#17467",
+      "path": "packages/vite/src/node/plugins/resolve.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6MJx8pzwAAAAcwJdh0",
+          "pr": 23437,
+          "source_paths": [
+            "packages/vite/src/node/utils.ts"
+          ]
+        }
+      ],
+      "read_sha256": "646665c6a05729488c1fcc30be25fbaa0633d8d8726653ff29a40d4a9e5dab62",
+      "ref": "packages/vite/src/node/plugins/resolve.ts:1-3"
+    },
+    {
+      "commit": "cf10b416afde904657784722a874f7183630c4bb",
+      "created": "2025-02-05T04:07:52Z",
+      "hit": true,
+      "id": "vitejs/vite#19358",
+      "path": "packages/vite/src/node/constants.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6oykBhzwAAAAQjH72V",
+          "pr": 20007,
+          "source_paths": [
+            "packages/vite/scripts/generateTarget.ts",
+            "packages/vite/src/node/build.ts",
+            "packages/vite/src/node/cli.ts",
+            "packages/vite/src/node/constants.ts",
+            "packages/vite/src/node/optimizer/index.ts",
+            "packages/vite/src/node/plugins/css.ts"
+          ]
+        }
+      ],
+      "read_sha256": "2c2dfcb3304da5109f1d0effe3ebac1d696a7c399026ca54c35e29081d68ec5a",
+      "ref": "packages/vite/src/node/constants.ts:1-3"
+    },
+    {
+      "commit": "4f5845a3182fc950eb9cd76d7161698383113b18",
+      "created": "2025-01-17T13:36:42Z",
+      "hit": true,
+      "id": "vitejs/vite#19218",
+      "path": "packages/vite/src/node/ssr/ssrTransform.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6mn_pyzwAAAAO8Rc0B",
+          "pr": 19226,
+          "source_paths": [
+            "packages/vite/src/node/ssr/ssrTransform.ts"
+          ]
+        }
+      ],
+      "read_sha256": "e90ab04af4c388fce445b71eb2c9da4f7c2b4a651a7a38263d6c27e998018b70",
+      "ref": "packages/vite/src/node/ssr/ssrTransform.ts:1-3"
+    },
+    {
+      "commit": "302f8091b2a5e342f90d98c97331d2177bb48336",
+      "created": "2025-09-25T08:49:55Z",
+      "hit": false,
+      "id": "vitejs/vite#20840",
+      "path": "packages/vite/src/node/ssr/fetchModule.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs7NyvapzwAAAATBYQ8F",
+          "pr": 20924,
+          "source_paths": [
+            "packages/vite/src/module-runner/runner.ts",
+            "packages/vite/src/node/server/environment.ts",
+            "packages/vite/src/node/utils.ts",
+            "packages/vite/src/shared/builtin.ts",
+            "packages/vite/src/shared/invokeMethods.ts"
+          ]
+        }
+      ],
+      "read_sha256": "ad103ce6f7313ad952089617a98908905e08cdd4296b52eb8e058b47280106a9",
+      "ref": "packages/vite/src/node/ssr/fetchModule.ts:1-3"
+    },
+    {
+      "commit": "167006e74751a66776f4f48316262449b19bf186",
+      "created": "2024-07-12T10:43:51Z",
+      "hit": true,
+      "id": "vitejs/vite#17668",
+      "path": "packages/vite/src/types/terser.d.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6PXbkOzwAAAAMk6jYO",
+          "pr": 17669,
+          "source_paths": [
+            "packages/vite/src/types/terser.d.ts"
+          ]
+        }
+      ],
+      "read_sha256": "759444f5037b5a34b60c4e0dd31e3562257203bc24e9c88500fb95d5d753a332",
+      "ref": "packages/vite/src/types/terser.d.ts:1-3"
+    },
+    {
+      "commit": "96f73d16c8501013be57aee1c8a2353a56460281",
+      "created": "2025-04-24T15:23:08Z",
+      "hit": true,
+      "id": "vitejs/vite#19931",
+      "path": "packages/vite/src/node/optimizer/esbuildDepPlugin.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6z3a4BzwAAAAQO9dVR",
+          "pr": 19940,
+          "source_paths": [
+            "packages/vite/src/node/optimizer/esbuildDepPlugin.ts"
+          ]
+        }
+      ],
+      "read_sha256": "90340d312e1ce3944eb4f48707a0a57694c25fd6dbaff8eff5685fba220f08f9",
+      "ref": "packages/vite/src/node/optimizer/esbuildDepPlugin.ts:1-3"
+    },
+    {
+      "commit": "cc54e294746d3eac868de96f85d98dd0fa0cda11",
+      "created": "2025-09-14T08:48:00Z",
+      "hit": true,
+      "id": "vitejs/vite#20769",
+      "path": "packages/vite/src/node/plugins/importAnalysis.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs7LiWEgzwAAAASd0i_b",
+          "pr": 20768,
+          "source_paths": [
+            "packages/vite/src/node/plugins/importAnalysis.ts"
+          ]
+        }
+      ],
+      "read_sha256": "6c17d041f376e836fb25f93a884ca161f184a020db796abce0ffa3d513deaef5",
+      "ref": "packages/vite/src/node/plugins/importAnalysis.ts:1-3"
+    },
+    {
+      "commit": "925cefe8ee5c88c9b5b6fa525f46addc4a8aef83",
+      "created": "2025-09-22T21:59:47Z",
+      "hit": true,
+      "id": "vitejs/vite#20817",
+      "path": "packages/vite/src/node/optimizer/index.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs7NNnn3zwAAAATBVmyW",
+          "pr": 20833,
+          "source_paths": [
+            "packages/vite/src/node/optimizer/index.ts"
+          ]
+        }
+      ],
+      "read_sha256": "1cac5e9ad4eee14bdebb258b5046502fb17d6c5190871770b0e00e31cdbae9e8",
+      "ref": "packages/vite/src/node/optimizer/index.ts:1-3"
+    },
+    {
+      "commit": "88af2ae7df77160e7d11a9fa147a4967c8499f13",
+      "created": "2025-09-16T06:22:56Z",
+      "hit": true,
+      "id": "vitejs/vite#20781",
+      "path": "packages/vite/src/node/plugins/importAnalysis.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs7L4q6azwAAAAUhhKjq",
+          "pr": 21093,
+          "source_paths": [
+            "packages/vite/src/node/plugins/importAnalysis.ts"
+          ]
+        }
+      ],
+      "read_sha256": "4474400ac4bc8fe03bf01c3a9d9cb74d795de7483781c81afabc690634aa52b9",
+      "ref": "packages/vite/src/node/plugins/importAnalysis.ts:1-3"
+    },
+    {
+      "commit": "a55f8ba3e43108de340610d4d021dcd926be5876",
+      "created": "2025-01-20T10:45:59Z",
+      "hit": true,
+      "id": "vitejs/vite#19238",
+      "path": "packages/vite/src/node/plugins/worker.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6m08-fzwAAAARhayG9",
+          "pr": 20460,
+          "source_paths": [
+            "packages/vite/src/node/plugins/worker.ts"
+          ]
+        }
+      ],
+      "read_sha256": "fe7eb300bdd0d7a5015e8081eebd1170eebc0d2a303b8331af79f58e53966ff6",
+      "ref": "packages/vite/src/node/plugins/worker.ts:1-3"
+    },
+    {
+      "commit": "bda5dbb648fa7cf877ea9c76ba8a7da226b65cce",
+      "created": "2025-12-01T12:25:34Z",
+      "hit": true,
+      "id": "vitejs/vite#21182",
+      "path": "packages/vite/src/node/assetSource.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs7bZAEozwAAAAYau31t",
+          "pr": 21412,
+          "source_paths": [
+            "packages/vite/src/node/assetSource.ts",
+            "packages/vite/src/node/config.ts",
+            "packages/vite/src/node/index.ts",
+            "packages/vite/src/node/plugins/html.ts",
+            "packages/vite/src/node/server/middlewares/indexHtml.ts"
+          ]
+        }
+      ],
+      "read_sha256": "965128f3c07abc17ed7e94f6cfe97dbb602e938bb69e9d0387f989ac9f6eb7a5",
+      "ref": "packages/vite/src/node/assetSource.ts:1-3"
+    },
+    {
+      "commit": "ac329685bba229e1ff43e3d96324f817d48abe48",
+      "created": "2024-12-21T12:32:45Z",
+      "hit": true,
+      "id": "vitejs/vite#19034",
+      "path": "packages/vite/src/node/build.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs6kJl-izwAAAAOquZCF",
+          "pr": 19047,
+          "source_paths": [
+            "packages/vite/src/node/build.ts"
+          ]
+        }
+      ],
+      "read_sha256": "2505eff37d6bab8b969ae3877ef78844a24bdbba041f1c2aca3eb592a734d065",
+      "ref": "packages/vite/src/node/build.ts:1-3"
+    },
+    {
+      "commit": "df8f5a50e6fde343653ee6b2ceaa42583ff33ebc",
+      "created": "2024-01-15T14:04:25Z",
+      "hit": false,
+      "id": "vitejs/vite#15607",
+      "path": "packages/vite/src/node/server/moduleGraph.ts",
+      "pulls": [
+        {
+          "event": "CE_lADOD1jqbs58GluozwAAAAKx8rwM",
+          "pr": 15663,
+          "source_paths": [
+            "packages/vite/src/node/plugins/importAnalysis.ts"
+          ]
+        }
+      ],
+      "read_sha256": "88fa0a001a4a6e2d3b7e252d49ec9040d6c7d2456f0137a481c6bf31600d3f50",
+      "ref": "packages/vite/src/node/server/moduleGraph.ts:1-3"
+    }
+  ],
+  "hits": 32,
+  "passed": false,
+  "predictions_sha256": "f4c0621e00a92f05325983907d9d65b0ae551628e232dade70ea45ecb74c659a",
+  "scored": 58,
+  "selection": {
+    "pydantic/pydantic": {
+      "eligible": 171,
+      "no_snapshot": 0,
+      "resolved": 123,
+      "sampled": 160
+    },
+    "vitejs/vite": {
+      "eligible": 207,
+      "no_snapshot": 0,
+      "resolved": 39,
+      "sampled": 160
+    }
+  }
+}
