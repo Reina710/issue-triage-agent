@@ -100,7 +100,9 @@ class ToolTests(unittest.TestCase):
     def test_read_file_and_search_exclude_same_time_branch_change(self):
         read = self.call_tool("read_file", path="app.py", start=1, end=3)["data"]
         self.assertEqual((read["commit"], read["lines"][0]), (self.early_sha, "def apple():"))
-        hits = self.call_tool("search_code", query="apple")["data"]["hits"]
+        result = self.call_tool("search_code", query="apple")
+        self.assertTrue(result["ok"], result)
+        hits = result["data"]["hits"]
         self.assertEqual((hits[0]["path"], hits[0]["match"], hits[0]["line"]), ("app.py", "symbol", 1))
         self.assertEqual(self.call_tool("search_code", query="future_function")["data"]["hits"], [])
         docs = self.call_tool("search_docs", query="book")["data"]

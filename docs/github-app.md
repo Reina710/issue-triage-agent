@@ -27,7 +27,7 @@
 
 ## 本机运行与上线
 
-1. 安装 Python 3.12、Git、OpenSSL 和 Node 24。在仓库根目录执行下列命令，构建 React 控制台。
+1. 安装 Python 3.12、Git、ripgrep、OpenSSL 和 Node 24。在仓库根目录执行下列命令，构建 React 控制台。
 
 ```sh
 python -m pip install -r requirements.txt

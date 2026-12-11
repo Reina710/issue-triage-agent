@@ -11,6 +11,13 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Install the snapshot search executable
+        run: |
+          if ! command -v rg; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ripgrep
+          fi
+          rg --version
       - run: python -m pip install -r requirements.txt
       - run: python -m pytest -q
   dashboard:
