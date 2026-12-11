@@ -24,8 +24,9 @@ from study_report import at_deadline
 from triage_candidates import enhance, verified_actions
 
 
-def audit(data, collect):
-    root = data / "retrieval-depth" / "protected"
+def audit(data, collect, explicit=False):
+    released = data / "retrieval-depth" / "protected"
+    root = data / "explicit-source" if explicit else released
     panels = list(cases(data))
     manifest = load(data / "m1/manifests/dev.json")
     if len(set(manifest)) != len(manifest):
@@ -38,7 +39,7 @@ def audit(data, collect):
             "additional",
             {"id": k, **input_text(initial[k])},
             data / "m5",
-            root / "m5-baseline",
+            released / "m5-baseline",
         )
         for k in others
     )
@@ -49,7 +50,14 @@ def audit(data, collect):
         "additional": sha256(canonical(others)).hexdigest(),
         "m5": checksum(data / "m5/run-contract.json"),
     }
+    if explicit:
+        from explicit_source import ExplicitSourceIndex
+
+        contract.update(path_method=checksum(ROOT / "docs/explicit-source-method.md"),
+                        resolver=checksum(ROOT / "scripts/explicit_source.py"),
+                        released=load(released / "run-contract.json")["hash"])
     tag = study_lock(root, contract)
+    first_stage = contract.get("released", tag)
     groups = {}
     changes = []
     gold = {f"{r['repo']}#{r['number']}": r for r in load(data / "m1/records/dev.json")}
@@ -72,7 +80,7 @@ def audit(data, collect):
                     None,
                 )
                 repo = Repository(None, snapshot, owner)
-                index = RepairIndex(snapshot)
+                index = ExplicitSourceIndex(snapshot, owner) if explicit else RepairIndex(snapshot)
                 clock = {
                     r["number"]: r["created"]
                     for r in read_rows(store / "histories" / (slug + ".jsonl"))
@@ -116,7 +124,7 @@ def audit(data, collect):
                 deployed = enhance(
                     raw,
                     original_store,
-                    Replay(prior_store / "replay", "m5-files/" + tag + "/" + key),
+                    Replay(prior_store / "replay", "m5-files/" + first_stage + "/" + key),
                     box,
                     input_text(row),
                     int(num),
@@ -192,7 +200,7 @@ def audit(data, collect):
                     raise ValueError("The App did not expose the added file link.")
             new = [f["path"] for f in after["files"]]
             previous = [f["path"] for f in before["files"]]
-            if group != "additional":
+            if not explicit and group != "additional":
                 earlier = load(case_path(data / "retrieval-depth/files", group, key))
                 expected = fill_slots(
                     [{"path": n} for n in previous],
@@ -202,6 +210,12 @@ def audit(data, collect):
                     raise ValueError(
                         "Normal entry point differs from the predeclared merger."
                     )
+            if explicit:
+                reference = load(case_path(released, group, key))
+                if (reference["old"], reference["prefix"], reference["contract"]) != (
+                    previous, checksum(source), first_stage
+                ):
+                    raise ValueError("The previously delivered baseline differs.")
             write_json(
                 dest,
                 {
@@ -209,6 +223,7 @@ def audit(data, collect):
                     "contract": tag,
                     "prefix": checksum(source),
                     "old": previous,
+                    **({"released": reference["new"]} if explicit else {}),
                     "new": new,
                     "extra_reads": len(ops) - len(old_ops),
                     "extra_seconds": round(secs, 5),
@@ -226,6 +241,11 @@ def audit(data, collect):
         new = record["new"]
         if new[: len(old)] != old or len(new) > max(2, len(old)):
             raise ValueError("Publication displaces an existing file.")
+        if explicit:
+            reference = load(case_path(released, group, key))
+            if reference["contract"] != first_stage or reference["new"] != record["released"]:
+                raise ValueError("Saved comparison differs from the released worker.")
+            old = reference["new"]
         paths = set(gold[key]["files_gold"] or [])
         s = groups.setdefault(group, Counter())
         s.update(
@@ -278,6 +298,8 @@ def audit(data, collect):
         >= aggregate("old_matched") / aggregate("old_on_gold") - 0.05
         and groups["additional"]["new_hits"] >= groups["additional"]["old_hits"] + 2
     )
+    if explicit:
+        adopt = all(s["lost"] == 0 for s in groups.values()) and bool(changes)
     return {"contract": tag, "groups": groups, "adopt": adopt, "gains": changes}
 
 
@@ -286,8 +308,9 @@ if __name__ == "__main__":
     p.add_argument("mode", choices=["collect", "score", "verify"])
     p.add_argument("--data", required=True, type=Path)
     p.add_argument("--report", type=Path)
+    p.add_argument("--explicit-source", action="store_true")
     a = p.parse_args()
-    result = audit(a.data, a.mode == "collect")
+    result = audit(a.data, a.mode == "collect", a.explicit_source)
     if a.mode != "collect":
         if not a.report:
             p.error("--report required")
