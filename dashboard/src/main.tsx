@@ -47,6 +47,8 @@ type Detail = {
     files: { path: string }[];
   };
   links: string[];
+  duplicate_evidence?: { issue: number; url: string; best_rank: number | null; read: boolean }[];
+  candidate_searches?: { name: string; refs: string[]; error: string | null }[];
   review_issue?: {
     issue: number;
     url: string;
@@ -193,12 +195,25 @@ function JobDetail({ id }: { id: number }) {
         <p>待补信息 · {answer.missing_info.join(" / ")}</p>
       )}
       {answer.duplicates.length > 0 && (
-        <p>
-          疑似重复 · {answer.duplicates.map((a) => "#" + a.issue).join("、")}
-        </p>
+        <div>
+          <p>疑似重复</p>
+          <ul>
+            {answer.duplicates.map(({ issue }) => {
+              const proof = info.duplicate_evidence?.find((d) => d.issue === issue);
+              if (!proof) return <li key={issue}>#{issue}</li>;
+              return (
+                <li key={issue}>
+                  <a href={proof.url} target="_blank" rel="noreferrer">#{issue}</a>
+                  {proof.best_rank !== null && ` · 最高检索排名第 ${proof.best_rank} 位`}
+                  {proof.read ? " · 已读取历史详情" : " · 仅有检索结果"}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       )}
       {answer.files.length > 0 && (
-        <p>相关文件 · {answer.files.map((a) => a.path).join("、")}</p>
+        <p>候选文件 · {answer.files.map((a) => a.path).join("、")}</p>
       )}
       {info.review_issue && (
         <details className="step">
@@ -243,6 +258,14 @@ function JobDetail({ id }: { id: number }) {
             ))}
           </details>
         ))
+      )}
+      {!!info.candidate_searches?.length && (
+        <details className="step">
+          <summary>查看本地证据补查（{info.candidate_searches.length} 次）</summary>
+          {info.candidate_searches.map((s, i) => (
+            <p key={i}>{s.name} · {s.error || s.refs.join("、") || "无命中"}</p>
+          ))}
+        </details>
       )}
     </div>
   );

@@ -1,0 +1,124 @@
+{
+  "confirmed_before_coupon_cny": 0.5714334,
+  "extra_local_calls": {
+    "search_code": 126,
+    "search_issues": 141
+  },
+  "extra_model_calls": 0,
+  "issues": 189,
+  "mean_extra_seconds": 0.47024,
+  "metrics": {
+    "after": {
+      "all_returned_paths": 158,
+      "correct_returned_paths_on_file_gold": [
+        27,
+        61
+      ],
+      "duplicate_at_5": [
+        0,
+        16
+      ],
+      "files_at_1": [
+        24,
+        61
+      ],
+      "files_at_5": [
+        24,
+        61
+      ],
+      "labels": [
+        60,
+        91
+      ],
+      "macro_f1": 0.486957,
+      "mean_seconds": 17.3518,
+      "mrr_at_5": 0,
+      "negative_flagged": [
+        12,
+        169
+      ],
+      "timed_n": 189
+    },
+    "before": {
+      "all_returned_paths": 46,
+      "correct_returned_paths_on_file_gold": [
+        17,
+        29
+      ],
+      "duplicate_at_5": [
+        1,
+        16
+      ],
+      "files_at_1": [
+        15,
+        61
+      ],
+      "files_at_5": [
+        15,
+        61
+      ],
+      "labels": [
+        60,
+        91
+      ],
+      "macro_f1": 0.486957,
+      "mean_seconds": 16.8816,
+      "mrr_at_5": 0.0625,
+      "negative_flagged": [
+        11,
+        169
+      ],
+      "timed_n": 189
+    }
+  },
+  "model_calls_shared": 1106,
+  "neutralized_drafts": 3,
+  "operational_abstentions": 0,
+  "paired": {
+    "duplicate": {
+      "both": 0,
+      "delta_95": [
+        -0.1875,
+        0.0
+      ],
+      "neither": 15,
+      "new_only": 0,
+      "old_only": 1
+    },
+    "files": {
+      "both": 15,
+      "delta_95": [
+        0.065574,
+        0.245902
+      ],
+      "neither": 37,
+      "new_only": 9,
+      "old_only": 0
+    },
+    "negative": {
+      "both": 9,
+      "delta_95": [
+        -0.017751,
+        0.035503
+      ],
+      "neither": 155,
+      "new_only": 3,
+      "old_only": 2
+    }
+  },
+  "paired_contract": {
+    "baseline": "b70d0a705f7f0be7fd8a751b23df1c90ac5e9cfcc8d7bebc9a4cc841217f0e9e",
+    "method_sha256": "cdfe2f9985edaaad71a08ad8cde84510195357c8a4e7a532de30d550e7cef0ec",
+    "rank_duplicates": true,
+    "rank_files": true,
+    "ranking_sha256": "bccb6f2a2dff0d5254e297f52543cf4f2390c5c86a2cdd6bf09c8656fdbde587"
+  },
+  "per_issue_cny": 0.003023457,
+  "phase": "fresh",
+  "proposed_default": {
+    "duplicates": false,
+    "files": true
+  },
+  "unconfirmed_attempts": 0,
+  "unconfirmed_upper_cny": 0
+}

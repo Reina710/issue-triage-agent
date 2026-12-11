@@ -15,6 +15,7 @@ test("repository selection, job replay, guard log and narrow screen", async () =
       files: [],
     },
     source: "historical_rehearsal",
+    candidate_searches: [{ name: "search_code", refs: ["src/example.ts:3-5"], error: null }],
     links: [],
     review_issue: {
       issue: 1,
@@ -132,15 +133,24 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     const candidateLink = page.getByRole("link", { name: "#1", exact: true });
     assert.equal(await candidateLink.count(), 0);
     await page.getByText("查看供人工复核的历史 Issue").click();
+    await page.getByText("查看本地证据补查（1 次）").click();
+    await page.getByText("search_code · src/example.ts:3-5").waitFor();
     assert.equal(
       await candidateLink.getAttribute("href"),
       detail.review_issue.url,
     );
-    assert.equal(await page.getByText(/疑似重复 ·/).count(), 0);
+    assert.equal(await page.getByText("疑似重复", { exact: true }).count(), 0);
     await page.locator("summary").filter({ hasText: "search_docs" }).click();
     await page.getByText("search_docs · README.md:1-3").waitFor();
     await page.getByRole("button", { name: "运行日志" }).click();
     await page.getByRole("cell", { name: "工具参数无效" }).waitFor();
+    detail.answer.duplicates = [{ issue: 9 }];
+    detail.review_issue = null;
+    detail.duplicate_evidence = [{ issue: 9, url: "https://github.com/example/demo/issues/9", best_rank: 2, read: false }];
+    await page.getByRole("button", { name: "分诊记录", exact: true }).click();
+    await page.getByRole("button", { name: /Example documentation/ }).click();
+    await page.getByText(/最高检索排名第 2 位 · 仅有检索结果/).waitFor();
+    assert.equal(await page.getByRole("link", { name: "#9", exact: true }).getAttribute("href"), detail.duplicate_evidence[0].url);
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole("button", { name: "概览", exact: true }).click();
     await page.getByRole("heading", { name: "每日云费" }).waitFor();

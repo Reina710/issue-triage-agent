@@ -1,0 +1,79 @@
+{
+  "adopt_one": false,
+  "confirmation": {
+    "app_duplicate_links": 4,
+    "app_duplicate_links_read": 4,
+    "cases_sha256": "6f890a68850fb21bbbba93d8c3115e77bf1a11a91ca89d7d7decbae927974103",
+    "issue_hits_lost_by_cap": 2,
+    "issues": 114,
+    "one": {
+      "all_paths": 70,
+      "first_hits": 17,
+      "hits": 17,
+      "matched_paths": 19,
+      "returned_on_gold": 28
+    },
+    "one_minus_original_95": [
+      0.0,
+      0.212121
+    ],
+    "original": {
+      "all_paths": 26,
+      "first_hits": 14,
+      "hits": 14,
+      "matched_paths": 16,
+      "returned_on_gold": 19
+    },
+    "scored": 33,
+    "two": {
+      "all_paths": 87,
+      "first_hits": 17,
+      "hits": 19,
+      "matched_paths": 21,
+      "returned_on_gold": 32
+    },
+    "two_minus_original_95": [
+      0.030303,
+      0.272727
+    ],
+    "without_file_gold": 81
+  },
+  "primary": {
+    "app_duplicate_links": 17,
+    "app_duplicate_links_read": 16,
+    "cases_sha256": "3b89605ee58e4d698c3940e54ff4477b2a067b0bf951f626dcaa63b9c7d98e25",
+    "issue_hits_lost_by_cap": 0,
+    "issues": 189,
+    "one": {
+      "all_paths": 126,
+      "first_hits": 24,
+      "hits": 24,
+      "matched_paths": 26,
+      "returned_on_gold": 53
+    },
+    "one_minus_original_95": [
+      0.065574,
+      0.245902
+    ],
+    "original": {
+      "all_paths": 46,
+      "first_hits": 15,
+      "hits": 15,
+      "matched_paths": 17,
+      "returned_on_gold": 29
+    },
+    "scored": 61,
+    "two": {
+      "all_paths": 158,
+      "first_hits": 24,
+      "hits": 24,
+      "matched_paths": 27,
+      "returned_on_gold": 61
+    },
+    "two_minus_original_95": [
+      0.065574,
+      0.245902
+    ],
+    "without_file_gold": 128
+  }
+}

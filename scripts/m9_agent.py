@@ -3,23 +3,23 @@
 import json
 import re
 from collections import Counter
-from hashlib import sha256
 from threading import Event, Thread
-from time import time
+from time import monotonic, time
 from urllib.error import HTTPError
 from urllib.parse import quote
 
 from m2_snapshot import safe_path
 from m2_tools import Tools
-from m3_agent import Runner, conservative, evidence_from
+from m3_agent import Replay, Runner, conservative, evidence_from
 from m3_bailian import BudgetLimit, charge, input_bound
 from m9_history import repository
 from m9_queue import claim, finish, policy, reserve, settle, timestamp, transaction
 from model_identity import verify_model_window
 from pilot_billing import measured_cny
 from study_engine import ROOT
-from study_report import deadline
+from study_report import at_deadline, deadline
 from study_transport import StudyBailian
+from triage_candidates import enhance, verified_object
 
 
 class GlobalLimit(Exception):
@@ -52,11 +52,9 @@ class DailyClient:
         return res
 
 
-def review_issue(observations, job):
-    """First earlier issue the Agent read after finding it among a search's top five."""
-    found = {}
+def earlier_issues(observations, job):
     for step, tool, data in observations:
-        rows = data.get("hits", [])[:5] if tool == "search_issues" else [data]
+        rows = data.get("hits", []) if tool == "search_issues" else [data]
         for rank, item in enumerate(rows, 1):
             issue = item.get("issue")
             try:
@@ -71,28 +69,58 @@ def review_issue(observations, job):
                 or created >= job["created"]
             ):
                 continue
-            if tool == "search_issues":
-                found.setdefault(issue, (step, rank))
-            elif tool == "read_issue" and issue in found:
-                search_step, search_rank = found[issue]
-                if step <= search_step:
-                    continue
-                return {
-                    "issue": issue,
-                    "url": f"https://github.com/{job['repo']}/issues/{issue}",
-                    "search_step": search_step,
-                    "rank": search_rank,
-                    "read_step": step,
-                }
+            yield step, tool, rank, issue
+
+
+def review_issue(observations, job):
+    """First earlier issue the Agent read after finding it among a search's top five."""
+    found = {}
+    for step, tool, rank, issue in earlier_issues(observations, job):
+        if tool == "search_issues" and rank <= 5:
+            found.setdefault(issue, (step, rank))
+        elif tool == "read_issue" and issue in found:
+            search_step, search_rank = found[issue]
+            if step > search_step:
+                return {"issue": issue, "url": f"https://github.com/{job['repo']}/issues/{issue}",
+                        "search_step": search_step, "rank": search_rank, "read_step": step}
     return None
 
 
-def delivery(raw, replay, job):
+def duplicate_evidence(answer, observations, job, links):
+    """Describe only the historical search and read actions behind each delivered duplicate."""
+    candidates = {row["issue"]: row["evidence"] for row in answer["duplicates"]}
+    details = {}
+    for _, tool, rank, issue in earlier_issues(observations, job):
+        expected = f"https://github.com/{job['repo']}/issues/{issue}"
+        if issue not in candidates or links.get(candidates[issue]) != expected:
+            continue
+        item = details.setdefault(issue, {"issue": issue, "url": expected, "best_rank": None, "read": False})
+        if tool == "read_issue":
+            item["read"] = True
+        elif tool == "search_issues":
+            item["best_rank"] = min(item["best_rank"] or rank, rank)
+    return [details[n] for n in candidates if n in details]
+
+
+def delivery(raw, replay, job, *, candidate_replay=None):
     guards = Counter()
     refs = {}
     steps = []
     observations = []
-    for e in raw["trace"]:
+    lookups = []
+    events = list(raw["trace"])
+    if raw.get("candidate_searches"):
+        events.append(
+            {
+                "step": 0,
+                "decision": "local_candidate_search",
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "tools": raw["candidate_searches"],
+            }
+        )
+    for e in events:
+        local = e["decision"] == "local_candidate_search"
         step = {
             "step": e["step"],
             "decision": e["decision"],
@@ -109,17 +137,11 @@ def delivery(raw, replay, job):
             h = a.get("result_sha256")
             if not h:
                 continue
-            if not re.fullmatch("[0-9a-f]{64}", h):
-                raise ValueError("Invalid evidence identifier.")
-            b = (replay / "objects" / h).read_bytes()
-            if sha256(b).hexdigest() != h:
-                raise ValueError("Evidence object differs.")
-            data = json.loads(b)
+            store = candidate_replay if local and candidate_replay is not None else replay
+            data = verified_object(store, h, job["repo"], job["created"])
             if not data.get("ok"):
                 continue
-            if (data["repo"], data["as_of"]) != (job["repo"], job["created"]):
-                raise ValueError("Evidence scope differs.")
-            if a["name"] in {"search_issues", "read_issue"}:
+            if not local and a["name"] in {"search_issues", "read_issue"}:
                 observations.append((e["step"], a["name"], data["data"]))
             for ref, (issue, path) in evidence_from(data).items():
                 base = "https://github.com/" + job["repo"]
@@ -130,7 +152,10 @@ def delivery(raw, replay, job):
                     commit = data["data"].get("commit", "")
                     if lines and re.fullmatch(r"[0-9a-f]{40}", commit):
                         refs[ref] = f"{base}/blob/{commit}/{quote(path, safe='/')}#L{lines[1]}-L{lines[2]}"
-        steps.append(step)
+        if local:
+            lookups.extend(step["tools"])
+        else:
+            steps.append(step)
     guards["ungrounded"] = raw["ungrounded"]
     answer = raw["answer"]
     last = raw["trace"][-1] if raw["trace"] else {}
@@ -147,8 +172,10 @@ def delivery(raw, replay, job):
         review = review_issue(observations, job)
     return {
         "answer": answer,
+        "duplicate_evidence": duplicate_evidence(answer, observations, job, refs),
         "review_issue": review,
         "steps": steps,
+        "candidate_searches": lookups,
         "links": list(dict.fromkeys(refs[k] for k in answer["evidence_refs"] if k in refs)),
         "guards": dict(guards),
         "tokens": raw["tokens"],
@@ -167,7 +194,22 @@ def execute(dbfile, folder, ledger, encoder, api, job, p, secret, frozen=None):
         replay = folder / "replay"
         runner = Runner(cfg["model"], DailyClient(dbfile, job, p, client), cfg["runner"], replay)
         run = f"m9/{job['repo_id']}/{job['id']}/{job['owner']}"
-        raw = runner.run(run, Tools(repo, job["created"]), {"title": job["title"], "body": job["body"]})
+        box = Tools(repo, job["created"])
+        initial = {"title": job["title"], "body": job["body"]}
+        started = monotonic()
+        seconds = cfg["runner"]["wall_seconds"]
+        raw = at_deadline(runner.run(run, box, initial), seconds)
+        raw = enhance(
+            raw,
+            replay,
+            Replay(replay, run),
+            box,
+            initial,
+            job["issue"],
+            started + seconds,
+            rank_duplicates=False,
+        )
+        raw = at_deadline({**raw, "elapsed_seconds": monotonic() - started}, seconds)
         return delivery(raw, replay, job)
     finally:
         client.close()

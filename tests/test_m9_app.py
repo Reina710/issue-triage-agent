@@ -285,6 +285,12 @@ def test_review_uses_an_earlier_search_and_a_verified_read(tmp_path):
         "rank": 1, "search_step": 1, "read_step": 2,
     }
     assert not delivered["links"] and not delivered["answer"]["duplicates"]
+    flagged = {**raw, "answer": {**raw["answer"], "duplicates": [{"issue": 7, "evidence": "issue#7"}]}}
+    proof = {"issue": 7, "url": f"https://github.com/{REPO}/issues/7", "best_rank": 1, "read": True}
+    assert delivery(flagged, tmp_path, job)["duplicate_evidence"] == [proof]
+    assert delivery({**flagged, "trace": [search, final]}, tmp_path, job)["duplicate_evidence"] == [
+        {**proof, "read": False}
+    ]
     for changes in (
         {"trace": [search, final]},
         {"trace": [read, search, final]},

@@ -1,0 +1,63 @@
+{
+  "adopt_handoff": false,
+  "archive_m5": {
+    "automatic_hits": 5,
+    "cases_sha256": "e4c947fc170cff78ef6b961d900753ef3965387bd5af4f5c28d7899589057936",
+    "issues": 472,
+    "issues_moved": 19,
+    "links_moved": 33,
+    "negative": 422,
+    "negative_flagged": 34,
+    "newly_flagged_or_queued_issues": 0,
+    "old_automatic_hits": 6,
+    "old_negative_flagged": 51,
+    "positive": 35,
+    "visible_negative": 51,
+    "visible_old_candidate_hits": 6
+  },
+  "archive_m8": {
+    "automatic_hits": 2,
+    "cases_sha256": "3b89605ee58e4d698c3940e54ff4477b2a067b0bf951f626dcaa63b9c7d98e25",
+    "issues": 189,
+    "issues_moved": 1,
+    "links_moved": 2,
+    "negative": 169,
+    "negative_flagged": 5,
+    "newly_flagged_or_queued_issues": 0,
+    "old_automatic_hits": 2,
+    "old_negative_flagged": 6,
+    "positive": 16,
+    "visible_negative": 6,
+    "visible_old_candidate_hits": 2
+  },
+  "confirmation": {
+    "automatic_hits": 1,
+    "cases_sha256": "6f890a68850fb21bbbba93d8c3115e77bf1a11a91ca89d7d7decbae927974103",
+    "issues": 114,
+    "issues_moved": 1,
+    "links_moved": 1,
+    "negative": 95,
+    "negative_flagged": 2,
+    "newly_flagged_or_queued_issues": 0,
+    "old_automatic_hits": 2,
+    "old_negative_flagged": 2,
+    "positive": 19,
+    "visible_negative": 2,
+    "visible_old_candidate_hits": 2
+  },
+  "primary": {
+    "automatic_hits": 1,
+    "cases_sha256": "3b89605ee58e4d698c3940e54ff4477b2a067b0bf951f626dcaa63b9c7d98e25",
+    "issues": 189,
+    "issues_moved": 6,
+    "links_moved": 9,
+    "negative": 169,
+    "negative_flagged": 5,
+    "newly_flagged_or_queued_issues": 0,
+    "old_automatic_hits": 1,
+    "old_negative_flagged": 11,
+    "positive": 16,
+    "visible_negative": 11,
+    "visible_old_candidate_hits": 1
+  }
+}

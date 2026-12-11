@@ -1,0 +1,146 @@
+{
+  "adopt_automatic": false,
+  "adopt_review": false,
+  "confirmation": {
+    "auto": {
+      "added_negative": 11,
+      "delta_recall_95": [
+        0.0,
+        0.157895
+      ],
+      "hits": [
+        2,
+        3,
+        19
+      ],
+      "lost_hits": 0,
+      "negative_flagged": [
+        2,
+        13,
+        95
+      ],
+      "new_hits": 1
+    },
+    "base_cny": 0.3505144,
+    "contract": "0f2ee14fd04773a48d431372bf1d2a1f0bf20c059c35cebe2eff04f945ca3b39",
+    "extra_cny": 0.0273496,
+    "issues": 114,
+    "judge_calls": 86,
+    "latency": {
+      "baseline_mean_s": 16.8665,
+      "combined_mean_s": 20.4619,
+      "timed": 114
+    },
+    "lookups": {
+      "read_issue": 110,
+      "search_issues": 86
+    },
+    "mean_combined_cny": 0.003314596,
+    "pool_contains_gold": [
+      8,
+      19
+    ],
+    "reasons": {
+      "ineligible": 28,
+      "invalid": 52,
+      "review": 15,
+      "same": 19
+    },
+    "unconfirmed": [
+      0,
+      0
+    ],
+    "visible_with_review": {
+      "added_negative": 7,
+      "delta_recall_95": [
+        0.0,
+        0.0
+      ],
+      "hits": [
+        6,
+        6,
+        19
+      ],
+      "lost_hits": 0,
+      "negative_flagged": [
+        55,
+        62,
+        95
+      ],
+      "new_hits": 0
+    }
+  },
+  "primary": {
+    "auto": {
+      "added_negative": 17,
+      "delta_recall_95": [
+        0.0,
+        0.3125
+      ],
+      "hits": [
+        1,
+        3,
+        16
+      ],
+      "lost_hits": 0,
+      "negative_flagged": [
+        11,
+        28,
+        169
+      ],
+      "new_hits": 2
+    },
+    "base_cny": 0.5714334,
+    "combined_files_at_5": [
+      24,
+      61
+    ],
+    "contract": "87b796409bc8f899bf6a0a84c3a9019fc78cbdafd4c7c76493fced3856ec9efd",
+    "extra_cny": 0.044087,
+    "issues": 189,
+    "judge_calls": 137,
+    "latency": {
+      "baseline_mean_s": 16.8816,
+      "combined_mean_s": 19.6912,
+      "timed": 189
+    },
+    "lookups": {
+      "read_issue": 175,
+      "search_issues": 137
+    },
+    "mean_combined_cny": 0.003256722,
+    "pool_contains_gold": [
+      5,
+      16
+    ],
+    "reasons": {
+      "ineligible": 52,
+      "invalid": 81,
+      "review": 27,
+      "same": 29
+    },
+    "unconfirmed": [
+      0,
+      0
+    ],
+    "visible_with_review": {
+      "added_negative": 12,
+      "delta_recall_95": [
+        0.0,
+        0.1875
+      ],
+      "hits": [
+        3,
+        4,
+        16
+      ],
+      "lost_hits": 0,
+      "negative_flagged": [
+        92,
+        104,
+        169
+      ],
+      "new_hits": 1
+    }
+  }
+}
