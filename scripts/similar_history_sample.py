@@ -55,7 +55,7 @@ class Targets:
         }
 
 
-def collect(m2, out, *, end=END, select=None, filename="earlier-cases.json"):
+def collect(m2, out, *, end=END, select=None, filename="earlier-cases.json", verified_openings=None):
     if out.resolve().is_relative_to(ROOT) and not out.resolve().is_relative_to(ROOT / ".local"):
         raise ValueError("Use a private data directory.")
     api = GitHub(out / "github", history_open())
@@ -89,7 +89,7 @@ def collect(m2, out, *, end=END, select=None, filename="earlier-cases.json"):
                     issue["state"] != "CLOSED"
                     or not issue["closedAt"]
                     or issue["closedAt"] >= end
-                    or issue["lastEditedAt"]
+                    or (issue["lastEditedAt"] and (repo, n) not in (verified_openings or {}))
                 ):
                     continue
                 events = []
