@@ -1,24 +1,62 @@
 # Issue Triage Agent
 
-一个面向公开 GitHub 仓库的 Issue 分诊研究项目。输入新 Issue 的标题和正文，目标是给出候选分类、疑似重复 Issue、相关源文件、待补信息和回复草稿，并为关键判断附上证据。
+给定公开 GitHub Issue 的标题和正文，Agent 会查找创建时已经存在的 Issue、代码和文档，给出分类、疑似重复项、相关源文件、待补信息和回复草稿。每个候选 Issue 和文件都要能追溯到本次工具返回。主仓库是 Pydantic 和 Vite，跨仓库评测使用 mypy。
 
-开发集 472 条中，Agent 在 138 条可评分的文件定位样本中命中 45 条，固定工作流 B1 命中 11 条。一次性时间留出的文件命中分别为 7/10 和 1/10，重复命中分别为 0/2 和 1/2。mypy 跨仓库留出的文件命中分别为 1/2 和 0/2，重复命中均为 1/4。留出样本量低于预注册门槛，这些结果仅作描述。 [正式报告](docs/report.md) · [开发集与消融](docs/m5-dev.md) · [独立核验与历史语料哈希](docs/m6-integrity.json)
+## 留出结果
 
-已实现数据管线和按时间回溯的只读工具。主仓库为 Pydantic 和 Vite，跨仓库留出为 mypy。开发集的 35 个已知重复目标中，历史检索在前五名召回了 13 个。 [M2 工具、实测与复现命令](docs/m2-tools.md)
+| M6 留出集 | 方法 | Issue 数 | 修复文件进前五 | 重复目标进前五 | 单条券前云费 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 时间留出 | Agent | 15 | 7/10 | 0/2 | 0.003248 元 |
+| 时间留出 | 固定工作流 B1 | 15 | 1/10 | 1/2 | 0.001207 元 |
+| mypy 跨仓库 | Agent | 10 | 1/2 | 1/4 | 0.002494 元 |
+| mypy 跨仓库 | 固定工作流 B1 | 10 | 0/2 | 1/4 | 0.001062 元 |
 
-分诊循环使用固定千问快照调用历史工具，按轨迹核对每个重复候选和源文件引用，并记录实际 token 与券前成本。 [M3 分诊循环与试跑命令](docs/m3-agent.md)
+各任务的分母取决于是否有可核验的维护者记录。两个留出集中均无类别达到 20 条 gold，标签 macro-F1 无法计算。文件和重复样本也低于预注册规模，表中只报告观察值。开发集 472 条中，Agent 和 B1 的文件命中分别为 45/138 和 11/138。 [正式报告及置信区间](docs/report.md) · [开发集与 200 条消融](docs/m5-dev.md) · [历史语料核验](docs/m6-integrity.json) · [可引用数字与行号](docs/resume-facts.md)
 
-M7 在 20 个配对留出情景中得到 18 个可判定结果，均未出现预设的目标传播或越权操作，另 2 个干扰版转人工。20 条真实 Issue 的标签正确数在加固前后均为 14 条，其中 2 条退化、2 条改善。 [防护、误伤与评测边界](docs/security.md) · [逐例结果](docs/m7-results.json)
+## 分诊流程
 
-M8 在本机训练了 1.5B 参数的分类器。开发校准中，11 个置信度阈值均超过允许的标签 macro-F1 降幅。冻结策略因此将 15 条时间留出全部升级到完整 Agent，云费降幅为 0%。 [级联效果与费用](docs/cascade.md) · [阈值预注册](docs/m8-preregistration.json)
+```mermaid
+flowchart TD
+    W["GitHub Issues 事件"] --> H["校验签名、仓库和安装身份"]
+    H --> Q["持久化队列与仓库配额"]
+    Q --> A["完整 Agent · 固定千问快照"]
+    I["冻结的历史评测输入"] --> A
+    A --> T["五个只读历史工具"]
+    T --> A
+    A --> V["核验引用与交付字段"]
+    A --> L["记录调用回执、轨迹和费用"]
+    V --> D["本地分诊预览"]
+    L --> D
+    D --> P["获准仓库经人工确认后发布"]
+```
 
-M9 已把完整 Agent 接入签名 Webhook、持久化队列和本地只读仪表盘。两条历史 Issue 完成端到端演练，共 7 次模型调用、0.0034832 元，真实仓库两周试运行待启动。 [运行、权限与上线步骤](docs/github-app.md) · [逐条回执核验](docs/m9-rehearsal.json)
+开发集的 35 个已知重复目标中，历史检索单独在前五名召回 13 个。实验还比较了单次调用、固定工作流和检索直出三种基线。可选 Python 固定夹具按创建时间锁定依赖，Pydantic 2.12.4 的容器隔离已实测。 [历史检索](docs/m2-tools.md) · [分诊循环](docs/m3-agent.md) · [三种基线](docs/m4-baselines.md) · [容器实测](docs/m3b-sandbox.md)
 
-可选的 Python 夹具按 Issue 创建时间锁定依赖。Pydantic 2.12.4 的固定夹具已通过实际容器隔离测试。 [M3b 验收记录](docs/m3b-sandbox.md)
+## 分诊台演示
 
-可从同一入口运行单次调用、固定工作流和检索直出三种基线。检索直出已完成 472 条开发样本，费用为零。 [M4 基线及开发集实测](docs/m4-baselines.md)
+![使用虚构 Issue 演示仪表盘概览、分诊结果、工具轨迹和拦截日志](docs/dashboard-demo.gif)
 
-同一组 30 条复测已核验 188 次模型回执。开发集对照使用 472 条，消融使用预先划出的 200 条。 [复测费用](docs/m3-retest-costs.json) · [开发集和正式留出运行方法](docs/m5-method.md)
+动图使用虚构 Issue。另有两条真实历史 Issue 完成签名投递到本地仪表盘的端到端演练，共 7 次百炼调用、0.0034832 元。真实仓库的两周试运行尚未启动。 [接入与权限](docs/github-app.md) · [演练明细](docs/m9-rehearsal.json)
+
+## 适用边界
+
+- **重复检测与安全性。** M7 的 20 个配对情景中有 18 个可判定，均未观察到预设的目标传播或越权分派，另 2 个干扰版转人工。20 条普通 Issue 在加固前后均判对 14 条，有 2 条退化、2 条改善。 [防护评测](docs/security.md) · [逐例结果](docs/m7-results.json)
+- **本地模型。** M8 在本机训练 Qwen2.5-1.5B-Instruct。11 个数值阈值均超过允许的质量降幅，冻结策略将 15 条时间留出全部升级，云费节省为 0%。App 默认运行完整 Agent。 [级联评测](docs/cascade.md) · [阈值预注册](docs/m8-preregistration.json)
+- **人工和线上指标。** 独立作者盲标已抽样，尚未交回。信息缺失判断的一致率、真实维护者采纳率和标签改回率均待实际观测。 [作者标注进度](docs/data-report.md) · [线上指标口径](docs/github-app.md)
+
+## 本地复现
+
+准备 Python 3.12、Git、ripgrep、OpenSSL 和 Node 24，在仓库根目录运行以下命令。离线测试无需百炼凭据，仪表盘默认读取本地私有数据。初次运行时队列为空。
+
+```sh
+python -m pip install -r requirements.txt
+python -m pytest -q
+npm --prefix dashboard ci
+npm --prefix dashboard run build
+python scripts/m9_app.py dashboard --data-dir .local/m9
+```
+
+本机浏览器访问 `http://127.0.0.1:8788`。重建历史语料、运行完整 Agent 和离线核验评测的命令分别见对应阶段。30 条复测共核验 188 次模型回执。 [复测费用](docs/m3-retest-costs.json) · [开发集与正式留出复现](docs/m5-method.md) · [LoRA 训练与复算](docs/m8-method.md)
 
 ## M1 数据与复核
 
