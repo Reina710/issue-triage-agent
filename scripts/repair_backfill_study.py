@@ -24,6 +24,50 @@ from study_report import at_deadline
 from triage_candidates import enhance, verified_actions
 
 
+def explicit_path_coverage(data, panels, records, released):
+    from explicit_source import mentions, resolve_paths
+
+    trees = {}
+    counts = Counter()
+    for group, row, _, _ in panels:
+        key = row["id"]
+        owner = key.split("#")[0]
+        names = mentions(input_text(row), owner)
+        if not names:
+            continue
+        counts["with_a_source_path_expression"] += 1
+        if owner not in trees:
+            slug = owner.replace("/", "_")
+            m2 = data / "m2"
+            snap = Snapshots(
+                m2 / (slug + ".git"),
+                load(m2 / "activity" / (slug + ".json"))["events"],
+                m2 / "trees" / slug,
+                None,
+            )
+            trees[owner] = (snap, {})
+        snapshot, cache = trees[owner]
+        try:
+            sha = snapshot.revision(records[key]["created_at"])["commit"]
+        except LookupError:
+            counts["named_path_without_verified_snapshot"] += 1
+            continue
+        if sha not in cache:
+            cache[sha] = [p for p, _, _ in snapshot.entries(sha, monotonic() + 20)]
+        resolved = set(resolve_paths(names, cache[sha]))
+        gold = set(records[key]["files_gold"] or [])
+        previous = load(case_path(released, group, key))["new"]
+        counts.update(
+            with_resolved_path=int(bool(resolved)),
+            resolved_in_scored_issue=int(bool(resolved and gold)),
+            named_gold=int(bool(resolved & gold)),
+            named_gold_among_old_misses=int(
+                bool(resolved & gold) and not bool(gold.intersection(previous))
+            ),
+        )
+    return dict(counts)
+
+
 def audit(data, collect, explicit=False):
     released = data / "retrieval-depth" / "protected"
     root = data / "explicit-source" if explicit else released
@@ -53,9 +97,11 @@ def audit(data, collect, explicit=False):
     if explicit:
         from explicit_source import ExplicitSourceIndex
 
-        contract.update(path_method=checksum(ROOT / "docs/explicit-source-method.md"),
-                        resolver=checksum(ROOT / "scripts/explicit_source.py"),
-                        released=load(released / "run-contract.json")["hash"])
+        contract.update(
+            path_method=checksum(ROOT / "docs/explicit-source-method.md"),
+            resolver=checksum(ROOT / "scripts/explicit_source.py"),
+            released=load(released / "run-contract.json")["hash"],
+        )
     tag = study_lock(root, contract)
     first_stage = contract.get("released", tag)
     groups = {}
@@ -80,7 +126,11 @@ def audit(data, collect, explicit=False):
                     None,
                 )
                 repo = Repository(None, snapshot, owner)
-                index = ExplicitSourceIndex(snapshot, owner) if explicit else RepairIndex(snapshot)
+                index = (
+                    ExplicitSourceIndex(snapshot, owner)
+                    if explicit
+                    else RepairIndex(snapshot)
+                )
                 clock = {
                     r["number"]: r["created"]
                     for r in read_rows(store / "histories" / (slug + ".jsonl"))
@@ -124,7 +174,9 @@ def audit(data, collect, explicit=False):
                 deployed = enhance(
                     raw,
                     original_store,
-                    Replay(prior_store / "replay", "m5-files/" + first_stage + "/" + key),
+                    Replay(
+                        prior_store / "replay", "m5-files/" + first_stage + "/" + key
+                    ),
                     box,
                     input_text(row),
                     int(num),
@@ -213,7 +265,9 @@ def audit(data, collect, explicit=False):
             if explicit:
                 reference = load(case_path(released, group, key))
                 if (reference["old"], reference["prefix"], reference["contract"]) != (
-                    previous, checksum(source), first_stage
+                    previous,
+                    checksum(source),
+                    first_stage,
                 ):
                     raise ValueError("The previously delivered baseline differs.")
             write_json(
@@ -243,7 +297,10 @@ def audit(data, collect, explicit=False):
             raise ValueError("Publication displaces an existing file.")
         if explicit:
             reference = load(case_path(released, group, key))
-            if reference["contract"] != first_stage or reference["new"] != record["released"]:
+            if (
+                reference["contract"] != first_stage
+                or reference["new"] != record["released"]
+            ):
                 raise ValueError("Saved comparison differs from the released worker.")
             old = reference["new"]
         paths = set(gold[key]["files_gold"] or [])
@@ -285,10 +342,10 @@ def audit(data, collect, explicit=False):
         return
     for s in groups.values():
         s["mean_extra_seconds"] = round(s.pop("extra_seconds") / s["issues"], 4)
-    panels = [groups["main"], groups["confirmation"]]
+    product_groups = [groups["main"], groups["confirmation"]]
 
     def aggregate(name):
-        return sum(s[name] for s in panels)
+        return sum(s[name] for s in product_groups)
 
     adopt = (
         all(s["lost"] == 0 for s in groups.values())
@@ -298,9 +355,13 @@ def audit(data, collect, explicit=False):
         >= aggregate("old_matched") / aggregate("old_on_gold") - 0.05
         and groups["additional"]["new_hits"] >= groups["additional"]["old_hits"] + 2
     )
+    result = {"contract": tag, "groups": groups, "adopt": adopt, "gains": changes}
     if explicit:
-        adopt = all(s["lost"] == 0 for s in groups.values()) and bool(changes)
-    return {"contract": tag, "groups": groups, "adopt": adopt, "gains": changes}
+        result["adopt"] = all(s["lost"] == 0 for s in groups.values()) and bool(changes)
+        result["posthoc_path_coverage"] = explicit_path_coverage(
+            data, panels, gold, released
+        )
+    return result
 
 
 if __name__ == "__main__":

@@ -1,4 +1,7 @@
+import json
 import sys
+from collections import Counter
+from hashlib import sha256
 from pathlib import Path
 from time import monotonic
 
@@ -8,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from duplicate_decision import best, fit_binary, folds, prediction, propose
 from duplicate_pairs import pair_features
 from duplicate_target_review import lower_bound, should_review
+from m2_tools import canonical
 
 
 def test_pair_encoder_only_receives_text_that_predates_the_issue():
@@ -104,3 +108,40 @@ def test_review_of_an_existing_target_uses_a_strict_floor_and_preserves_direct_e
         v = list(rows[0]["pair"])
         v[i] = 1.0
         assert not should_review({"pair": v}, model, floor)
+
+
+def test_published_results_reconcile_with_the_frozen_policies_and_case_lists():
+    root = Path(__file__).resolve().parents[1]
+    for report_name, policy_name in [
+        ("automatic-duplicate-results", "automatic-duplicate-calibration"),
+        ("duplicate-target-review-results", "duplicate-target-review-calibration"),
+    ]:
+        v = json.loads((root / "docs" / (report_name + ".json")).read_bytes())
+        policy = json.loads((root / "configs" / (policy_name + ".json")).read_bytes())
+        assert v["policy_sha256"] == sha256(canonical(policy)).hexdigest()
+        assert v["adopt"] == all(v["gates"].values())
+        if "new_audit_positives" in v:
+            cohort = v["new_audit_positives"]
+            assert (
+                len({r["id"] for r in cohort})
+                == v["groups"]["new_audit"]["positive"]
+                == 53
+            )
+            assert all(r["evidence"] and r["gold"] > 0 for r in cohort)
+            stages = Counter(r["stage"] for r in cohort)
+            breakdown = v["posthoc_native_diagnosis"]
+            assert all(breakdown["counts"][k] == count for k, count in stages.items())
+            assert (
+                breakdown["controls_above_best_correct"]
+                > breakdown["false_flag_allowance"]
+            )
+            assert breakdown["retrospective_max_correct_with_3pct_controls"] == 0
+            for group, scores in v["groups"].items():
+                rows = [r for r in v["additions"] if r["phase"] == group]
+                assert scores["added"] == len(rows)
+                assert scores["new_hits"] - scores["old_hits"] == sum(
+                    r["judgment"] == "hit" for r in rows
+                )
+                assert scores["new_negatives_flagged"] - scores[
+                    "old_negatives_flagged"
+                ] == sum(r["judgment"] == "negative" for r in rows)

@@ -1,0 +1,72 @@
+{
+  "adopt": false,
+  "contract": "81012e2c6b0b1f99a4244be3f48c8addac38967c957deb58d200650452e4853e",
+  "gains": [],
+  "groups": {
+    "additional": {
+      "archive_guard": 11,
+      "issues": 169,
+      "lost": 0,
+      "mean_extra_seconds": 0.3756,
+      "new_first": 14,
+      "new_hits": 18,
+      "new_matched": 18,
+      "new_on_gold": 51,
+      "new_paths": 151,
+      "old_first": 14,
+      "old_hits": 18,
+      "old_matched": 18,
+      "old_on_gold": 51,
+      "old_paths": 151,
+      "reads": 60,
+      "same_count_hits": 18,
+      "scored": 44
+    },
+    "confirmation": {
+      "archive_guard": 0,
+      "issues": 114,
+      "lost": 0,
+      "mean_extra_seconds": 0.4643,
+      "new_first": 18,
+      "new_hits": 22,
+      "new_matched": 25,
+      "new_on_gold": 46,
+      "new_paths": 140,
+      "old_first": 18,
+      "old_hits": 22,
+      "old_matched": 25,
+      "old_on_gold": 46,
+      "old_paths": 140,
+      "reads": 55,
+      "same_count_hits": 22,
+      "scored": 33
+    },
+    "main": {
+      "archive_guard": 0,
+      "issues": 189,
+      "lost": 0,
+      "mean_extra_seconds": 0.4059,
+      "new_first": 26,
+      "new_hits": 34,
+      "new_matched": 37,
+      "new_on_gold": 86,
+      "new_paths": 225,
+      "old_first": 26,
+      "old_hits": 34,
+      "old_matched": 37,
+      "old_on_gold": 86,
+      "old_paths": 226,
+      "reads": 77,
+      "same_count_hits": 34,
+      "scored": 61
+    }
+  },
+  "posthoc_path_coverage": {
+    "named_gold": 35,
+    "named_gold_among_old_misses": 8,
+    "named_path_without_verified_snapshot": 3,
+    "resolved_in_scored_issue": 38,
+    "with_a_source_path_expression": 175,
+    "with_resolved_path": 73
+  }
+}

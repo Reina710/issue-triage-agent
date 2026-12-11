@@ -1,0 +1,728 @@
+{
+  "additions": [
+    {
+      "id": "vitejs/vite#16091",
+      "judgment": "negative",
+      "phase": "earlier_test",
+      "target": 3301
+    },
+    {
+      "id": "vitejs/vite#17537",
+      "judgment": "hit",
+      "phase": "earlier_test",
+      "target": 6714
+    },
+    {
+      "id": "vitejs/vite#20802",
+      "judgment": "hit",
+      "phase": "earlier_test",
+      "target": 6828
+    },
+    {
+      "id": "pydantic/pydantic#13739",
+      "judgment": "hit",
+      "phase": "main",
+      "target": 13703
+    },
+    {
+      "id": "vitejs/vite#22930",
+      "judgment": "negative",
+      "phase": "main",
+      "target": 6922
+    },
+    {
+      "id": "pydantic/pydantic#12673",
+      "judgment": "negative",
+      "phase": "confirmation",
+      "target": 12377
+    },
+    {
+      "id": "pydantic/pydantic#13168",
+      "judgment": "hit",
+      "phase": "confirmation",
+      "target": 13167
+    },
+    {
+      "id": "vitejs/vite#22307",
+      "judgment": "negative",
+      "phase": "confirmation",
+      "target": 11853
+    },
+    {
+      "id": "vitejs/vite#22388",
+      "judgment": "hit",
+      "phase": "confirmation",
+      "target": 14050
+    },
+    {
+      "id": "vitejs/vite#22758",
+      "judgment": "hit",
+      "phase": "confirmation",
+      "target": 22651
+    },
+    {
+      "id": "vitejs/vite#22245",
+      "judgment": "negative",
+      "phase": "remaining",
+      "target": 22244
+    }
+  ],
+  "adopt": false,
+  "cohort_selection": {
+    "early": {
+      "collected": 281,
+      "overlap_removed": 18
+    },
+    "new_audit": {
+      "collected": 187,
+      "overlap_removed": 14
+    }
+  },
+  "gates": {
+    "at_least_three_more": true,
+    "both_2026_improve": true,
+    "developer_false_positive_change": true,
+    "historical_hits_and_false_positives": false,
+    "new_audit_false_positives": true,
+    "new_audit_hits": false
+  },
+  "groups": {
+    "confirmation": {
+      "added": 5,
+      "correct_added": 3,
+      "eligible": 89,
+      "eligible_positive": 16,
+      "eligible_top5": 10,
+      "issues": 114,
+      "median_pair_seconds": 0.453,
+      "negative": 95,
+      "new_hits": 5,
+      "new_negatives_flagged": 4,
+      "old_hits": 2,
+      "old_negatives_flagged": 2,
+      "on_wrong_target": 0,
+      "positive": 19,
+      "sample_hash": "d4993b7873ad8a301cbffbf0dd70988f87c9d38cae3a9aed0a74aa648709a450",
+      "unscored_added": 0
+    },
+    "earlier_test": {
+      "added": 3,
+      "correct_added": 2,
+      "eligible": 211,
+      "eligible_positive": 47,
+      "eligible_top5": 22,
+      "issues": 211,
+      "median_pair_seconds": 0.468,
+      "negative": 164,
+      "new_hits": 2,
+      "new_negatives_flagged": 1,
+      "old_hits": 0,
+      "old_negatives_flagged": 0,
+      "on_wrong_target": 0,
+      "positive": 47,
+      "sample_hash": "641f4b8ac8e050c5656b92950401ab0e0f71ab2f4dba1290ce75355c12d02c1e",
+      "unscored_added": 0
+    },
+    "main": {
+      "added": 2,
+      "correct_added": 1,
+      "eligible": 141,
+      "eligible_positive": 12,
+      "eligible_top5": 7,
+      "issues": 189,
+      "median_pair_seconds": 0.454,
+      "negative": 169,
+      "new_hits": 2,
+      "new_negatives_flagged": 12,
+      "old_hits": 1,
+      "old_negatives_flagged": 11,
+      "on_wrong_target": 0,
+      "positive": 16,
+      "sample_hash": "04e5804da842bb61f0cdec66fcf9de532ed7ccbbd149bbaa9a128689344d5a57",
+      "unscored_added": 0
+    },
+    "new_audit": {
+      "added": 0,
+      "correct_added": 0,
+      "eligible": 173,
+      "eligible_positive": 53,
+      "eligible_top5": 29,
+      "issues": 173,
+      "median_pair_seconds": 0.391,
+      "negative": 120,
+      "new_hits": 0,
+      "new_negatives_flagged": 0,
+      "old_hits": 0,
+      "old_negatives_flagged": 0,
+      "on_wrong_target": 0,
+      "positive": 53,
+      "sample_hash": "6de08d9e4e16336417f2f7f2adcf55f5fce99242dadeeb8cdcef6445233ae519",
+      "unscored_added": 0
+    },
+    "remaining": {
+      "added": 1,
+      "correct_added": 0,
+      "eligible": 109,
+      "eligible_positive": 0,
+      "eligible_top5": 0,
+      "issues": 169,
+      "median_pair_seconds": 0.4375,
+      "negative": 158,
+      "new_hits": 0,
+      "new_negatives_flagged": 17,
+      "old_hits": 0,
+      "old_negatives_flagged": 16,
+      "on_wrong_target": 0,
+      "positive": 0,
+      "sample_hash": "b307df273e539ffc7b3d04cf755756a1f86da85b38c31ec1faba18a390b58985",
+      "unscored_added": 0
+    }
+  },
+  "method": "verified",
+  "new_audit_positives": [
+    {
+      "choice_score": 0.68084,
+      "chosen_issue": 6897,
+      "evidence": "CE_lADOBWBCuM6nicojzwAAAAO-J3Hd",
+      "gold": 10581,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11344",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.57085,
+      "chosen_issue": 10944,
+      "evidence": "CE_lADOBWBCuM6oM_HczwAAAAPB1PKb",
+      "gold": 11341,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11368",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.38086,
+      "chosen_issue": 8061,
+      "evidence": "CE_lADOBWBCuM6o24eUzwAAAAPKvkgz",
+      "gold": 6774,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11401",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.81067,
+      "chosen_issue": 6961,
+      "evidence": "CE_lADOBWBCuM6q2kAMzwAAAAPQmRLF",
+      "gold": 6961,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#11471",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.75688,
+      "chosen_issue": 10477,
+      "evidence": "CE_lADOBWBCuM6tQqQgzwAAAAPibHlg",
+      "gold": 11428,
+      "gold_rank": 4,
+      "id": "pydantic/pydantic#11542",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.58808,
+      "chosen_issue": 11446,
+      "evidence": "CE_lADOBWBCuM6vKb7bzwAAAAPxLPvo",
+      "gold": 11500,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11601",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.85943,
+      "chosen_issue": 7307,
+      "evidence": "CE_lADOBWBCuM6w0vTkzwAAAAP9Ej2u",
+      "gold": 7307,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#11680",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.50863,
+      "chosen_issue": 5957,
+      "evidence": "CE_lADOBWBCuM6xXfEKzwAAAAP-EHFz",
+      "gold": 8394,
+      "gold_rank": 3,
+      "id": "pydantic/pydantic#11705",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.82588,
+      "chosen_issue": 8413,
+      "evidence": "CE_lADOBWBCuM6yH9zNzwAAAAQCrKPb",
+      "gold": 8413,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#11736",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.53173,
+      "chosen_issue": 11638,
+      "evidence": "CE_lADOBWBCuM6yc8pmzwAAAAQFgWtx",
+      "gold": 11638,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#11751",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.52354,
+      "chosen_issue": 11614,
+      "evidence": "CE_lADOBWBCuM6y-WgazwAAAAQHoMW3",
+      "gold": 6575,
+      "gold_rank": 5,
+      "id": "pydantic/pydantic#11771",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.43086,
+      "chosen_issue": 11160,
+      "evidence": "CE_lADOBWBCuM6zMxnYzwAAAAQI6l7k",
+      "gold": 11707,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11779",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.7001,
+      "chosen_issue": 10205,
+      "evidence": "CE_lADOBWBCuM61WXEBzwAAAAQVUUsv",
+      "gold": 11359,
+      "gold_rank": 3,
+      "id": "pydantic/pydantic#11847",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.81792,
+      "chosen_issue": 10820,
+      "evidence": "CE_lADOBWBCuM62V9dYzwAAAAQa5LEU",
+      "gold": 10820,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#11865",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.44631,
+      "chosen_issue": 11844,
+      "evidence": "CE_lADOBWBCuM62bGD_zwAAAAQbiau_",
+      "gold": 11552,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11868",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.73405,
+      "chosen_issue": 11454,
+      "evidence": "CE_lADOBWBCuM624dcczwAAAAQeKx__",
+      "gold": 11025,
+      "gold_rank": 2,
+      "id": "pydantic/pydantic#11882",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.42158,
+      "chosen_issue": 11043,
+      "evidence": "CE_lADOBWBCuM63RuNyzwAAAAQkMdPP",
+      "gold": 9991,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11889",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.75599,
+      "chosen_issue": 7296,
+      "evidence": "CE_lADOBWBCuM67UdmjzwAAAAQ4m8oT",
+      "gold": 10037,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#11976",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.44207,
+      "chosen_issue": 11857,
+      "evidence": "CE_lADOBWBCuM6-y7JDzwAAAARMscle",
+      "gold": 11595,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12038",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.75371,
+      "chosen_issue": 10016,
+      "evidence": "CE_lADOBWBCuM7F3K-mzwAAAAR4RDEu",
+      "gold": 10944,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12164",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.4423,
+      "chosen_issue": 9876,
+      "evidence": "CE_lADOBWBCuM7Gr73rzwAAAAR7j7XW",
+      "gold": 11576,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12177",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.5937,
+      "chosen_issue": 12080,
+      "evidence": "CE_lADOBWBCuM7JmBz3zwAAAASKE4O5",
+      "gold": 11613,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12220",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.86279,
+      "chosen_issue": 12145,
+      "evidence": "CE_lADOBWBCuM7KIJS4zwAAAAVDjXk2",
+      "gold": 12023,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12232",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.83175,
+      "chosen_issue": 9204,
+      "evidence": "CE_lADOBWBCuM7Kqfn0zwAAAASQRj_6",
+      "gold": 9204,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#12236",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.63708,
+      "chosen_issue": 12223,
+      "evidence": "CE_lADOBWBCuM7LXfjDzwAAAASU1IGy",
+      "gold": 10062,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12245",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.43042,
+      "chosen_issue": 7748,
+      "evidence": "CE_lADOBWBCuM7MPl5kzwAAAASZv6cr",
+      "gold": 12061,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12256",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.53109,
+      "chosen_issue": 12368,
+      "evidence": "CE_lADOBWBCuM7RJazozwAAAAS2c5s7",
+      "gold": 12368,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#12384",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.7724,
+      "chosen_issue": 12395,
+      "evidence": "CE_lADOBWBCuM7RdPpozwAAAAS4P8j0",
+      "gold": 12395,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#12405",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.82817,
+      "chosen_issue": 12348,
+      "evidence": "CE_lADOBWBCuM7RhGo2zwAAAAS-lOqw",
+      "gold": 12382,
+      "gold_rank": 2,
+      "id": "pydantic/pydantic#12406",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.88264,
+      "chosen_issue": 12434,
+      "evidence": "CE_lADOBWBCuM7UkocAzwAAAATK2zOt",
+      "gold": 9176,
+      "gold_rank": 4,
+      "id": "pydantic/pydantic#12458",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.82718,
+      "chosen_issue": 7105,
+      "evidence": "CE_lADOBWBCuM7WHcUszwAAAATULaN5",
+      "gold": 7105,
+      "gold_rank": 1,
+      "id": "pydantic/pydantic#12484",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.49767,
+      "chosen_issue": 12425,
+      "evidence": "CE_lADOBWBCuM7Z2zbWzwAAAATqrc8k",
+      "gold": 12501,
+      "gold_rank": 4,
+      "id": "pydantic/pydantic#12564",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.55655,
+      "chosen_issue": 12562,
+      "evidence": "CE_lADOBWBCuM7aaZ5szwAAAATuOql6",
+      "gold": 6718,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12578",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.61493,
+      "chosen_issue": 12562,
+      "evidence": "CE_lADOBWBCuM7brRdCzwAAAAT-eMkD",
+      "gold": 12046,
+      "gold_rank": null,
+      "id": "pydantic/pydantic#12602",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.59941,
+      "chosen_issue": 16664,
+      "evidence": "CE_lADOD1jqbs6RVKnxzwAAAAPIOZQP",
+      "gold": 17499,
+      "gold_rank": null,
+      "id": "vitejs/vite#17795",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.26426,
+      "chosen_issue": 19239,
+      "evidence": "CE_lADOD1jqbs6m2O8KzwAAAAO5slyW",
+      "gold": 19239,
+      "gold_rank": 1,
+      "id": "vitejs/vite#19240",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.63244,
+      "chosen_issue": 9152,
+      "evidence": "CE_lADOD1jqbs6m_pqYzwAAAAO6fIe1",
+      "gold": 19239,
+      "gold_rank": null,
+      "id": "vitejs/vite#19256",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.41522,
+      "chosen_issue": 18993,
+      "evidence": "CE_lADOD1jqbs6nz6dNzwAAAAO_81oo",
+      "gold": 17689,
+      "gold_rank": 2,
+      "id": "vitejs/vite#19306",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.64125,
+      "chosen_issue": 10531,
+      "evidence": "CE_lADOD1jqbs6pRAwdzwAAAAPJJTWy",
+      "gold": 12366,
+      "gold_rank": 4,
+      "id": "vitejs/vite#19385",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.5598,
+      "chosen_issue": 18606,
+      "evidence": "CE_lADOD1jqbs6qZJVQzwAAAAPN-jo9",
+      "gold": 19412,
+      "gold_rank": null,
+      "id": "vitejs/vite#19454",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.49787,
+      "chosen_issue": 18386,
+      "evidence": "CE_lADOD1jqbs6xpahezwAAAARU5c3s",
+      "gold": 18386,
+      "gold_rank": 1,
+      "id": "vitejs/vite#19816",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.60186,
+      "chosen_issue": 20098,
+      "evidence": "CE_lADOD1jqbs64gHwJzwAAAAQnkmIu",
+      "gold": 14158,
+      "gold_rank": null,
+      "id": "vitejs/vite#20122",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.39683,
+      "chosen_issue": 20200,
+      "evidence": "CE_lADOD1jqbs68M1xBzwAAAAQ-BD9H",
+      "gold": 20200,
+      "gold_rank": 1,
+      "id": "vitejs/vite#20236",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.59969,
+      "chosen_issue": 5676,
+      "evidence": "CE_lADOD1jqbs69PMifzwAAAARDhwOd",
+      "gold": 20287,
+      "gold_rank": 5,
+      "id": "vitejs/vite#20290",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.59568,
+      "chosen_issue": 13876,
+      "evidence": "CE_lADOD1jqbs69TD7czwAAAAREXhc9",
+      "gold": 20284,
+      "gold_rank": 5,
+      "id": "vitejs/vite#20295",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.4722,
+      "chosen_issue": 20287,
+      "evidence": "CE_lADOD1jqbs7BTVC6zwAAAARaoDNK",
+      "gold": 20287,
+      "gold_rank": 4,
+      "id": "vitejs/vite#20423",
+      "stage": "below_cutoff",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.46979,
+      "chosen_issue": 15851,
+      "evidence": "CE_lADOD1jqbs7D1ubDzwAAAARpf8P1",
+      "gold": 20287,
+      "gold_rank": null,
+      "id": "vitejs/vite#20532",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.38364,
+      "chosen_issue": 20423,
+      "evidence": "CE_lADOD1jqbs7EN_TxzwAAAARrooHJ",
+      "gold": 20287,
+      "gold_rank": 4,
+      "id": "vitejs/vite#20540",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.49776,
+      "chosen_issue": 6773,
+      "evidence": "CE_lADOD1jqbs7GcmFvzwAAAAR4jY0v",
+      "gold": 20287,
+      "gold_rank": 4,
+      "id": "vitejs/vite#20637",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.59192,
+      "chosen_issue": 20412,
+      "evidence": "CE_lADOD1jqbs7HoiL5zwAAAAR_U1YX",
+      "gold": 19938,
+      "gold_rank": 2,
+      "id": "vitejs/vite#20672",
+      "stage": "another_pair_first",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.8049,
+      "chosen_issue": 15478,
+      "evidence": "CE_lADOD1jqbs7KFxFszwAAAASRtiT2",
+      "gold": 14158,
+      "gold_rank": null,
+      "id": "vitejs/vite#20726",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.61003,
+      "chosen_issue": 19003,
+      "evidence": "CE_lADOD1jqbs7RMrAjzwAAAAS6hFhr",
+      "gold": 2116,
+      "gold_rank": null,
+      "id": "vitejs/vite#20929",
+      "stage": "outside_five",
+      "suggested": null
+    },
+    {
+      "choice_score": 0.72856,
+      "chosen_issue": 21295,
+      "evidence": "CE_lADOD1jqbs7fRWVgzwAAAAULGVm8",
+      "gold": 21295,
+      "gold_rank": 1,
+      "id": "vitejs/vite#21311",
+      "stage": "below_cutoff",
+      "suggested": null
+    }
+  ],
+  "policy_sha256": "6694bafd5b7765d097bca87eb3d0415eec3312090d4d09f27616ceff65c9a9ff",
+  "posthoc_native_diagnosis": {
+    "controls_above_best_correct": 9,
+    "counts": {
+      "another_pair_first": 15,
+      "below_cutoff": 14,
+      "both_text_views_below_0_1": 27,
+      "outside_five": 24
+    },
+    "false_flag_allowance": 3,
+    "highest_correct_choice_score": 0.85943,
+    "retrospective_max_correct_with_3pct_controls": 0
+  },
+  "threshold": 0.9783181222643731
+}

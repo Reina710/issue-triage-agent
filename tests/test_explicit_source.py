@@ -1,10 +1,12 @@
 import sys
+from collections import Counter
 from pathlib import Path
 from time import monotonic
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from explicit_source import ExplicitSourceIndex, mentions, resolve_paths
-from repair_history import RepairIndex
+from repair_history import RepairIndex, keywords
 
 
 def test_resolve_a_windows_stack_frame_and_ambiguous_relative_paths():
@@ -32,19 +34,24 @@ def test_resolve_a_windows_stack_frame_and_ambiguous_relative_paths():
 def test_source_named_outside_either_top_eight_is_recovered(monkeypatch):
     target = "pkg/submodule/_rare.py"
     noise = [f"src/src_{i}.py" for i in range(20)]
-    original = [(n, 4 - i / 10, True) for i, n in enumerate(noise[:8])]
-    monkeypatch.setattr(
-        RepairIndex, "retrieve", lambda *args: ({"commit": "a" * 40}, original)
+    snapshot = SimpleNamespace(revision=lambda _: {"commit": "a" * 40})
+    words = keywords(
+        "widget adapter migration parser renderer alias registry namespace extension transform plugin schema binding"
     )
-    index = ExplicitSourceIndex(None, "e/p")
-    monkeypatch.setattr(
-        index, "snapshot", lambda *args: (dict.fromkeys([target, *noise]), [])
-    )
-    _, ranked = index.retrieve(
-        "2025", {"title": "traceback", "body": target}, [], monotonic() + 2
-    )
+    docs = {p: (b"unused", Counter(words), set(words), set(keywords(p))) for p in noise}
+    docs[target] = (b"unused", Counter(), set(), set(keywords(target)))
+    monkeypatch.setattr(RepairIndex, "snapshot", lambda *args: (docs, []))
+    text = {"title": " ".join(words), "body": target}
+    prior = [{"path": noise[0]}]
+    _, original = RepairIndex(snapshot).retrieve("2025", text, prior, monotonic() + 2)
+    assert all(row[0] != target for row in original)
+    index = ExplicitSourceIndex(snapshot, "e/p")
+    _, ranked = index.retrieve("2025", text, prior, monotonic() + 2)
     assert ranked[0][0] == target and ranked[1:] == original
     _, unchanged = index.retrieve(
         "2025", {"title": "_rare.py", "body": ""}, [], monotonic() + 2
     )
-    assert unchanged == original
+    _, baseline = RepairIndex(snapshot).retrieve(
+        "2025", {"title": "_rare.py", "body": ""}, [], monotonic() + 2
+    )
+    assert unchanged == baseline

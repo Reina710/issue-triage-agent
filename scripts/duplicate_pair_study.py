@@ -1,7 +1,6 @@
 """Build time-scoped, content-hashed verification features. Labels enter ranking only in the early training arm."""
 
 import argparse
-from collections import Counter
 from contextlib import ExitStack, closing
 from hashlib import sha256
 from pathlib import Path

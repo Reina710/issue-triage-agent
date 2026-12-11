@@ -1,0 +1,62 @@
+{
+  "adopt": false,
+  "demoted": [
+    {
+      "id": "vitejs/vite#22194",
+      "judgment": "known_negative",
+      "phase": "main",
+      "target": 22184
+    }
+  ],
+  "gates": {
+    "earlier_test_preservation": true,
+    "new_audit_preservation": true,
+    "preserve_correct_in_both": true,
+    "remove_three_negative_flags": false
+  },
+  "groups": {
+    "confirmation": {
+      "comparable": 4,
+      "issues": 114,
+      "negative": 95,
+      "new_hits": 2,
+      "new_negative_flags": 2,
+      "old_hits": 2,
+      "old_negative_flags": 2,
+      "positive": 19
+    },
+    "earlier_test": {
+      "comparable": 47,
+      "issues": 211,
+      "positives": 47,
+      "would_demote": 4
+    },
+    "main": {
+      "comparable": 10,
+      "issues": 189,
+      "negative": 169,
+      "new_hits": 1,
+      "new_negative_flags": 10,
+      "old_hits": 1,
+      "old_negative_flags": 11,
+      "positive": 16
+    },
+    "new_audit": {
+      "comparable": 53,
+      "issues": 173,
+      "positives": 53,
+      "would_demote": 1
+    },
+    "remaining": {
+      "comparable": 7,
+      "issues": 169,
+      "negative": 158,
+      "new_hits": 0,
+      "new_negative_flags": 16,
+      "old_hits": 0,
+      "old_negative_flags": 16,
+      "positive": 0
+    }
+  },
+  "policy_sha256": "f8b118316dcffb81ec1b4e2090ef60f69ba21fadab11f1939d450464cd693912"
+}

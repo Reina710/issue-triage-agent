@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from statistics import median
 
-from duplicate_decision import calibrate, propose
+from duplicate_decision import best, calibrate, propose
 from duplicate_pair_study import features_tag, group_data
 from m1_github import write_json
 from m1_probe import load
@@ -68,6 +68,57 @@ def fit(data):
     }
 
 
+def audit_diagnosis(samples, model):
+    """Decompose misses and describe the tradeoff of a hindsight cutoff. Never feed it to the policy."""
+    buckets = Counter()
+    correct_scores, control_scores = [], []
+    case_details = {}
+    for c in samples:
+        pairs, gold = c["pairs"], c["gold"]
+        choice, score = best(pairs, model["method"], model["models"])
+        if c["negative"] and score is not None:
+            control_scores.append(score)
+        if not gold:
+            continue
+        rank = next((i for i, r in enumerate(pairs, 1) if r["issue"] == gold), None)
+        if rank is None:
+            bucket = "outside_five"
+        elif choice != gold:
+            bucket = "another_pair_first"
+        else:
+            bucket = "below_cutoff" if score <= model["threshold"] else "accepted"
+            correct_scores.append(score)
+        buckets[bucket] += 1
+        if rank is not None:
+            values = pairs[rank - 1]["pair"]
+            buckets["both_text_views_below_0_1"] += int(max(values[:2]) < 0.1)
+        case_details[c["id"]] = {
+            "gold_rank": rank,
+            "chosen_issue": choice,
+            "choice_score": round(score, 5) if score is not None else None,
+            "stage": bucket,
+        }
+    controls = sum(c["negative"] for c in samples)
+    allowance = (3 * controls) // 100
+    ordered = sorted(control_scores, reverse=True)
+    floor = ordered[allowance] if len(ordered) > allowance else float("-inf")
+    return {
+        "counts": dict(buckets),
+        "highest_correct_choice_score": round(max(correct_scores), 5)
+        if correct_scores
+        else None,
+        "retrospective_max_correct_with_3pct_controls": sum(
+            s > floor for s in correct_scores
+        ),
+        "controls_above_best_correct": sum(
+            s > max(correct_scores) for s in control_scores
+        )
+        if correct_scores
+        else None,
+        "false_flag_allowance": allowance,
+    }, case_details
+
+
 def evaluate(data, model):
     if fit(data) != model:
         raise ValueError(
@@ -82,6 +133,7 @@ def evaluate(data, model):
     groups = {}
     proposals = []
     new_positive = []
+    diagnosis, details = audit_diagnosis(cases["new_audit"], model)
     for phase, samples in cases.items():
         s = Counter()
         times = []
@@ -135,6 +187,7 @@ def evaluate(data, model):
                         "gold": g,
                         "evidence": source["evidence"],
                         "suggested": add,
+                        **details[c["id"]],
                     }
                 )
         groups[phase] = {
@@ -168,6 +221,7 @@ def evaluate(data, model):
         "gates": gates,
         "adopt": all(gates.values()),
         "cohort_selection": overlap,
+        "posthoc_native_diagnosis": diagnosis,
         "additions": proposals,
         "new_audit_positives": new_positive,
     }
