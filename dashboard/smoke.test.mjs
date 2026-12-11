@@ -16,12 +16,37 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     },
     source: "historical_rehearsal",
     links: [],
+    review_issue: {
+      issue: 1,
+      url: "https://github.com/example/demo/issues/1",
+      search_step: 1,
+      rank: 2,
+      read_step: 2,
+    },
     steps: [
       {
         step: 1,
         decision: "tool_result",
+        tokens: 81,
+        tools: [{ name: "search_issues", refs: ["issue#9", "issue#1"], error: null }],
+      },
+      {
+        step: 2,
+        decision: "tool_result",
+        tokens: 86,
+        tools: [{ name: "read_issue", refs: ["issue#1"], error: null }],
+      },
+      {
+        step: 3,
+        decision: "tool_result",
         tokens: 80,
         tools: [{ name: "search_docs", refs: ["README.md:1-3"], error: null }],
+      },
+      {
+        step: 4,
+        decision: "finalized",
+        tokens: 65,
+        tools: [{ name: "finish", refs: [], error: null }],
       },
     ],
   };
@@ -104,6 +129,14 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     await page.getByRole("button", { name: "查看全部 →" }).click();
     await page.getByRole("button", { name: /Example documentation/ }).click();
     await page.getByText("Review the example.").waitFor();
+    const candidateLink = page.getByRole("link", { name: "#1", exact: true });
+    assert.equal(await candidateLink.count(), 0);
+    await page.getByText("查看供人工复核的历史 Issue").click();
+    assert.equal(
+      await candidateLink.getAttribute("href"),
+      detail.review_issue.url,
+    );
+    assert.equal(await page.getByText(/疑似重复 ·/).count(), 0);
     await page.locator("summary").filter({ hasText: "search_docs" }).click();
     await page.getByText("search_docs · README.md:1-3").waitFor();
     await page.getByRole("button", { name: "运行日志" }).click();

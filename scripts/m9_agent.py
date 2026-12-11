@@ -11,13 +11,14 @@ from urllib.parse import quote
 
 from m2_snapshot import safe_path
 from m2_tools import Tools
-from m3_agent import Runner, evidence_from
+from m3_agent import Runner, conservative, evidence_from
 from m3_bailian import BudgetLimit, charge, input_bound
 from m9_history import repository
-from m9_queue import claim, finish, policy, reserve, settle, transaction
+from m9_queue import claim, finish, policy, reserve, settle, timestamp, transaction
 from model_identity import verify_model_window
 from pilot_billing import measured_cny
 from study_engine import ROOT
+from study_report import deadline
 from study_transport import StudyBailian
 
 
@@ -51,10 +52,46 @@ class DailyClient:
         return res
 
 
+def review_issue(observations, job):
+    """First earlier issue the Agent read after finding it among a search's top five."""
+    found = {}
+    for step, tool, data in observations:
+        rows = data.get("hits", [])[:5] if tool == "search_issues" else [data]
+        for rank, item in enumerate(rows, 1):
+            issue = item.get("issue")
+            try:
+                created = timestamp(item.get("created_at"))
+            except ValueError:
+                continue
+            if (
+                type(issue) is not int
+                or issue <= 0
+                or issue == job["issue"]
+                or item.get("ref") != f"issue#{issue}"
+                or created >= job["created"]
+            ):
+                continue
+            if tool == "search_issues":
+                found.setdefault(issue, (step, rank))
+            elif tool == "read_issue" and issue in found:
+                search_step, search_rank = found[issue]
+                if step <= search_step:
+                    continue
+                return {
+                    "issue": issue,
+                    "url": f"https://github.com/{job['repo']}/issues/{issue}",
+                    "search_step": search_step,
+                    "rank": search_rank,
+                    "read_step": step,
+                }
+    return None
+
+
 def delivery(raw, replay, job):
     guards = Counter()
     refs = {}
     steps = []
+    observations = []
     for e in raw["trace"]:
         step = {
             "step": e["step"],
@@ -82,6 +119,8 @@ def delivery(raw, replay, job):
                 continue
             if (data["repo"], data["as_of"]) != (job["repo"], job["created"]):
                 raise ValueError("Evidence scope differs.")
+            if a["name"] in {"search_issues", "read_issue"}:
+                observations.append((e["step"], a["name"], data["data"]))
             for ref, (issue, path) in evidence_from(data).items():
                 base = "https://github.com/" + job["repo"]
                 if issue is not None:
@@ -94,8 +133,21 @@ def delivery(raw, replay, job):
         steps.append(step)
     guards["ungrounded"] = raw["ungrounded"]
     answer = raw["answer"]
+    last = raw["trace"][-1] if raw["trace"] else {}
+    review = None
+    if (
+        not answer["duplicates"]
+        and not raw.get("case_status")
+        and answer != conservative()
+        and raw["elapsed_seconds"] is not None
+        and raw["elapsed_seconds"] <= deadline()
+        and last.get("decision") == "finalized"
+        and last.get("forced_finish")
+    ):
+        review = review_issue(observations, job)
     return {
         "answer": answer,
+        "review_issue": review,
         "steps": steps,
         "links": list(dict.fromkeys(refs[k] for k in answer["evidence_refs"] if k in refs)),
         "guards": dict(guards),

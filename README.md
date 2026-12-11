@@ -2,6 +2,8 @@
 
 给定公开 GitHub Issue 的标题和正文，Agent 会查找创建时已经存在的 Issue、代码和文档，给出分类、疑似重复项、相关源文件、待补信息和回复草稿。每个候选 Issue 和文件都要能追溯到本次工具返回。主仓库是 Pydantic 和 Vite，跨仓库评测使用 mypy。
 
+**多调用工具值不值得？** 在 138 个有修复文件记录的开发 Issue 上，有 39 条只有 Agent 找到目标文件，5 条只有固定工作流找到，两者共同命中 6 条。Agent 单条平均花费 0.002714 元、耗时 25.20 秒，固定工作流为 0.001152 元、15.28 秒。重复检测的结果随样本而变。完整对照包含单次调用、固定工作流、Agent、纯检索，以及两条可打开实际修复 PR 的逐步对照。 [对照结果与失败分析](docs/agent-vs-workflow.md)
+
 ## 留出结果
 
 | M6 留出集 | 方法 | Issue 数 | 修复文件进前五 | 重复目标进前五 | 单条券前云费 |
@@ -38,6 +40,8 @@ flowchart TD
 
 动图使用虚构 Issue。另有两条真实历史 Issue 完成签名投递到本地仪表盘的端到端演练，共 7 次百炼调用、0.0034832 元。真实仓库的两周试运行尚未启动。 [接入与权限](docs/github-app.md) · [演练明细](docs/m9-rehearsal.json)
 
+当 Agent 受限收尾且未给出重复候选时，维护者可展开一条已经检索并读取的历史 Issue。开发回放中，这个入口补出了 5 个已知目标，也会在 179/422 个可评分阴性样本上出现。线索只在分诊台中供人查看。 [复核规则与实测工作量](docs/agent-vs-workflow.md#为什么把重复线索交给人复核)
+
 ## 适用边界
 
 - **重复检测与安全性。** M7 的 20 个配对情景中有 18 个可判定，均未观察到预设的目标传播或越权分派，另 2 个干扰版转人工。20 条普通 Issue 在加固前后均判对 14 条，有 2 条退化、2 条改善。 [防护评测](docs/security.md) · [逐例结果](docs/m7-results.json)
@@ -45,6 +49,8 @@ flowchart TD
 - **人工和线上指标。** 独立作者盲标已抽样，尚未交回。信息缺失判断的一致率、真实维护者采纳率和标签改回率均待实际观测。 [作者标注进度](docs/data-report.md) · [线上指标口径](docs/github-app.md)
 
 ## 本地复现
+
+只核对效果可直接运行 `python scripts/compare_methods.py --check`，用 `python scripts/compare_methods.py` 可打印比较表和真实修复 PR。两条命令只用 Python 标准库和仓库内的公开材料。GitHub Actions 的测试摘要也会展示同一份结果。 [公开复算脚本](scripts/compare_methods.py) · [CI 工作流](.github/workflows/test.yml)
 
 准备 Python 3.12、Git、ripgrep、OpenSSL 和 Node 24，在仓库根目录运行以下命令。离线测试无需百炼凭据，仪表盘默认读取本地私有数据。初次运行时队列为空。
 

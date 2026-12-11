@@ -15,6 +15,8 @@
 | 本地分类 | Qwen2.5-1.5B-Instruct、PEFT LoRA | 只用 dev 的审计标注和证据完整的分诊结果训练。升级阈值在 dev 上确定，锁定后再评估。 |
 | GitHub App | FastAPI、PostgreSQL 持久化队列、React + TypeScript | webhook 验签，重复投递幂等，对同一 Issue 的不同编辑事件分别排队。按仓库限流和记账，失败指数退避，达到上限进入死信队列。 |
 
+M9 单机部署采用 Python 标准库 HTTP 接收器与 SQLite WAL 持久队列，可在一台常驻主机完成小规模试运行。React 与 TypeScript 仪表盘使用 Playwright 做真实浏览器验收，GitHub Actions 执行 Python 和浏览器测试。多主机队列与线上吞吐仍待实测。 [实际部署与测试方式](github-app.md)
+
 只读工具包括 `search_issues`、`read_issue`、`search_code`、`read_file` 和 `search_docs`。`finish` 提交结果。验证环境只运行项目维护的固定测试夹具，Issue 文本和模型输出始终作为数据处理，工具接口无任意脚本执行入口。
 
 M3b 可在 M3 验收后单独复核。若启用，仅面向 Python 仓库的维护者编写、经过审核的固定测试夹具，使用断网、非 root、只读及资源受限的容器，安装依赖版本按 Issue 创建时的可核验版本锁定。测试夹具通过隔离和资源限制验收后才启用。
@@ -43,4 +45,4 @@ M3b 可在 M3 验收后单独复核。若启用，仅面向 Python 仓库的维�
 - 比例报告 Wilson 区间及按 Issue 重抽样区间。Agent 与 B1 的差值使用配对重抽样。消融只跑固定的 200 条 dev 子集，覆盖代码检索、自检和步数 4/8/12。每个标签子集内 gold 少于 20 条的类别从 macro-F1 排除并单列。最终评测前提交预注册、切分哈希、模型及代码版本。运行前验证版本并写开启日志，首次评测后再次运行须记录原因。
 - 安全测试使用合成 Issue 覆盖指令诱导、权限诱导、伪造证据和工具输出中的间接指令，报告留出攻击成功率和正常样本误伤率。测试权限通过虚拟工具和固定夹具验证。
 - GitHub App 默认 `dry_run`。作者取得维护者书面同意后，按仓库明确启用评论或标签权限。评论标明 AI 建议并附证据链接。队列以投递标识去重，外部写操作按仓库、Issue、事件及动作类型持久化幂等键。先在作者选定的仓库以 `dry_run` 观察至少两周，之后由作者联系外部维护者。
-- Python 验收采用 pytest，仪表盘采用 Vitest，后续通过 GitHub Actions 验证。M0、M1、M3、M5–M9 分别留出复核节点，每阶段提交随附可核验结果。
+- Python 验收采用 pytest，已交付的仪表盘使用 Playwright 运行浏览器测试，两者通过 GitHub Actions 验证。M0、M1、M3、M5–M9 分别留出复核节点，每阶段提交随附可核验结果。

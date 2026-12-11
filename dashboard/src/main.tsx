@@ -47,6 +47,13 @@ type Detail = {
     files: { path: string }[];
   };
   links: string[];
+  review_issue?: {
+    issue: number;
+    url: string;
+    search_step: number;
+    rank: number;
+    read_step: number;
+  } | null;
   steps: {
     step: number;
     decision: string;
@@ -192,6 +199,19 @@ function JobDetail({ id }: { id: number }) {
       )}
       {answer.files.length > 0 && (
         <p>相关文件 · {answer.files.map((a) => a.path).join("、")}</p>
+      )}
+      {info.review_issue && (
+        <details className="step">
+          <summary>查看供人工复核的历史 Issue</summary>
+          <p>
+            <a href={info.review_issue.url} target="_blank" rel="noreferrer">
+              #{info.review_issue.issue}
+            </a>
+            {" · "}
+            第 {info.review_issue.search_step} 轮检索排名第 {info.review_issue.rank}，
+            第 {info.review_issue.read_step} 轮已读取。Agent 达到运行上限时未给出重复候选。
+          </p>
+        </details>
       )}
       {info.links.length > 0 && (
         <div className="refs">

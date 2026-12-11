@@ -9,6 +9,8 @@
 
 同一 Vite 事件重投，再换投递编号重放同一内容，三次 HTTP 请求只生成一个任务。Pydantic 样本的 5 份工具对象按 SHA-256、仓库和 Issue 创建时间核对。账本中的每次 token 用量和缓存折扣均能复算仪表盘金额。 [离线核验程序](../scripts/m9_verify.py)
 
+分诊记录可按需展开一条供人复核的历史 Issue。它必须先被检索并实际读取，且 Agent 在时限内受限收尾、没有给出正式重复候选。服务端从通过哈希、仓库及时刻校验的历史对象构造链接。摘要列出检索排名和读取轮数，发布预览只采用原分诊答案的证据。旧记录按已有内容显示。 [开发回放及复核工作量](agent-vs-workflow.md#为什么把重复线索交给人复核)
+
 ## 服务与权限
 
 接收器验证原始请求的 HMAC-SHA256，绑定公开仓库名、仓库数字 ID 和安装 ID。只有已登记的 `issues.opened` 与 `issues.edited` 会触发分诊。签名验证失败会计入日志。SQLite 保存投递号、每个 Issue 的内容版本、任务租约、费用和待处理结果。较新的编辑会替代排队中的旧内容。任务失败按指数退避重试，达到次数后进入死信。 [GitHub Webhook 签名规范](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [事件与权限](https://docs.github.com/en/webhooks/webhook-events-and-payloads)

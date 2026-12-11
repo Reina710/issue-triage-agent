@@ -1,0 +1,916 @@
+{
+  "agent_worse_than_b1": {
+    "issues": 71,
+    "lost_on": {
+      "duplicate": 1,
+      "files": 5,
+      "label": 23,
+      "matched_negative": 45
+    },
+    "observations": {
+      "label": 23,
+      "removed": 7,
+      "repeat": 1,
+      "retrieval": 6,
+      "stop": 55,
+      "tool": 1,
+      "transport": 3,
+      "unclear": 10
+    },
+    "sample": [
+      {
+        "issue": "pydantic/pydantic#12697",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 8,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#12753",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 14,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_issues",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#12936",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 12,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_issues",
+            "search_code",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#12972",
+        "lost_on": [
+          "label",
+          "matched_negative"
+        ],
+        "observations": [
+          "label"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "bug",
+          "finish_reason": null,
+          "label_gold": "bug",
+          "observed_refs": 8,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "read_issue"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#13001",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 9,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "read_issue",
+            "read_issue"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#13051",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "unclear"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": null,
+          "label_gold": "bug",
+          "observed_refs": 5,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue"
+          ]
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#13716",
+        "lost_on": [
+          "files"
+        ],
+        "observations": [
+          "stop",
+          "retrieval"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 7,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_issues",
+            "read_issue"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21386",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "docs",
+          "finish_reason": "token_reserve",
+          "label_gold": "docs",
+          "observed_refs": 13,
+          "removed": 0,
+          "tools": [
+            "search_docs",
+            "search_docs",
+            "search_docs",
+            "search_docs",
+            "search_docs",
+            "search_docs"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21602",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "label"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "docs",
+          "finish_reason": null,
+          "label_gold": "docs",
+          "observed_refs": 6,
+          "removed": 0,
+          "tools": [
+            "search_docs",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21614",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 11,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_code",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21684",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 15,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_code",
+            "search_docs"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21850",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 13,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "search_docs",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21885",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 25,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#21890",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 16,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "read_issue",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22037",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 10,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_docs",
+            "search_docs"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22041",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 24,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22180",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 13,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "search_issues",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22239",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 17,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "read_issue",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22302",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 15,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22350",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop",
+          "tool"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 12,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "search_issues",
+            "search_docs",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22363",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 14,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "read_issue"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22398",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "feature",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 20,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_code",
+            "search_code",
+            "search_code",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22526",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "removed",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "docs",
+          "finish_reason": "step_limit",
+          "label_gold": "docs",
+          "observed_refs": 21,
+          "removed": 1,
+          "tools": [
+            "search_issues",
+            "read_issue",
+            "search_docs",
+            "read_file",
+            "read_file",
+            "search_code",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22930",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 16,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "read_issue",
+            "search_code",
+            "search_code",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#22975",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "docs",
+          "finish_reason": "token_reserve",
+          "label_gold": "docs",
+          "observed_refs": 19,
+          "removed": 0,
+          "tools": [
+            "search_docs",
+            "search_docs",
+            "search_code",
+            "search_code",
+            "search_code",
+            "search_code"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#23017",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "stop",
+          "label"
+        ],
+        "trace": {
+          "agent_label": "question",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 25,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_code",
+            "search_code",
+            "search_code",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#23227",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 15,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "read_issue",
+            "search_issues",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#23526",
+        "lost_on": [
+          "matched_negative"
+        ],
+        "observations": [
+          "stop"
+        ],
+        "trace": {
+          "agent_label": "duplicate",
+          "b1_label": "question",
+          "finish_reason": "token_reserve",
+          "label_gold": null,
+          "observed_refs": 17,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "search_code",
+            "read_file"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#23545",
+        "lost_on": [
+          "files"
+        ],
+        "observations": [
+          "stop",
+          "removed",
+          "retrieval"
+        ],
+        "trace": {
+          "agent_label": "bug",
+          "b1_label": "bug",
+          "finish_reason": "token_reserve",
+          "label_gold": "bug",
+          "observed_refs": 16,
+          "removed": 3,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_issues",
+            "read_issue",
+            "search_issues"
+          ]
+        }
+      },
+      {
+        "issue": "vitejs/vite#23724",
+        "lost_on": [
+          "label"
+        ],
+        "observations": [
+          "label"
+        ],
+        "trace": {
+          "agent_label": "invalid_or_wontfix",
+          "b1_label": "docs",
+          "finish_reason": null,
+          "label_gold": "docs",
+          "observed_refs": 14,
+          "removed": 0,
+          "tools": [
+            "search_issues",
+            "search_issues",
+            "search_docs",
+            "search_code"
+          ]
+        }
+      }
+    ]
+  },
+  "file_examples": {
+    "agent_only": {
+      "Agent": {
+        "files": [
+          "pydantic/_internal/_validators.py"
+        ],
+        "history_tools": [
+          "search_issues",
+          "search_code",
+          "read_file"
+        ],
+        "model_calls": 4
+      },
+      "B1": {
+        "files": [],
+        "history_tools": [
+          "search_issues",
+          "search_code",
+          "search_docs"
+        ],
+        "model_calls": 1
+      },
+      "files_gold": [
+        "pydantic-core/python/pydantic_core/core_schema.py",
+        "pydantic/_internal/_generate_schema.py",
+        "pydantic/_internal/_known_annotated_metadata.py",
+        "pydantic/_internal/_validators.py",
+        "pydantic/json_schema.py"
+      ],
+      "issue": "pydantic/pydantic#13257",
+      "repair_prs": [
+        13339
+      ]
+    },
+    "b1_only": {
+      "Agent": {
+        "files": [],
+        "history_tools": [
+          "search_issues",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code",
+          "search_code"
+        ],
+        "model_calls": 7
+      },
+      "B1": {
+        "files": [
+          "pydantic/experimental/pipeline.py"
+        ],
+        "history_tools": [
+          "search_issues",
+          "search_code",
+          "search_docs"
+        ],
+        "model_calls": 1
+      },
+      "files_gold": [
+        "pydantic/experimental/pipeline.py"
+      ],
+      "issue": "pydantic/pydantic#12845",
+      "repair_prs": [
+        12846
+      ]
+    }
+  },
+  "issues": 472,
+  "m5_predictions_sha256": "adce7e48192aa649277d1d3beb1ecb1440e574cb62ab3d318f81eccbe8b0a358",
+  "manifest_sha256": "5fee1bdfb86fea4d7a935f199482cb8751dc424009f4864fb238138fa11de85b",
+  "paired": {
+    "duplicate": {
+      "agent_only": 6,
+      "b1_only": 1,
+      "neither": 28
+    },
+    "files": {
+      "agent_only": 39,
+      "b1_only": 5,
+      "both": 6,
+      "neither": 88
+    },
+    "label": {
+      "agent_only": 49,
+      "b1_only": 23,
+      "both": 93,
+      "neither": 63
+    }
+  },
+  "partition": "dev",
+  "review": {
+    "additional_known_targets": [
+      {
+        "issue": "pydantic/pydantic#13431",
+        "reviewed": {
+          "issue": 12090,
+          "rank": 1,
+          "read_step": 3,
+          "search_step": 2,
+          "url": "https://github.com/pydantic/pydantic/issues/12090"
+        }
+      },
+      {
+        "issue": "pydantic/pydantic#13739",
+        "reviewed": {
+          "issue": 13703,
+          "rank": 1,
+          "read_step": 2,
+          "search_step": 1,
+          "url": "https://github.com/pydantic/pydantic/issues/13703"
+        }
+      },
+      {
+        "issue": "vitejs/vite#21961",
+        "reviewed": {
+          "issue": 21905,
+          "rank": 3,
+          "read_step": 3,
+          "search_step": 2,
+          "url": "https://github.com/vitejs/vite/issues/21905"
+        }
+      },
+      {
+        "issue": "vitejs/vite#22758",
+        "reviewed": {
+          "issue": 22651,
+          "rank": 1,
+          "read_step": 2,
+          "search_step": 1,
+          "url": "https://github.com/vitejs/vite/issues/22651"
+        }
+      },
+      {
+        "issue": "vitejs/vite#23229",
+        "reviewed": {
+          "issue": 22705,
+          "rank": 2,
+          "read_step": 2,
+          "search_step": 1,
+          "url": "https://github.com/vitejs/vite/issues/22705"
+        }
+      }
+    ],
+    "groups": {
+      "scorable_negative": {
+        "n": 422,
+        "offered": 179
+      },
+      "target_known": {
+        "n": 35,
+        "offered": 19
+      },
+      "target_unknown": {
+        "n": 15,
+        "offered": 8
+      }
+    }
+  }
+}

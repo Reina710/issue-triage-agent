@@ -1,5 +1,5 @@
 name: Test issue triage
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - name: Verify public Agent and workflow results
+        run: |
+          python scripts/compare_methods.py --check
+          python scripts/compare_methods.py >> "$GITHUB_STEP_SUMMARY"
       - name: Install the snapshot search executable
         run: |
           if ! command -v rg; then

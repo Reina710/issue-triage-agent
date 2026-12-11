@@ -6,6 +6,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from hashlib import sha256
 from pathlib import Path
 from threading import Thread
 from time import time
@@ -19,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from m2_tools import canonical
 from m3_agent import conservative
-from m9_agent import one
+from m9_agent import delivery, one, review_issue
 from m9_github import AppAPI, collect_reactions, preview, publish
 from m9_history import sync
 from m9_queue import (
@@ -251,6 +252,90 @@ def processed(db, mode):
         row = con.execute("SELECT * FROM jobs WHERE id=?", (job["id"],)).fetchone()
         _, digest = preview(row, policy(cfg, REPO))
     return cfg, job["id"], digest
+
+
+def test_review_uses_an_earlier_search_and_a_verified_read(tmp_path):
+    job = {"repo": REPO, "issue": 99, "created": T0}
+    item = {"issue": 7, "ref": "issue#7", "created_at": "2026-08-01T00:00:00Z"}
+    objects = tmp_path / "objects"
+    objects.mkdir()
+
+    def event_with_data(step, tool, data, repo=REPO):
+        blob = canonical({"ok": True, "repo": repo, "as_of": T0, "data": data})
+        digest = sha256(blob).hexdigest()
+        (objects / digest).write_bytes(blob)
+        return {
+            "step": step, "decision": "tool_result", "prompt_tokens": 4, "completion_tokens": 2,
+            "tools": [{"name": tool, "result_sha256": digest, "refs": ["issue#999"]}],
+        }
+
+    search = event_with_data(1, "search_issues", {"hits": [item]})
+    read = event_with_data(2, "read_issue", item)
+    final = {
+        "step": 3, "decision": "finalized", "forced_finish": True, "prompt_tokens": 4,
+        "completion_tokens": 2, "tools": [{"name": "finish"}],
+    }
+    raw = {
+        "answer": {**conservative(), "label": "bug"}, "trace": [search, read, final],
+        "ungrounded": 0, "tokens": 18, "budget_exhausted": True, "elapsed_seconds": 3,
+    }
+    delivered = delivery(raw, tmp_path, job)
+    assert delivered["review_issue"] == {
+        "issue": 7, "url": f"https://github.com/{REPO}/issues/7",
+        "rank": 1, "search_step": 1, "read_step": 2,
+    }
+    assert not delivered["links"] and not delivered["answer"]["duplicates"]
+    for changes in (
+        {"trace": [search, final]},
+        {"trace": [read, search, final]},
+        {"trace": [search, read, dict(final, forced_finish=False)]},
+        {"trace": [search, read, dict(final, decision="forced_finish_unavailable")]},
+        {"answer": conservative()},
+        {"answer": {**raw["answer"], "duplicates": [{"issue": 7, "evidence": "issue#7"}]}},
+        {"case_status": "transport_abstention"},
+        {"elapsed_seconds": 121},
+    ):
+        assert delivery({**raw, **changes}, tmp_path, job)["review_issue"] is None
+    foreign = event_with_data(2, "read_issue", item, repo="other/demo")
+    with pytest.raises(ValueError, match="scope"):
+        delivery({**raw, "trace": [search, foreign, final]}, tmp_path, job)
+    (objects / read["tools"][0]["result_sha256"]).write_bytes(b"{}")
+    with pytest.raises(ValueError, match="differs"):
+        delivery(raw, tmp_path, job)
+
+
+def test_review_limits_rank_time_and_identity():
+    job = {"repo": REPO, "issue": 99, "created": T0}
+    items = [
+        {"issue": n, "ref": f"issue#{n}", "created_at": "2026-08-01T00:00:00Z"}
+        for n in range(1, 7)
+    ]
+    searched = (1, "search_issues", {"hits": items})
+    for invalid in (
+        items[5], {**items[0], "created_at": T0}, {**items[0], "created_at": "invalid"},
+        {**items[0], "ref": "issue#2"}, {**items[0], "issue": True},
+    ):
+        assert review_issue([searched, (2, "read_issue", invalid)], job) is None
+    assert review_issue([searched, (2, "read_issue", items[0])], {**job, "issue": 1}) is None
+    lead = review_issue([searched, (2, "read_issue", items[3]), (3, "read_issue", items[0])], job)
+    assert (lead["issue"], lead["rank"]) == (4, 4)
+
+
+def test_review_link_cannot_authorize_or_modify_a_publication(db):
+    cfg, job, original = processed(db, "comment")
+    result = {**RESULT, "review_issue": {"issue": 7, "url": f"https://github.com/{REPO}/issues/7"}}
+    with transaction(db) as con:
+        con.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps(result), job))
+        row = con.execute("SELECT * FROM jobs WHERE id=?", (job,)).fetchone()
+        value, digest = preview(row, policy(cfg, REPO))
+        assert digest == original and result["review_issue"]["url"] not in value["body"]
+        con.execute("UPDATE jobs SET result=? WHERE id=?", (json.dumps({**result, "links": []}), job))
+        row = con.execute("SELECT * FROM jobs WHERE id=?", (job,)).fetchone()
+        _, digest = preview(row, policy(cfg, REPO))
+    api = FakeGithub()
+    with pytest.raises(ValueError, match="evidence link"):
+        publish(db, cfg, job, digest, api, 2)
+    assert not api.writes
 
 
 @pytest.mark.parametrize("mode", ["dry_run", "comment", "label"])
