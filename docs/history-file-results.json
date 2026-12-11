@@ -1,0 +1,176 @@
+{
+  "adopt": false,
+  "contract": "4741ff55abe43c750c55014c622dc830a13262a0505d8b09a1de07771f8c4b80",
+  "groups": {
+    "confirmation": {
+      "baseline_misses": {
+        "empty": 8,
+        "guard_deferred": 6,
+        "nonempty": 6
+      },
+      "extra_reads": 65,
+      "issues": 114,
+      "mean_seconds": 0.4859,
+      "median_seconds": 0.453,
+      "new": {
+        "all_paths": 140,
+        "first": 18,
+        "hits": 22,
+        "matched": 25,
+        "on_gold": 46
+      },
+      "old": {
+        "all_paths": 87,
+        "first": 17,
+        "hits": 19,
+        "matched": 21,
+        "on_gold": 32
+      },
+      "same_count": {
+        "all_paths": 87,
+        "first": 17,
+        "hits": 18,
+        "matched": 20,
+        "on_gold": 32
+      },
+      "scored": 33
+    },
+    "main": {
+      "baseline_misses": {
+        "empty": 15,
+        "guard_deferred": 10,
+        "nonempty": 22
+      },
+      "extra_reads": 98,
+      "issues": 189,
+      "mean_seconds": 0.4784,
+      "median_seconds": 0.438,
+      "new": {
+        "all_paths": 226,
+        "first": 33,
+        "hits": 36,
+        "matched": 38,
+        "on_gold": 86
+      },
+      "old": {
+        "all_paths": 158,
+        "first": 24,
+        "hits": 24,
+        "matched": 27,
+        "on_gold": 61
+      },
+      "same_count": {
+        "all_paths": 158,
+        "first": 31,
+        "hits": 31,
+        "matched": 33,
+        "on_gold": 61
+      },
+      "scored": 61
+    }
+  },
+  "paired_changes": [
+    {
+      "after": "pydantic/mypy.py",
+      "before": null,
+      "id": "pydantic/pydantic#12978",
+      "phase": "main"
+    },
+    {
+      "after": "pydantic/json_schema.py",
+      "before": null,
+      "id": "pydantic/pydantic#13017",
+      "phase": "main"
+    },
+    {
+      "after": "pydantic/root_model.py",
+      "before": null,
+      "id": "pydantic/pydantic#13453",
+      "phase": "main"
+    },
+    {
+      "after": "pydantic/json_schema.py",
+      "before": null,
+      "id": "pydantic/pydantic#13631",
+      "phase": "main"
+    },
+    {
+      "after": "pydantic/type_adapter.py",
+      "before": null,
+      "id": "pydantic/pydantic#13675",
+      "phase": "main"
+    },
+    {
+      "after": "pydantic/json_schema.py",
+      "before": null,
+      "id": "pydantic/pydantic#13713",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/config.ts",
+      "before": null,
+      "id": "vitejs/vite#21655",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/plugins/importAnalysis.ts",
+      "before": null,
+      "id": "vitejs/vite#22122",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/server/middlewares/static.ts",
+      "before": null,
+      "id": "vitejs/vite#22892",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/build.ts",
+      "before": null,
+      "id": "vitejs/vite#23134",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/server/bundledDev.ts",
+      "before": null,
+      "id": "vitejs/vite#23547",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/optimizer/scan.ts",
+      "before": null,
+      "id": "vitejs/vite#23669",
+      "phase": "main"
+    },
+    {
+      "after": "packages/vite/src/node/server/middlewares/proxy.ts",
+      "before": null,
+      "id": "vitejs/vite#21647",
+      "phase": "confirmation"
+    },
+    {
+      "after": null,
+      "before": "packages/vite/src/module-runner/utils.ts",
+      "id": "vitejs/vite#21984",
+      "phase": "confirmation"
+    },
+    {
+      "after": "packages/vite/src/node/server/index.ts",
+      "before": null,
+      "id": "vitejs/vite#22748",
+      "phase": "confirmation"
+    },
+    {
+      "after": "packages/vite/src/node/plugins/css.ts",
+      "before": null,
+      "id": "vitejs/vite#23294",
+      "phase": "confirmation"
+    },
+    {
+      "after": "packages/vite/src/node/plugins/asset.ts",
+      "before": null,
+      "id": "vitejs/vite#23487",
+      "phase": "confirmation"
+    }
+  ]
+}

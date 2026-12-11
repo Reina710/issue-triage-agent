@@ -95,7 +95,7 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     if (url.pathname === "/api/jobs/1/similar") {
       searches += 1;
       res.end(JSON.stringify({ candidates: [{ issue: 5, title: "Earlier array report",
-        url: "https://github.com/example/demo/issues/5", title_match: true, body_match: true }] }));
+        url: "https://github.com/example/demo/issues/5", title_match: true, body_match: true, history_link: true }] }));
       return;
     }
     const assets = {
@@ -142,6 +142,7 @@ test("repository selection, job replay, guard log and narrow screen", async () =
     await page.getByText("查找相似 Issue").click();
     const similarLink = page.getByRole("link", { name: "#5 Earlier array report" });
     assert.equal(await similarLink.getAttribute("href"), "https://github.com/example/demo/issues/5");
+    await page.getByText("· 更早的报告指向此 Issue").waitFor();
     await page.getByText("查找相似 Issue").click();
     await page.getByText("查找相似 Issue").click();
     assert.equal(searches, 1);

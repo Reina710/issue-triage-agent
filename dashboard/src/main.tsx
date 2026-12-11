@@ -167,7 +167,7 @@ function Series({ rows }: { rows: Cost[] }) {
   );
 }
 type SimilarReport = { issue: number; title: string; url: string; title_match: boolean; body_match: boolean;
-  shared_repro?: boolean; shared_symbol?: boolean };
+  shared_repro?: boolean; shared_symbol?: boolean; mentioned?: boolean; history_link?: boolean; semantic_scored?: boolean };
 
 function SimilarReports({ id }: { id: number }) {
   const [opened, setOpened] = useState(false);
@@ -196,9 +196,10 @@ function SimilarReports({ id }: { id: number }) {
         <ul aria-label="供人工比较的历史报告">
           {rows.map((row) => <li key={row.issue}>
             <a href={row.url} target="_blank" rel="noreferrer">#{row.issue} {row.title}</a>
-            <small>{row.shared_repro ? " · 共享复现链接" : row.shared_symbol ? " · 共享代码标识符" :
+            <small>{row.mentioned ? " · 新报告提及此 Issue" : row.history_link ? " · 更早的报告指向此 Issue" :
+              row.shared_repro ? " · 共享复现链接" : row.shared_symbol ? " · 共享代码标识符" :
               row.title_match && row.body_match ? " · 标题检索与全文检索" :
-              row.body_match ? " · 全文检索" : row.title_match ? " · 标题检索" : " · 原分诊轨迹"}</small>
+              row.body_match ? " · 全文检索" : row.title_match ? " · 标题检索" : row.semantic_scored ? " · 语义检索" : " · 原分诊轨迹"}</small>
           </li>)}
         </ul>
       ))}

@@ -59,7 +59,10 @@ def collect(data):
         slug = name.replace("/", "_")
         if active != name:
             store = data / "m2"
-            created = {r["number"]: r["created"] for r in read_rows(store / "histories" / (slug + ".jsonl"))}
+            created = {
+                r["number"]: r["created"]
+                for r in read_rows(store / "histories" / (slug + ".jsonl"))
+            }
             snap = Snapshots(
                 store / (slug + ".git"),
                 load(store / "activity" / (slug + ".json"))["events"],
@@ -144,10 +147,7 @@ def collect(data):
 
 def study(data):
     root = data / "retrieval-depth" / "files"
-    gold = {
-        f"{r['repo']}#{r['number']}": r["files_gold"]
-        for r in load(data / "m1/records/dev.json")
-    }
+    gold = {f"{r['repo']}#{r['number']}": r for r in load(data / "m1/records/dev.json")}
     groups = {}
     changes = []
     tag = load(root / "run-contract.json")["hash"]
@@ -172,7 +172,7 @@ def study(data):
                 obj = root / "replay" / "objects" / s["result_sha256"]
                 if checksum(obj) != s["result_sha256"]:
                     raise ValueError("File evidence digest differs.")
-            g = set(gold[key])
+            g = set(gold[key]["files_gold"] or [])
             old = record["old"]
             new = record["new"]
             if g and not (g & set(old)):

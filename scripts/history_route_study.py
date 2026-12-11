@@ -52,7 +52,7 @@ def collect(a, m):
     contract["members"] = sha256(canonical(sorted(labels))).hexdigest()
     directory = a.data / "retrieval-depth" / "duplicates"
     tag = study_lock(directory, contract)
-    model = PairEncoder(a.data / "retrieval-depth" / "model")
+    model = PairEncoder(m.m2_dir / "issue-reranker")
     with closing(Encoder(m.m2_dir / "bge")) as enc:
         for repo, expected in sorted(hist["histories"].items()):
             path = m.m2_dir / "histories" / (repo.replace("/", "_") + ".jsonl")
@@ -130,14 +130,19 @@ def study(a, m):
     policy = load(ROOT / "configs/similar-reports.json")
     old_weights = policy.get("baseline_weights", policy["weights"])
     root = a.data / "retrieval-depth" / "duplicates"
-    tag = None
+    lock = load(root / "run-contract.json")
+    tag = sha256(canonical(lock["contract"])).hexdigest()
+    if (
+        tag != lock["hash"]
+        or lock["contract"]["routes"] != checksum(ROOT / "scripts/history_routes.py")
+        or lock["contract"]["cross"] != checksum(ROOT / "scripts/pair_encoder.py")
+    ):
+        raise ValueError("Ranking model or recorded contract differs.")
     cases = defaultdict(list)
     for key, (phase, when, g, negative) in sorted(gold.items()):
         dest = case_path(m.work_dir / "rankings", phase, key)
         source = load(dest)
         data = load(case_path(root, phase, key))
-        if tag is None:
-            tag = data["contract"]
         if (
             data["id"] != key
             or data["contract"] != tag

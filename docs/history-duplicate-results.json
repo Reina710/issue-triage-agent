@@ -1,0 +1,258 @@
+{
+  "adopt_manual": true,
+  "automatic_quality_pass": false,
+  "contract": "4207564cff905165bc037f3949bd0c4859b76c23dbae3b90eba1dd190e113aa6",
+  "groups": {
+    "confirmation": {
+      "gained": 6,
+      "issues": 114,
+      "lost": 0,
+      "median_incremental_seconds": 0.797,
+      "missed_in_pool": 7,
+      "missed_outside": 4,
+      "negative": 95,
+      "new_auto": 3,
+      "new_auto_negative": 2,
+      "new_links": 342,
+      "new_pool": 16,
+      "new_top3": 11,
+      "new_visible": 14,
+      "new_wrong_on_positive": 0,
+      "old_auto": 2,
+      "old_auto_negative": 2,
+      "old_links": 342,
+      "old_pool": 15,
+      "old_top3": 6,
+      "old_visible": 8,
+      "positive": 19
+    },
+    "earlier_test": {
+      "gained": 7,
+      "issues": 211,
+      "lost": 3,
+      "median_incremental_seconds": 0.578,
+      "missed_in_pool": 9,
+      "missed_outside": 24,
+      "negative": 164,
+      "new_auto": 4,
+      "new_auto_negative": 1,
+      "new_links": 633,
+      "new_pool": 30,
+      "new_top3": 18,
+      "new_visible": 18,
+      "new_wrong_on_positive": 0,
+      "old_auto": 0,
+      "old_auto_negative": 0,
+      "old_links": 633,
+      "old_pool": 23,
+      "old_top3": 14,
+      "old_visible": 14,
+      "positive": 47
+    },
+    "main": {
+      "gained": 4,
+      "issues": 189,
+      "lost": 0,
+      "median_incremental_seconds": 0.75,
+      "missed_in_pool": 6,
+      "missed_outside": 4,
+      "negative": 169,
+      "new_auto": 1,
+      "new_auto_negative": 12,
+      "new_links": 566,
+      "new_pool": 13,
+      "new_top3": 9,
+      "new_visible": 10,
+      "new_wrong_on_positive": 0,
+      "old_auto": 1,
+      "old_auto_negative": 11,
+      "old_links": 566,
+      "old_pool": 12,
+      "old_top3": 5,
+      "old_visible": 6,
+      "positive": 16
+    },
+    "train": {
+      "gained": 14,
+      "issues": 141,
+      "lost": 3,
+      "median_incremental_seconds": 0.672,
+      "missed_in_pool": 13,
+      "missed_outside": 29,
+      "negative": 82,
+      "new_auto": 4,
+      "new_auto_negative": 1,
+      "new_links": 423,
+      "new_pool": 43,
+      "new_top3": 28,
+      "new_visible": 28,
+      "new_wrong_on_positive": 0,
+      "old_auto": 0,
+      "old_auto_negative": 0,
+      "old_links": 423,
+      "old_pool": 30,
+      "old_top3": 17,
+      "old_visible": 17,
+      "positive": 59
+    }
+  },
+  "paired_changes": [
+    {
+      "after": null,
+      "before": 1,
+      "gold": 11659,
+      "id": "pydantic/pydantic#11965",
+      "phase": "earlier_test"
+    },
+    {
+      "after": null,
+      "before": 1,
+      "gold": 8896,
+      "id": "pydantic/pydantic#8980",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 1,
+      "before": null,
+      "gold": 5370,
+      "id": "vitejs/vite#16040",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 5196,
+      "id": "vitejs/vite#16691",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 1,
+      "before": null,
+      "gold": 8427,
+      "id": "vitejs/vite#17400",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 6375,
+      "id": "vitejs/vite#17449",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 19018,
+      "id": "vitejs/vite#19021",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 1,
+      "before": null,
+      "gold": 19018,
+      "id": "vitejs/vite#19022",
+      "phase": "earlier_test"
+    },
+    {
+      "after": null,
+      "before": 1,
+      "gold": 19428,
+      "id": "vitejs/vite#19429",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 3,
+      "before": null,
+      "gold": 19410,
+      "id": "vitejs/vite#19456",
+      "phase": "earlier_test"
+    },
+    {
+      "after": 1,
+      "before": null,
+      "gold": 12394,
+      "id": "pydantic/pydantic#12700",
+      "phase": "main"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 21905,
+      "id": "vitejs/vite#21961",
+      "phase": "main"
+    },
+    {
+      "after": 1,
+      "before": null,
+      "gold": 8619,
+      "id": "vitejs/vite#23523",
+      "phase": "main"
+    },
+    {
+      "after": 3,
+      "before": null,
+      "gold": 20956,
+      "id": "vitejs/vite#23670",
+      "phase": "main"
+    },
+    {
+      "after": 3,
+      "before": null,
+      "gold": 12861,
+      "id": "pydantic/pydantic#12858",
+      "phase": "confirmation"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 13325,
+      "id": "pydantic/pydantic#13671",
+      "phase": "confirmation"
+    },
+    {
+      "after": 4,
+      "before": null,
+      "gold": 14674,
+      "id": "vitejs/vite#21394",
+      "phase": "confirmation"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 22301,
+      "id": "vitejs/vite#22318",
+      "phase": "confirmation"
+    },
+    {
+      "after": 2,
+      "before": null,
+      "gold": 16155,
+      "id": "vitejs/vite#23261",
+      "phase": "confirmation"
+    },
+    {
+      "after": 4,
+      "before": null,
+      "gold": 23045,
+      "id": "vitejs/vite#23785",
+      "phase": "confirmation"
+    }
+  ],
+  "threshold": 3.236255505,
+  "weights": [
+    0.50251802,
+    -0.05654565,
+    0.29328487,
+    -0.00527016,
+    0.8874441,
+    0.0552933,
+    0.86214336,
+    0.38309125,
+    0.06808789,
+    1.16686357,
+    0.18644929,
+    0.29141353,
+    0.0,
+    -0.1121304
+  ]
+}

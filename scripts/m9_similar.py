@@ -7,6 +7,7 @@ from pathlib import Path
 from threading import Lock
 from time import monotonic
 
+from history_routes import EarlierLinks, extract, ranked as rank_history
 from m1_probe import load
 from m2_embeddings import Encoder
 from m2_search import IssueIndex
@@ -15,6 +16,7 @@ from m3_agent import evidence_from
 from m3_pilot import checksum
 from m8_data import input_text, read_rows
 from m9_queue import REPO
+from pair_encoder import ASSETS, REVISION, PairEncoder
 from similar_rank import order, visible_candidates
 from similar_reports import ReportIndex, rank_reports
 from study_engine import ROOT
@@ -87,16 +89,22 @@ def public_rows(job, result, ranked):
                 "read_in_agent": bool(row.get("read")),
                 "shared_repro": bool(evidence and evidence[5]),
                 "shared_symbol": bool(evidence and evidence[6]),
+                **({k: bool(row[k]) for k in ("history_link", "mentioned", "semantic_scored")} if "depth" in row else {}),
             }
         )
     return output
 
 
 class SimilarSearch:
-    def __init__(self, folder, *, bge=None, frozen=None, settings=None):
+    def __init__(self, folder, *, bge=None, frozen=None, settings=None, historical=None):
         self.folder = folder
         self.bge, self.frozen = bge, frozen
         self.settings = settings if settings is not None else load(ROOT / "configs/similar-reports.json")
+        self.ranking = {} if historical is False else load(ROOT / "configs/history-ranking.json")
+        self.historical = bool(self.ranking.get("manual"))
+        if self.historical and self.ranking["revision"] != REVISION:
+            raise ValueError("The configured local reranker revision differs.")
+        self.pair_signature = self.pair = self.graph = None
         self.guard = Lock()
         self.encoder = self.encoder_path = self.generation = self.history = self.body = None
         self.cache = OrderedDict()
@@ -135,6 +143,12 @@ class SimilarSearch:
     def _query(self, job, result, runs):
         path, bge = self.sources(job, result)
         stat = path.stat()
+        model_folder = bge.parent / "issue-reranker"
+        pair_signature = None
+        if self.historical and self.settings["on_demand"] == "pairwise":
+            artifacts = [model_folder / Path(name).name for name in ASSETS]
+            if all(file.is_file() for file in artifacts):
+                pair_signature = (str(model_folder.resolve()), tuple((s.st_ino, s.st_size, s.st_mtime_ns) for s in (file.stat() for file in artifacts)))
         generation = (
             job["repo"],
             str(path.resolve()),
@@ -142,6 +156,7 @@ class SimilarSearch:
             stat.st_size,
             stat.st_mtime_ns,
             str(bge.resolve()),
+            pair_signature,
         )
         deadline = monotonic() + 90
         method = self.settings["on_demand"]
@@ -152,7 +167,10 @@ class SimilarSearch:
             ):
                 raise ValueError("The archived repository history differs from its published freeze.")
             self.cache.clear()
-            self.history = self.body = self.generation = None
+            self.history = self.body = self.generation = self.graph = None
+            if self.pair_signature != pair_signature:
+                self.pair = PairEncoder(model_folder) if pair_signature else None
+                self.pair_signature = pair_signature
             if self.encoder_path != bge.resolve():
                 if self.encoder:
                     self.encoder.close()
@@ -163,6 +181,8 @@ class SimilarSearch:
             self.history = IssueIndex(rows, self.encoder)
             if method != "title":
                 self.body = ReportIndex(self.history.rows, deadline)
+            if self.pair is not None:
+                self.graph = EarlierLinks(self.history.rows, job["repo"])
             endstat = path.stat()
             if (stat.st_ino, stat.st_size, stat.st_mtime_ns) != (
                 endstat.st_ino,
@@ -195,7 +215,12 @@ class SimilarSearch:
                 actions,
                 deadline,
             )
-            ranked = order(found, method, self.settings["weights"])
+            if self.graph is not None:
+                enriched = extract(self.history, self.graph, self.pair, job["issue"], job["created"],
+                                   initial, found, self.settings["weights"], deadline)
+                ranked = rank_history(enriched, self.ranking["weights"])
+            else:
+                ranked = order(found, method, self.settings["weights"])
         visible = public_rows(job, result, ranked)
         self.cache[key] = visible
         if len(self.cache) > 200:
@@ -206,6 +231,7 @@ class SimilarSearch:
         with self.guard:
             self.cache.clear()
             self.body = self.history = self.generation = self.encoder_path = None
+            self.pair = self.pair_signature = self.graph = None
             if self.encoder:
                 self.encoder.close()
                 self.encoder = None

@@ -1,0 +1,161 @@
+{
+  "adopt": true,
+  "contract": "ba77c9c52aea3af042f2fce01c447881753eabdc0f9dbab4beb1d2b537fdb621",
+  "gains": [
+    {
+      "file": "pydantic/json_schema.py",
+      "group": "additional",
+      "id": "pydantic/pydantic#12971",
+      "rank": 2
+    },
+    {
+      "file": "pydantic/mypy.py",
+      "group": "main",
+      "id": "pydantic/pydantic#12978",
+      "rank": 2
+    },
+    {
+      "file": "pydantic/main.py",
+      "group": "additional",
+      "id": "pydantic/pydantic#13051",
+      "rank": 2
+    },
+    {
+      "file": "pydantic/_internal/_generate_schema.py",
+      "group": "additional",
+      "id": "pydantic/pydantic#13448",
+      "rank": 1
+    },
+    {
+      "file": "pydantic/root_model.py",
+      "group": "main",
+      "id": "pydantic/pydantic#13453",
+      "rank": 2
+    },
+    {
+      "file": "pydantic/json_schema.py",
+      "group": "main",
+      "id": "pydantic/pydantic#13631",
+      "rank": 2
+    },
+    {
+      "file": "pydantic/type_adapter.py",
+      "group": "main",
+      "id": "pydantic/pydantic#13675",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/server/middlewares/proxy.ts",
+      "group": "confirmation",
+      "id": "vitejs/vite#21647",
+      "rank": 1
+    },
+    {
+      "file": "packages/vite/src/node/config.ts",
+      "group": "main",
+      "id": "vitejs/vite#21655",
+      "rank": 1
+    },
+    {
+      "file": "packages/vite/src/node/plugins/importAnalysis.ts",
+      "group": "main",
+      "id": "vitejs/vite#22122",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/server/middlewares/static.ts",
+      "group": "main",
+      "id": "vitejs/vite#22892",
+      "rank": 1
+    },
+    {
+      "file": "packages/vite/src/node/build.ts",
+      "group": "main",
+      "id": "vitejs/vite#23134",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/plugins/css.ts",
+      "group": "confirmation",
+      "id": "vitejs/vite#23294",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/plugins/asset.ts",
+      "group": "confirmation",
+      "id": "vitejs/vite#23487",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/server/bundledDev.ts",
+      "group": "main",
+      "id": "vitejs/vite#23547",
+      "rank": 2
+    },
+    {
+      "file": "packages/vite/src/node/optimizer/scan.ts",
+      "group": "main",
+      "id": "vitejs/vite#23669",
+      "rank": 2
+    }
+  ],
+  "groups": {
+    "additional": {
+      "archive_guard": 11,
+      "issues": 169,
+      "lost": 0,
+      "mean_extra_seconds": 0.2309,
+      "new_first": 14,
+      "new_hits": 18,
+      "new_matched": 18,
+      "new_on_gold": 51,
+      "new_paths": 151,
+      "old_first": 13,
+      "old_hits": 15,
+      "old_matched": 15,
+      "old_on_gold": 35,
+      "old_paths": 94,
+      "reads": 60,
+      "same_count_hits": 15,
+      "scored": 44
+    },
+    "confirmation": {
+      "archive_guard": 0,
+      "issues": 114,
+      "lost": 0,
+      "mean_extra_seconds": 0.3134,
+      "new_first": 18,
+      "new_hits": 22,
+      "new_matched": 25,
+      "new_on_gold": 46,
+      "new_paths": 140,
+      "old_first": 17,
+      "old_hits": 19,
+      "old_matched": 21,
+      "old_on_gold": 32,
+      "old_paths": 87,
+      "reads": 55,
+      "same_count_hits": 19,
+      "scored": 33
+    },
+    "main": {
+      "archive_guard": 0,
+      "issues": 189,
+      "lost": 0,
+      "mean_extra_seconds": 0.2501,
+      "new_first": 26,
+      "new_hits": 34,
+      "new_matched": 37,
+      "new_on_gold": 86,
+      "new_paths": 226,
+      "old_first": 24,
+      "old_hits": 24,
+      "old_matched": 27,
+      "old_on_gold": 61,
+      "old_paths": 158,
+      "reads": 76,
+      "same_count_hits": 24,
+      "scored": 61
+    }
+  }
+}

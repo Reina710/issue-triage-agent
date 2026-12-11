@@ -41,6 +41,9 @@ class Box:
                     },
                 ],
             }
+        elif name == "read_file":
+            path = args["path"]
+            data = {"commit": COMMIT, "path": path, "ref": f"{path}:{args['start']}-{args['end']}"}
         else:
             assert name == "search_issues"
             data = {
@@ -86,6 +89,7 @@ def test_app_entry_uses_accepted_file_policy_and_keeps_original_duplicate_decisi
     for filename in ("bailian-identity.json", "model-ledger.sqlite"):
         (ledger / filename).touch()
     box = Box()
+    box.repository = SimpleNamespace(repo=REPO, snapshots=object())
     provider = Mock()
     runner = Mock()
     runner.run.return_value = base()
@@ -93,10 +97,17 @@ def test_app_entry_uses_accepted_file_policy_and_keeps_original_duplicate_decisi
     monkeypatch.setattr(m9_agent, "Tools", lambda *args: box)
     monkeypatch.setattr(m9_agent, "StudyBailian", lambda *args: provider)
     monkeypatch.setattr(m9_agent, "Runner", lambda *args: runner)
+    repair_path = "src/parser.py"
+    history = Mock()
+    history.retrieve.return_value = ({"commit": COMMIT}, [(repair_path, 2.0, True)])
+    history.anchor.return_value = 3
+    monkeypatch.setattr(m9_agent, "RepairIndex", lambda _: history)
     job = {**ISSUE, "repo": REPO, "repo_id": 1, "id": 2, "owner": "worker", "issue": 9, "created": WHEN}
     result = m9_agent.execute(tmp_path / "queue.sqlite", tmp_path, ledger, None, None, job, {}, "test-only")
-    assert result["answer"]["files"] == [{"path": PATH, "evidence": PATH + ":4-6"}]
-    assert result["answer"]["duplicates"] == [] and box.calls == ["search_code"]
+    assert result["answer"]["files"] == [
+        {"path": PATH, "evidence": PATH + ":4-6"}, {"path": repair_path, "evidence": repair_path + ":3-5"}
+    ]
+    assert result["answer"]["duplicates"] == [] and box.calls == ["search_code", "read_file"]
     assert result["candidate_searches"][0]["name"] == "search_code" and len(result["steps"]) == 1
     provider.close.assert_called_once()
 

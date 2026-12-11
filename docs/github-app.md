@@ -11,11 +11,11 @@
 
 分诊记录可按需展开一条供人复核的历史 Issue。它必须先被检索并实际读取，且 Agent 在时限内受限收尾、没有给出正式重复候选。服务端从通过哈希、仓库及时刻校验的历史对象构造链接。摘要列出检索排名和读取轮数，发布预览只采用原分诊答案的证据。旧记录按已有内容显示。 [开发回放及复核工作量](agent-vs-workflow.md#为什么把重复线索交给人复核)
 
-当前版本在通过收尾校验的空文件列表上，从同一历史代码快照补选最多两条源文件。分诊台把本地证据补查与收费模型轮次分列。正式给出的疑似重复项可以直接打开，旁边标明 Agent 的最高检索排名和是否读取过历史详情。两组开发样本的 21 条候选链接都已核验。 [当前版本的配对评测](candidate-results.md)
+通过收尾校验后，App 会在原文件列表的空位补充候选，最多补到两项。它按当时的源码及先前 Git 修复记录检索，打开源码行验证每个新增链接。分诊台把本地补查与收费模型轮次分列。疑似重复项旁标明 Agent 的最高检索排名和是否读取过详情。 [当前版本的配对评测](history-ranking.md)
 
 ## 服务与权限
 
-在分诊记录中展开「查找相似 Issue」，仪表盘会用 Issue 创建时可见的标题与正文检索本地历史，至多补充三个链接。发布预览、标签和计费轮次独立于这次查询。工作进程会在私有数据目录记录本机的嵌入模型位置。旧演练也可用仪表盘现有的 `--bge-dir`、`--frozen-m2` 选项读取原始快照。 [检索效果与证据](similar-reports.md)
+展开「查找相似 Issue」后，仪表盘比较创建时可见的历史报告，至多补充三个链接。执行 `python scripts/pair_encoder.py --model-dir .local/m2/issue-reranker` 可在 BGE 模型旁安装经过哈希校验的语义排序模型。安装后会结合旧报告当时已有的引用和开闭状态排序。缺少这个模型时使用既有的标题与正文检索。旧演练也可用 `--bge-dir`、`--frozen-m2` 读取原始快照。 [效果、工作量与运行方式](history-ranking.md)
 
 接收器验证原始请求的 HMAC-SHA256，绑定公开仓库名、仓库数字 ID 和安装 ID。只有已登记的 `issues.opened` 与 `issues.edited` 会触发分诊。签名验证失败会计入日志。SQLite 保存投递号、每个 Issue 的内容版本、任务租约、费用和待处理结果。较新的编辑会替代排队中的旧内容。任务失败按指数退避重试，达到次数后进入死信。 [GitHub Webhook 签名规范](https://docs.github.com/en/webhooks/using-webhooks/validating-webhook-deliveries) · [事件与权限](https://docs.github.com/en/webhooks/webhook-events-and-payloads)
 

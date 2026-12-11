@@ -81,11 +81,16 @@ def audit(data, collect):
             when = clock[int(num)]
             box = Tools(repo, when)
             raw = at_deadline(load(source), 120)
+            original_store = (
+                data / "m3-retest"
+                if group == "additional" and raw.get("reused_pilot")
+                else parent
+            ) / "replay"
             old_m5_guard = False
             if group == "additional":
                 refs = {
                     k: v
-                    for _, x in verified_actions(raw, parent / "replay", owner, when)
+                    for _, x in verified_actions(raw, original_store, owner, when)
                     for k, v in evidence_from({"ok": True, "data": x}).items()
                 }
                 clean, errors, dropped = check_finish(
@@ -110,7 +115,7 @@ def audit(data, collect):
                 )
                 deployed = enhance(
                     raw,
-                    parent / "replay",
+                    original_store,
                     Replay(prior_store / "replay", "m5-files/" + tag + "/" + key),
                     box,
                     input_text(row),
@@ -144,7 +149,7 @@ def audit(data, collect):
                 input_text(row),
                 index,
                 Replay(root / "replay", "keep/" + tag + "/" + key),
-                parent / "replay",
+                original_store,
                 prior_store / "replay",
                 start + budget,
             )
@@ -175,7 +180,7 @@ def audit(data, collect):
                         Replay.write(objdir / h, prev.read_bytes())
             product = delivery(
                 out,
-                parent / "replay",
+                original_store,
                 {"repo": owner, "issue": int(num), "created": when},
                 candidate_replay=root / "replay",
             )

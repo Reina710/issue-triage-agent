@@ -12,10 +12,13 @@ from m2_snapshot import safe_path
 from m2_tools import Tools
 from m3_agent import Replay, Runner, conservative, evidence_from
 from m3_bailian import BudgetLimit, charge, input_bound
+from m8_data import input_text
 from m9_history import repository
 from m9_queue import claim, finish, policy, reserve, settle, timestamp, transaction
 from model_identity import verify_model_window
 from pilot_billing import measured_cny
+from repair_backfill import backfill
+from repair_history import RepairIndex
 from study_engine import ROOT
 from study_report import at_deadline, deadline
 from study_transport import StudyBailian
@@ -200,17 +203,20 @@ def execute(dbfile, folder, ledger, encoder, api, job, p, secret, frozen=None):
         initial = {"title": job["title"], "body": job["body"]}
         started = monotonic()
         seconds = cfg["runner"]["wall_seconds"]
-        raw = at_deadline(runner.run(run, box, initial), seconds)
-        raw = enhance(
-            raw,
+        original = at_deadline(runner.run(run, box, initial), seconds)
+        receipts = Replay(replay, run)
+        deployed = enhance(
+            original,
             replay,
-            Replay(replay, run),
+            receipts,
             box,
             initial,
             job["issue"],
             started + seconds,
             rank_duplicates=False,
         )
+        raw = backfill(original, deployed, box, input_text(initial), RepairIndex(repo.snapshots),
+                       receipts, replay, replay, started + seconds)
         raw = at_deadline({**raw, "elapsed_seconds": monotonic() - started}, seconds)
         return delivery(raw, replay, job)
     finally:

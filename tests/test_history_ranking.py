@@ -1,5 +1,6 @@
 """Check the replay features that depend on text versions, cross-repository links and Git ancestry."""
 
+import json
 import sys
 from pathlib import Path
 from subprocess import run
@@ -8,6 +9,7 @@ from time import monotonic
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from history_routes import EarlierLinks, extract, mentioned
 from m2_snapshot import Snapshots
+from repair_backfill import fill_slots
 from repair_history import RepairIndex
 
 OLD = "2024-01-01T00:00:00Z"
@@ -156,3 +158,44 @@ def test_repair_history_starts_at_observed_commit(tmp_path):
     docs, changes = service.snapshot(old, end)
     assert "future_codec.py" not in docs
     assert all("future_codec.py" not in paths for _, paths in changes)
+
+
+def test_backfill_preserves_every_original_evidence_reference_and_cap():
+    original = [{"path": "a.py", "evidence": "a.py:5-7"}]
+    proposed = [
+        {"path": "a.py", "evidence": "a.py:7-9"},
+        {"path": "b.py"},
+        {"path": "c.py"},
+    ]
+    assert fill_slots(original, proposed) == [original[0], proposed[1]]
+    already_full = proposed + [{"path": "d.py"}]
+    assert fill_slots(already_full, [{"path": "e.py"}]) == already_full
+
+
+def test_current_app_decisions_match_public_paired_cases():
+    root = Path(__file__).resolve().parents[1]
+
+    def load_file(name):
+        return json.loads((root / name).read_bytes())
+
+    model = load_file("configs/history-ranking.json")
+    duplicates = load_file("docs/history-duplicate-results.json")
+    files = load_file("docs/history-file-backfill.json")
+    assert model["manual"] == duplicates["adopt_manual"] is True
+    assert model["automatic"] == duplicates["automatic_quality_pass"] is False
+    assert (
+        model["study_contract"] == duplicates["contract"]
+        and model["weights"] == duplicates["weights"]
+    )
+    assert files["adopt"]
+    for name, s in duplicates["groups"].items():
+        if name == "train":
+            continue
+        cases = [r for r in duplicates["paired_changes"] if r["phase"] == name]
+        assert s["new_visible"] - s["old_visible"] == s["gained"] - s["lost"]
+        assert len({r["id"] for r in cases}) == s["gained"] + s["lost"]
+        assert s["new_links"] == s["old_links"]
+    for name, s in files["groups"].items():
+        gains = [r for r in files["gains"] if r["group"] == name]
+        assert len({r["id"] for r in gains}) == s["new_hits"] - s["old_hits"]
+        assert s["old_hits"] == s["same_count_hits"] and s["lost"] == 0
