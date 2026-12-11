@@ -1,0 +1,48 @@
+{
+  "contract": "6d56e1fd0490d421c3f0ecaa7d7a94586eceda146c9c60a0f47a6cd82ff64316",
+  "development_passed": false,
+  "gains": [],
+  "gates": {
+    "added_path_precision": false,
+    "at_least_two_new": false,
+    "workload": true
+  },
+  "groups": {
+    "additional": {
+      "added": 1,
+      "added_matches": 0,
+      "added_on_scored": 1,
+      "issues": 169,
+      "mean_seconds": 0.0395,
+      "new_hits": 18,
+      "new_paths": 152,
+      "old_hits": 18,
+      "old_paths": 151,
+      "scored": 44
+    },
+    "confirmation": {
+      "added": 2,
+      "added_matches": 0,
+      "added_on_scored": 0,
+      "issues": 114,
+      "mean_seconds": 0.0552,
+      "new_hits": 22,
+      "new_paths": 142,
+      "old_hits": 22,
+      "old_paths": 140,
+      "scored": 33
+    },
+    "main": {
+      "added": 7,
+      "added_matches": 0,
+      "added_on_scored": 1,
+      "issues": 189,
+      "mean_seconds": 0.0578,
+      "new_hits": 34,
+      "new_paths": 233,
+      "old_hits": 34,
+      "old_paths": 226,
+      "scored": 61
+    }
+  }
+}

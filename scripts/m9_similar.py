@@ -1,6 +1,7 @@
 """Local, on-demand search for earlier reports. Suggestions are separate from the triage answer."""
 
 import re
+import subprocess
 from collections import OrderedDict, defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -8,9 +9,11 @@ from threading import Lock
 from time import monotonic
 
 from history_routes import EarlierLinks, extract, ranked as rank_history
+from explicit_source import mentions
 from m1_probe import load
 from m2_embeddings import Encoder
 from m2_search import IssueIndex
+from m2_snapshot import Snapshots
 from m2_tools import canonical
 from m3_agent import evidence_from
 from m3_pilot import checksum
@@ -18,6 +21,7 @@ from m8_data import input_text, read_rows
 from m9_queue import REPO
 from pair_encoder import ASSETS, REVISION, PairEncoder
 from similar_rank import order, visible_candidates
+from reported_source import source_link
 from similar_reports import ReportIndex, rank_reports
 from study_engine import ROOT
 from triage_candidates import verified_object
@@ -139,6 +143,22 @@ class SimilarSearch:
             return self._query(job, result, runs)
         finally:
             self.guard.release()
+
+    def reported_source(self, job, result):
+        repo = job["repo"]
+        names = mentions(input_text(job), repo)
+        files = [f["path"] for f in result.get("answer", {}).get("files", [])]
+        if not names or len(files) >= 5 or not REPO.fullmatch(repo):
+            return None
+        try:
+            path, _ = self.sources(job, result)
+            folder = path.parent.parent
+            slug = repo.replace("/", "_")
+            events = load(folder / "activity" / (slug + ".json"))["events"]
+            snapshot = Snapshots(folder / (slug + ".git"), events, folder / "trees" / slug, None)
+            return source_link(snapshot, repo, job["created"], names, files, monotonic() + 4)
+        except (LookupError, OSError, UnicodeError, ValueError, subprocess.SubprocessError):
+            return None
 
     def _query(self, job, result, runs):
         path, bge = self.sources(job, result)
