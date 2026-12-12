@@ -63,10 +63,28 @@ def opening_batch(repo, ids):
         return [json.loads(line) for line in res]
 
 
-def pick(data):
+def marked_before(row, end):
+    return any(
+        t < end and kind == "LabeledEvent" and "duplicate" in (label or "").lower()
+        for t, kind, label in row["changes"]
+    ) or any(
+        max(t, e) < end and DUPLICATE_STATEMENT.search(text)
+        for t, e, text in row["comments"]
+    )
+
+
+def pick(data, order_check=False):
     prior = load(ROOT / "configs/similar-reports.json")
     used = used_cases(data)
     base = data / "incident-judge"
+    start, end = START, prior["dev_end"]
+    if order_check:
+        start, end = "2022-01-01T00:00:00Z", START
+        for r in load(base / "collected.json")["rows"]:
+            used.add(r["id"])
+            if r["gold"]:
+                used.add(r["id"].split("#")[0] + "#" + str(r["gold"]))
+        base = base / "order-check"
     accepted = {}
     stats = {}
     for repo, h in prior["frozen_histories"].items():
@@ -77,7 +95,8 @@ def pick(data):
         for r in read_rows(path):
             n, when = r["number"], r["created"]
             if (
-                not START <= when < prior["dev_end"]
+                not start <= when < end
+                or (order_check and not marked_before(r, end))
                 or r["body_since"] == when
                 or f"{repo}#{n}" in used
             ):
@@ -85,7 +104,7 @@ def pick(data):
             closes = [
                 k
                 for t, k, _ in r["changes"]
-                if t < prior["dev_end"] and k in {"ClosedEvent", "ReopenedEvent"}
+                if t < end and k in {"ClosedEvent", "ReopenedEvent"}
             ]
             if closes and closes[-1] == "ClosedEvent":
                 rows[n] = r
@@ -132,6 +151,8 @@ def pick(data):
     def select(repo, rows, api):
         owner, name = repo.split("/")
         ids = sorted(n for r, n in accepted if r == repo)
+        if order_check:
+            return {n: True for n in ids}
         marked = set()
         for i in range(0, len(ids), 75):
             batch = ids[i : i + 75]
@@ -146,20 +167,9 @@ def pick(data):
                 name=name,
             )["repository"]
             for n in batch:
-                r = rows[n]
                 native = found.get("i" + str(n)) or {}
-                if (
-                    native.get("stateReason") == "DUPLICATE"
-                    or any(
-                        t < prior["dev_end"]
-                        and k == "LabeledEvent"
-                        and "duplicate" in (s or "").lower()
-                        for t, k, s in r["changes"]
-                    )
-                    or any(
-                        max(t, e) < prior["dev_end"] and DUPLICATE_STATEMENT.search(s)
-                        for t, e, s in r["comments"]
-                    )
+                if native.get("stateReason") == "DUPLICATE" or marked_before(
+                    rows[n], end
                 ):
                     marked.add(n)
         controls = sorted(
@@ -172,7 +182,7 @@ def pick(data):
     collect(
         data / "m2",
         base,
-        end=prior["dev_end"],
+        end=end,
         select=select,
         filename="collected.json",
         verified_openings=accepted,
@@ -227,5 +237,6 @@ def pick(data):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
+    p.add_argument("--order-check", action="store_true")
     a = p.parse_args()
-    pick(a.data)
+    pick(a.data, a.order_check)
