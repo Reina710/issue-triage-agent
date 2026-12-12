@@ -25,11 +25,12 @@ from study_transport import StudyBailian, UnavailableResponse
 
 DEV = {"main", "confirmation", "remaining"}
 EVALUATION = DEV | {"fresh", "new_audit", "earlier_test"}
+COMPARISONS = "incident-judge/line-comparisons"
 
 
 def contract(data):
     return study_lock(
-        data / "incident-judge/comparisons",
+        data / COMPARISONS,
         {
             "protocol": checksum(ROOT / "docs/incident-judge-method.md"),
             "judge": checksum(ROOT / "scripts/incident_judge.py"),
@@ -86,7 +87,7 @@ def perform(client, run, turn, payload, stop):
         return None
 
 
-def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
+def compare(cfg, key, new, olds, ask):
     empty = {
         "valid": False,
         "issue": None,
@@ -107,9 +108,8 @@ def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
         bound = input_bound(payload) + payload["max_tokens"]
         if bound > remaining:
             break
-        run = run_name(tag, key)
         started = monotonic()
-        answer = perform(client, run, stage, payload, stop)
+        answer = ask(stage, payload)
         turns.append(
             {
                 "stage": stage,
@@ -133,14 +133,20 @@ def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
         ):
             raise ValueError("Provider usage outside reservation.")
         remaining -= turns[-1]["tokens"]
-        choice = verdict(answer, new, olds, order)
+        choice = verdict(answer, new, olds, order, stage)
         if stage == 1:
             a = choice
         else:
             b = choice
-    write_json(
-        dest, {"id": key, "tag": tag, "inputs": stamp, "a": a, "b": b, "turns": turns}
-    )
+    return {"a": a, "b": b, "turns": turns}
+
+
+def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
+    def ask(stage, payload):
+        return perform(client, run_name(tag, key), stage, payload, stop)
+
+    result = compare(cfg, key, new, olds, ask)
+    write_json(dest, {"id": key, "tag": tag, "inputs": stamp, **result})
 
 
 def run(data, phases, workers):
@@ -177,7 +183,7 @@ def run(data, phases, workers):
                     if not k.startswith(repo + "#"):
                         continue
                     new, olds, stamp = case_input(c, history)
-                    dest = case_path(data / "incident-judge/comparisons", c["phase"], k)
+                    dest = case_path(data / COMPARISONS, c["phase"], k)
                     if dest.exists():
                         saved = load(dest)
                         if (k, tag, stamp) != (

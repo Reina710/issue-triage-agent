@@ -54,7 +54,7 @@ def test_blinding_and_temporal_evidence_include_only_previous_text():
     assert (
         "Later" not in text and "Afterwards" not in text and "Simultaneous" not in text
     )
-    assert set(json.loads(text)) == {"incoming", "candidates"}
+    assert set(json.loads(text)) == {"N", "A"}
     assert ordering("k", 1, [9, 7, 2]) == ordering("k", 1, [2, 9, 7])
 
 
@@ -65,13 +65,13 @@ def test_second_judgment_must_independently_choose_the_same_verified_target():
         13: {"title": "Another parser error", "account": ""},
     }
     args = {
-        "slot": 1,
-        "runner_up": 2,
+        "slot": "A",
+        "runner_up": "B",
         "grade": 4,
         "confidence": 94,
         "conflict": "none",
-        "new_quote": "drops dashed field",
-        "old_quote": "Dashed field disappears",
+        "new_line": 1,
+        "old_line": 1,
     }
 
     def read(a):
@@ -89,15 +89,17 @@ def test_second_judgment_must_independently_choose_the_same_verified_target():
             new,
             old,
             [11, 13],
+            1,
         )
 
     a = read(args)
+    assert a["new_quote"] == new["title"] and a["old_quote"] == old[11]["title"]
     assert set(challenger("k", old, a)) == {11, 13}
-    rule = {"sum_grade": 7, "confidence": 90, "support": "any"}
+    rule = {"sum_grade": 7, "confidence": 90, "support": "any", "max_rank": 5}
     assert decide(a, a, rule) == 11
     assert decide(a, {**a, "issue": 13}, rule) is None
     assert decide(a, {**a, "conflict": "different_result"}, rule) is None
-    assert not read({**args, "old_quote": "An unsupported quotation."})["valid"]
+    assert not read({**args, "old_line": 2})["valid"]
     assert not read({**args, "slot": True})["valid"]
     assert decide(a, a, {**rule, "support": "signature"}) is None
     cases = [{"a": a, "b": a, "negative": False, "gold": 11}] + [
