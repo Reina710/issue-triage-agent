@@ -20,7 +20,6 @@ from m8_data import read_rows
 from similar_history_sample import collect
 from study_engine import ROOT
 
-
 START = "2024-01-01T00:00:00Z"
 
 

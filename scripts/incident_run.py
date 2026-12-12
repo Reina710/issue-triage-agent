@@ -10,7 +10,7 @@ from pathlib import Path
 from threading import Event
 from time import monotonic
 
-from incident_inputs import histories, samples
+from incident_inputs import evaluation_digest, histories, samples
 from incident_judge import challenger, ordering, prepare, request, verdict
 from m1_github import write_json
 from m1_probe import load
@@ -41,8 +41,23 @@ def contract(data):
     )
 
 
+def comparison_tag(data, phases, cases):
+    tag = contract(data)
+    if phases != {"order_check"}:
+        return tag
+    return study_lock(
+        data / "incident-judge/order-check",
+        {
+            "parent": tag,
+            "order": checksum(ROOT / "scripts/incident_order.py"),
+            "method": checksum(ROOT / "docs/incident-order-method.md"),
+            "cases": evaluation_digest(cases),
+        },
+    )
+
+
 def case_input(case, history):
-    repo, n = case["id"].split("#")
+    _, n = case["id"].split("#")
     when = case["when"]
     n = int(n)
     if history[n]["created"] != when:
@@ -87,7 +102,7 @@ def perform(client, run, turn, payload, stop):
         return None
 
 
-def compare(cfg, key, new, olds, ask):
+def compare(cfg, key, new, olds, ask, *, first_only=False):
     empty = {
         "valid": False,
         "issue": None,
@@ -100,7 +115,7 @@ def compare(cfg, key, new, olds, ask):
     turns = []
     remaining = cfg["runner"]["token_budget"]
     first = ordering(key, 1, olds)
-    for stage in (1, 2):
+    for stage in (1,) if first_only else (1, 2):
         order = first if stage == 1 else challenger(key, olds, a)
         if not order:
             break
@@ -141,11 +156,11 @@ def compare(cfg, key, new, olds, ask):
     return {"a": a, "b": b, "turns": turns}
 
 
-def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
+def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop, first_only):
     def ask(stage, payload):
         return perform(client, run_name(tag, key), stage, payload, stop)
 
-    result = compare(cfg, key, new, olds, ask)
+    result = compare(cfg, key, new, olds, ask, first_only=first_only)
     write_json(dest, {"id": key, "tag": tag, "inputs": stamp, **result})
     return result["a"]["valid"]
 
@@ -159,12 +174,16 @@ def run(data, phases, workers):
     ):
         raise ValueError("Existing shared ledger and model identity required.")
     key = os.environ["DASHSCOPE_API_KEY"]
-    tag = contract(data)
-    if phases != {"train"}:
+    chosen = samples(data, phases)
+    tag = comparison_tag(data, phases, chosen)
+    if phases == EVALUATION:
         policy = load(ROOT / "configs/incident-judge-calibration.json")
         if policy["contract"] != tag or not policy["rule"]:
             raise ValueError("A matching, nonempty calibrated rule is required.")
-    chosen = samples(data, phases)
+        if policy["evaluation_inputs"] != evaluation_digest(chosen):
+            raise ValueError(
+                "Evaluation cohort or candidates differ from calibration lock."
+            )
     stop = Event()
     completed = valid = 0
     with (
@@ -216,6 +235,7 @@ def run(data, phases, workers):
                             stamp,
                             dest,
                             stop,
+                            phases == {"order_check"},
                         )
                     )
             while pending:
@@ -230,7 +250,7 @@ def run(data, phases, workers):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase", choices=["calibration", "evaluation"])
+    p.add_argument("phase", choices=["calibration", "evaluation", "order-check"])
     p.add_argument("--data", type=Path, required=True)
     p.add_argument("--workers", type=int, default=8, choices=range(1, 17))
     a = p.parse_args()
@@ -239,4 +259,9 @@ if __name__ == "__main__":
         and not (ROOT / "configs/incident-judge-calibration.json").is_file()
     ):
         p.error("Freeze the calibration before scoring other cohorts.")
-    run(a.data, {"train"} if a.phase == "calibration" else EVALUATION, a.workers)
+    phases = {
+        "calibration": {"train"},
+        "evaluation": EVALUATION,
+        "order-check": {"order_check"},
+    }
+    run(a.data, phases[a.phase], a.workers)

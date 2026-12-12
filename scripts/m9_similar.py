@@ -10,6 +10,7 @@ from time import monotonic
 
 from history_routes import EarlierLinks, extract, ranked as rank_history
 from explicit_source import mentions
+from incident_preview import preview_ranking
 from m1_probe import load
 from m2_embeddings import Encoder
 from m2_search import IssueIndex
@@ -93,6 +94,7 @@ def public_rows(job, result, ranked):
                 "read_in_agent": bool(row.get("read")),
                 "shared_repro": bool(evidence and evidence[5]),
                 "shared_symbol": bool(evidence and evidence[6]),
+                **({"incident_comparison": row["incident_comparison"]} if "incident_comparison" in row else {}),
                 **({k: bool(row[k]) for k in ("history_link", "mentioned", "semantic_scored")} if "depth" in row else {}),
             }
         )
@@ -100,8 +102,9 @@ def public_rows(job, result, ranked):
 
 
 class SimilarSearch:
-    def __init__(self, folder, *, bge=None, frozen=None, settings=None, historical=None):
+    def __init__(self, folder, *, bge=None, frozen=None, settings=None, historical=None, incident_votes=None):
         self.folder = folder
+        self.incident_votes = incident_votes
         self.bge, self.frozen = bge, frozen
         self.settings = settings if settings is not None else load(ROOT / "configs/similar-reports.json")
         self.ranking = {} if historical is False else load(ROOT / "configs/history-ranking.json")
@@ -239,6 +242,7 @@ class SimilarSearch:
                 enriched = extract(self.history, self.graph, self.pair, job["issue"], job["created"],
                                    initial, found, self.settings["weights"], deadline)
                 ranked = rank_history(enriched, self.ranking["weights"])
+                ranked = preview_ranking(job, result, ranked, self.incident_votes)
             else:
                 ranked = order(found, method, self.settings["weights"])
         visible = public_rows(job, result, ranked)

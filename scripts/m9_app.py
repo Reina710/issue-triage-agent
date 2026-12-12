@@ -10,6 +10,7 @@ from getpass import getpass
 from pathlib import Path
 from threading import Thread
 
+from incident_preview import preview_data
 from m1_github import write_json
 from m2_embeddings import Encoder
 from m9_agent import execute, one
@@ -43,11 +44,15 @@ def main():
     parser.add_argument("--hook-port", type=int, default=8787)
     parser.add_argument("--preview-reported-source", action="store_true",
                         help="Show the experimental reporter-named source link in archived job details.")
+    parser.add_argument("--preview-incident-order", action="store_true",
+                        help="Replay verified comparisons in the archived similar-issue list.")
     parser.add_argument("--dashboard-port", type=int, default=8788)
     parser.add_argument("--job", type=int)
     a = parser.parse_args()
     if a.preview_reported_source and (a.mode != "dashboard" or not a.frozen_m2):
         parser.error("The reported-source preview requires dashboard mode and --frozen-m2.")
+    if a.preview_incident_order and (a.mode != "dashboard" or not a.frozen_m2):
+        parser.error("The incident preview requires dashboard mode and --frozen-m2.")
     d = a.data_dir.resolve()
     if d.is_relative_to(ROOT) and not d.is_relative_to(ROOT / ".local"):
         parser.error("Use a private data directory.")
@@ -59,7 +64,8 @@ def main():
         assets = ROOT / "dashboard/dist"
         if not all((assets / f).is_file() for f in ("index.html", "app.js", "style.css")):
             parser.error("Build the React dashboard first.")
-        with (closing(SimilarSearch(d, bge=a.bge_dir, frozen=a.frozen_m2)) as lookup,
+        votes = preview_data(a.frozen_m2.resolve().parent) if a.preview_incident_order else None
+        with (closing(SimilarSearch(d, bge=a.bge_dir, frozen=a.frozen_m2, incident_votes=votes)) as lookup,
               server("dashboard", a.dashboard_port, path, lambda: settings(a.config), b"", assets, similar=lookup,
                      preview_reported_source=a.preview_reported_source) as dash):
             dash.serve_forever()

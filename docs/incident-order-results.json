@@ -1,0 +1,1429 @@
+{
+  "check_billing": {
+    "confirmed": 42,
+    "confirmed_cny": 0.0177778,
+    "median_judging_seconds": 1.406,
+    "unconfirmed": 0,
+    "unconfirmed_cny_ceiling": 0.0
+  },
+  "check_by_repo": {
+    "pydantic/pydantic": {
+      "after_top1": 1,
+      "after_top3": 1,
+      "after_top5": 1,
+      "before_top1": 1,
+      "before_top3": 1,
+      "before_top5": 1,
+      "controls_reordered": 0,
+      "gained_top1": 0,
+      "gained_top3": 0,
+      "gained_top5": 0,
+      "issues": 3,
+      "lost_top1": 0,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 3,
+      "reordered": 0
+    },
+    "vitejs/vite": {
+      "after_top1": 15,
+      "after_top3": 17,
+      "after_top5": 17,
+      "before_top1": 7,
+      "before_top3": 12,
+      "before_top5": 17,
+      "controls_reordered": 0,
+      "gained_top1": 9,
+      "gained_top3": 5,
+      "gained_top5": 0,
+      "issues": 39,
+      "lost_top1": 1,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 39,
+      "reordered": 19
+    }
+  },
+  "check_examples": [
+    {
+      "after": 1,
+      "after_ids": [
+        4458,
+        4434,
+        4427,
+        1945,
+        2117
+      ],
+      "before": 1,
+      "before_ids": [
+        4458,
+        4434,
+        4427,
+        1945,
+        2117
+      ],
+      "evidence": "IC_kwDOBWBCuM5Jot6P",
+      "gold": 4458,
+      "id": "pydantic/pydantic#4468",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        6795,
+        6958,
+        6961,
+        6909,
+        6885
+      ],
+      "before": null,
+      "before_ids": [
+        6795,
+        6958,
+        6961,
+        6909,
+        6885
+      ],
+      "evidence": "IC_kwDOBWBCuM5jlVPk",
+      "gold": 6557,
+      "id": "pydantic/pydantic#6990",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        6795,
+        6987,
+        6495,
+        6710,
+        6895
+      ],
+      "before": null,
+      "before_ids": [
+        6795,
+        6987,
+        6495,
+        6710,
+        6895
+      ],
+      "evidence": "IC_kwDOBWBCuM5jlRnJ",
+      "gold": 6909,
+      "id": "pydantic/pydantic#7051",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        6570,
+        9351,
+        9231,
+        6054,
+        5814
+      ],
+      "before": null,
+      "before_ids": [
+        6570,
+        9351,
+        9231,
+        6054,
+        5814
+      ],
+      "evidence": "IC_kwDOD1jqbs5J7py_",
+      "gold": 5813,
+      "id": "vitejs/vite#10038",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        6626,
+        9829,
+        3105,
+        10008,
+        3304
+      ],
+      "before": 5,
+      "before_ids": [
+        9829,
+        3105,
+        10008,
+        3304,
+        6626
+      ],
+      "evidence": "IC_kwDOD1jqbs5J84Z7",
+      "gold": 6626,
+      "id": "vitejs/vite#10040",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        3295,
+        9952,
+        4863,
+        10084,
+        10032
+      ],
+      "before": null,
+      "before_ids": [
+        3295,
+        9952,
+        4863,
+        10084,
+        10032
+      ],
+      "evidence": "IC_kwDOD1jqbs5MWEcT",
+      "gold": 6979,
+      "id": "vitejs/vite#10124",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        9732,
+        4628,
+        10059,
+        6133,
+        7864
+      ],
+      "before": null,
+      "before_ids": [
+        9732,
+        4628,
+        10059,
+        6133,
+        7864
+      ],
+      "evidence": "IC_kwDOD1jqbs5d5vzl",
+      "gold": 9877,
+      "id": "vitejs/vite#10136",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        9231,
+        9939,
+        10236,
+        8444,
+        7937
+      ],
+      "before": null,
+      "before_ids": [
+        9939,
+        10236,
+        9231,
+        8444,
+        7937
+      ],
+      "evidence": "IC_kwDOD1jqbs5LJoUl",
+      "gold": 10167,
+      "id": "vitejs/vite#10259",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 2,
+      "after_ids": [
+        10084,
+        9681,
+        9570,
+        9710,
+        7576
+      ],
+      "before": 2,
+      "before_ids": [
+        10084,
+        9681,
+        9570,
+        9710,
+        7576
+      ],
+      "evidence": "IC_kwDOD1jqbs5MUJj2",
+      "gold": 9681,
+      "id": "vitejs/vite#10480",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 2,
+      "after_ids": [
+        10657,
+        10658,
+        6030,
+        10781,
+        10655
+      ],
+      "before": 1,
+      "before_ids": [
+        10658,
+        6030,
+        10781,
+        10657,
+        10655
+      ],
+      "evidence": "IC_kwDOD1jqbs5Opq-h",
+      "gold": 10658,
+      "id": "vitejs/vite#10974",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        4345,
+        4863,
+        8976,
+        11048,
+        8992
+      ],
+      "before": 2,
+      "before_ids": [
+        4863,
+        4345,
+        8976,
+        11048,
+        8992
+      ],
+      "evidence": "IC_kwDOD1jqbs5R8Y6F",
+      "gold": 4345,
+      "id": "vitejs/vite#11629",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        10103,
+        11035,
+        10871,
+        10765,
+        10511
+      ],
+      "before": null,
+      "before_ids": [
+        10103,
+        11035,
+        10871,
+        10765,
+        10511
+      ],
+      "evidence": "IC_kwDOD1jqbs5Sis3W",
+      "gold": 11114,
+      "id": "vitejs/vite#11676",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        2415,
+        11382,
+        11752,
+        11755,
+        10612
+      ],
+      "before": null,
+      "before_ids": [
+        2415,
+        11382,
+        11752,
+        11755,
+        10612
+      ],
+      "evidence": "IC_kwDOD1jqbs5TUWvF",
+      "gold": 8904,
+      "id": "vitejs/vite#11757",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        8993,
+        6979,
+        964,
+        11804,
+        6757
+      ],
+      "before": 4,
+      "before_ids": [
+        6979,
+        964,
+        11804,
+        8993,
+        6757
+      ],
+      "evidence": "IC_kwDOD1jqbs5Ys3mw",
+      "gold": 8993,
+      "id": "vitejs/vite#11813",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        11786,
+        11916,
+        10057,
+        10506,
+        8172
+      ],
+      "before": 2,
+      "before_ids": [
+        11916,
+        11786,
+        10057,
+        10506,
+        8172
+      ],
+      "evidence": "IC_kwDOD1jqbs5WCn9U",
+      "gold": 11786,
+      "id": "vitejs/vite#12166",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        8850,
+        10658,
+        11966,
+        11403,
+        12301
+      ],
+      "before": null,
+      "before_ids": [
+        10658,
+        11966,
+        11403,
+        12301,
+        8850
+      ],
+      "evidence": "IC_kwDOD1jqbs5XYSeJ",
+      "gold": 7719,
+      "id": "vitejs/vite#12393",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        7719,
+        7683,
+        12464,
+        5494,
+        8175
+      ],
+      "before": null,
+      "before_ids": [
+        7719,
+        7683,
+        12464,
+        5494,
+        8175
+      ],
+      "evidence": "IC_kwDOD1jqbs5X9gd6",
+      "gold": 8850,
+      "id": "vitejs/vite#12489",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        11657,
+        9681,
+        10047,
+        10871,
+        12602
+      ],
+      "before": 5,
+      "before_ids": [
+        9681,
+        10047,
+        10871,
+        12602,
+        11657
+      ],
+      "evidence": "IC_kwDOD1jqbs5Y8B83",
+      "gold": 11657,
+      "id": "vitejs/vite#12668",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        10237,
+        12731,
+        11635,
+        7130,
+        11654
+      ],
+      "before": null,
+      "before_ids": [
+        12731,
+        11635,
+        7130,
+        11654,
+        10237
+      ],
+      "evidence": "IC_kwDOD1jqbs5ZfFO4",
+      "gold": 10848,
+      "id": "vitejs/vite#12769",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        6235,
+        12162,
+        9264,
+        11614,
+        3376
+      ],
+      "before": null,
+      "before_ids": [
+        12162,
+        9264,
+        11614,
+        6235,
+        3376
+      ],
+      "evidence": "IC_kwDOD1jqbs5ZzqCJ",
+      "gold": 12344,
+      "id": "vitejs/vite#12845",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        12791,
+        12781,
+        11916,
+        11468,
+        10236
+      ],
+      "before": 5,
+      "before_ids": [
+        12781,
+        11916,
+        11468,
+        10236,
+        12791
+      ],
+      "evidence": "IC_kwDOD1jqbs5Z4FNZ",
+      "gold": 12791,
+      "id": "vitejs/vite#12852",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        11642,
+        12998,
+        12162,
+        9264,
+        12570
+      ],
+      "before": 2,
+      "before_ids": [
+        12998,
+        11642,
+        12162,
+        9264,
+        12570
+      ],
+      "evidence": "IC_kwDOD1jqbs5axhf-",
+      "gold": 11642,
+      "id": "vitejs/vite#13008",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        11017,
+        11012,
+        3533,
+        13061,
+        12662
+      ],
+      "before": null,
+      "before_ids": [
+        11017,
+        11012,
+        3533,
+        13061,
+        12662
+      ],
+      "evidence": "IC_kwDOD1jqbs5cL6ss",
+      "gold": 12711,
+      "id": "vitejs/vite#13145",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        10773,
+        9829,
+        13018,
+        11486,
+        5532
+      ],
+      "before": 1,
+      "before_ids": [
+        10773,
+        9829,
+        13018,
+        11486,
+        5532
+      ],
+      "evidence": "IC_kwDOD1jqbs5cG4yb",
+      "gold": 10773,
+      "id": "vitejs/vite#13168",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        7352,
+        8427,
+        7015,
+        13856,
+        13718
+      ],
+      "before": null,
+      "before_ids": [
+        8427,
+        7015,
+        13856,
+        7352,
+        13718
+      ],
+      "evidence": "IC_kwDOD1jqbs5h9ZN6",
+      "gold": 6761,
+      "id": "vitejs/vite#13902",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        10323,
+        13960,
+        14019,
+        14078,
+        14050
+      ],
+      "before": 1,
+      "before_ids": [
+        10323,
+        13960,
+        14019,
+        14078,
+        14050
+      ],
+      "evidence": "IC_kwDOD1jqbs5kXspK",
+      "gold": 10323,
+      "id": "vitejs/vite#14146",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        14299,
+        5370,
+        14289,
+        14156,
+        12823
+      ],
+      "before": 5,
+      "before_ids": [
+        5370,
+        14289,
+        14156,
+        12823,
+        14299
+      ],
+      "evidence": "IC_kwDOD1jqbs5l1j6R",
+      "gold": 14299,
+      "id": "vitejs/vite#14309",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        1639,
+        10848,
+        2062,
+        13595,
+        6133
+      ],
+      "before": 3,
+      "before_ids": [
+        10848,
+        2062,
+        1639,
+        13595,
+        6133
+      ],
+      "evidence": "IC_kwDOD1jqbs5pXGOy",
+      "gold": 1639,
+      "id": "vitejs/vite#14671",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        13267,
+        7362,
+        14605,
+        14585,
+        12997
+      ],
+      "before": null,
+      "before_ids": [
+        13267,
+        7362,
+        14605,
+        14585,
+        12997
+      ],
+      "evidence": "IC_kwDOD1jqbs5pvmuq",
+      "gold": 9470,
+      "id": "vitejs/vite#14726",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        3910,
+        6773,
+        7015,
+        14850,
+        14433
+      ],
+      "before": null,
+      "before_ids": [
+        3910,
+        6773,
+        7015,
+        14850,
+        14433
+      ],
+      "evidence": "IC_kwDOD1jqbs5rxqKz",
+      "gold": 10208,
+      "id": "vitejs/vite#14975",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        5728,
+        5810,
+        3222,
+        5717,
+        6042
+      ],
+      "before": null,
+      "before_ids": [
+        5728,
+        5810,
+        3222,
+        5717,
+        6042
+      ],
+      "evidence": "IC_kwDOD1jqbs474L4t",
+      "gold": 1903,
+      "id": "vitejs/vite#6370",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        6632,
+        7135,
+        6946,
+        7059,
+        7128
+      ],
+      "before": null,
+      "before_ids": [
+        7135,
+        6946,
+        6632,
+        7059,
+        7128
+      ],
+      "evidence": "IC_kwDOD1jqbs4-8x-j",
+      "gold": 5668,
+      "id": "vitejs/vite#7138",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        5174,
+        2830,
+        6740,
+        7420,
+        7352
+      ],
+      "before": null,
+      "before_ids": [
+        2830,
+        6740,
+        7420,
+        7352,
+        5174
+      ],
+      "evidence": "IC_kwDOD1jqbs5ANs8A",
+      "gold": 4389,
+      "id": "vitejs/vite#7427",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        3222,
+        1588,
+        6757,
+        686,
+        1370
+      ],
+      "before": null,
+      "before_ids": [
+        3222,
+        1588,
+        6757,
+        686,
+        1370
+      ],
+      "evidence": "IC_kwDOD1jqbs5DGWkK",
+      "gold": 6992,
+      "id": "vitejs/vite#8160",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        2337,
+        7237,
+        8200,
+        4116,
+        6280
+      ],
+      "before": null,
+      "before_ids": [
+        2337,
+        7237,
+        8200,
+        4116,
+        6280
+      ],
+      "evidence": "IC_kwDOD1jqbs5D1iDW",
+      "gold": 5241,
+      "id": "vitejs/vite#8320",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        4628,
+        7864,
+        8458,
+        6341,
+        7072
+      ],
+      "before": 1,
+      "before_ids": [
+        4628,
+        7864,
+        8458,
+        6341,
+        7072
+      ],
+      "evidence": "IC_kwDOD1jqbs5E2H6t",
+      "gold": 4628,
+      "id": "vitejs/vite#8580",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        7105,
+        8444,
+        8613,
+        7937,
+        8470
+      ],
+      "before": null,
+      "before_ids": [
+        8444,
+        8613,
+        7937,
+        8470,
+        7105
+      ],
+      "evidence": "IC_kwDOD1jqbs5FGhvI",
+      "gold": 7555,
+      "id": "vitejs/vite#8646",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        8666,
+        8560,
+        674,
+        3093,
+        3737
+      ],
+      "before": 1,
+      "before_ids": [
+        8666,
+        8560,
+        674,
+        3093,
+        3737
+      ],
+      "evidence": "IC_kwDOD1jqbs5FqF-e",
+      "gold": 8666,
+      "id": "vitejs/vite#8834",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        8877,
+        3301,
+        8888,
+        8922,
+        5991
+      ],
+      "before": null,
+      "before_ids": [
+        3301,
+        8877,
+        8888,
+        8922,
+        5991
+      ],
+      "evidence": "IC_kwDOD1jqbs5GBRy4",
+      "gold": 4403,
+      "id": "vitejs/vite#8925",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_ids": [
+        8970,
+        9016,
+        8412,
+        8614,
+        6341
+      ],
+      "before": null,
+      "before_ids": [
+        8970,
+        9016,
+        8412,
+        8614,
+        6341
+      ],
+      "evidence": "IC_kwDOD1jqbs5G2hFF",
+      "gold": 7928,
+      "id": "vitejs/vite#9024",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        7576,
+        9091,
+        8908,
+        7312,
+        7385
+      ],
+      "before": 1,
+      "before_ids": [
+        7576,
+        9091,
+        8908,
+        7312,
+        7385
+      ],
+      "evidence": "IC_kwDOD1jqbs5GkX5g",
+      "gold": 7576,
+      "id": "vitejs/vite#9092",
+      "moved": false,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_ids": [
+        9429,
+        9371,
+        9363,
+        8644,
+        6215
+      ],
+      "before": 1,
+      "before_ids": [
+        9429,
+        9371,
+        9363,
+        8644,
+        6215
+      ],
+      "evidence": "IC_kwDOD1jqbs5HeNYG",
+      "gold": 9429,
+      "id": "vitejs/vite#9434",
+      "moved": false,
+      "negative": false
+    }
+  ],
+  "groups": {
+    "confirmation": {
+      "after_first_visible": 8,
+      "after_links": 413,
+      "after_top1": 10,
+      "after_top3": 12,
+      "after_top5": 12,
+      "after_visible_hits": 15,
+      "before_first_visible": 6,
+      "before_links": 413,
+      "before_top1": 5,
+      "before_top3": 11,
+      "before_top5": 12,
+      "before_visible_hits": 14,
+      "controls_reordered": 27,
+      "gained_top1": 6,
+      "gained_top3": 1,
+      "gained_top5": 0,
+      "issues": 114,
+      "lost_top1": 1,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 19,
+      "reordered": 36
+    },
+    "earlier_test": {
+      "after_top1": 19,
+      "after_top3": 22,
+      "after_top5": 22,
+      "before_top1": 12,
+      "before_top3": 18,
+      "before_top5": 22,
+      "controls_reordered": 72,
+      "gained_top1": 10,
+      "gained_top3": 4,
+      "gained_top5": 0,
+      "issues": 211,
+      "lost_top1": 3,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 47,
+      "reordered": 101
+    },
+    "fresh": {
+      "after_top1": 11,
+      "after_top3": 12,
+      "after_top5": 13,
+      "before_top1": 2,
+      "before_top3": 5,
+      "before_top5": 13,
+      "controls_reordered": 60,
+      "gained_top1": 9,
+      "gained_top3": 7,
+      "gained_top5": 0,
+      "issues": 180,
+      "lost_top1": 0,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 32,
+      "reordered": 79
+    },
+    "main": {
+      "after_first_visible": 7,
+      "after_links": 673,
+      "after_top1": 8,
+      "after_top3": 9,
+      "after_top5": 9,
+      "after_visible_hits": 10,
+      "before_first_visible": 7,
+      "before_links": 673,
+      "before_top1": 8,
+      "before_top3": 9,
+      "before_top5": 9,
+      "before_visible_hits": 10,
+      "controls_reordered": 59,
+      "gained_top1": 1,
+      "gained_top3": 0,
+      "gained_top5": 0,
+      "issues": 189,
+      "lost_top1": 1,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 16,
+      "reordered": 65
+    },
+    "new_audit": {
+      "after_top1": 24,
+      "after_top3": 27,
+      "after_top5": 29,
+      "before_top1": 13,
+      "before_top3": 19,
+      "before_top5": 29,
+      "controls_reordered": 39,
+      "gained_top1": 11,
+      "gained_top3": 8,
+      "gained_top5": 0,
+      "issues": 173,
+      "lost_top1": 0,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 53,
+      "reordered": 61
+    },
+    "order_check": {
+      "after_top1": 16,
+      "after_top3": 18,
+      "after_top5": 18,
+      "before_top1": 8,
+      "before_top3": 13,
+      "before_top5": 18,
+      "controls_reordered": 0,
+      "gained_top1": 9,
+      "gained_top3": 5,
+      "gained_top5": 0,
+      "issues": 42,
+      "lost_top1": 1,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 42,
+      "reordered": 19
+    },
+    "panels": {
+      "after_first_visible": 15,
+      "after_links": 1086,
+      "after_top1": 18,
+      "after_top3": 21,
+      "after_top5": 21,
+      "after_visible_hits": 25,
+      "before_first_visible": 13,
+      "before_links": 1086,
+      "before_top1": 13,
+      "before_top3": 20,
+      "before_top5": 21,
+      "before_visible_hits": 24,
+      "controls_reordered": 86,
+      "gained_top1": 7,
+      "gained_top3": 1,
+      "gained_top5": 0,
+      "issues": 303,
+      "lost_top1": 2,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 35,
+      "reordered": 101
+    },
+    "remaining": {
+      "after_top1": 0,
+      "after_top3": 0,
+      "after_top5": 0,
+      "before_top1": 0,
+      "before_top3": 0,
+      "before_top5": 0,
+      "controls_reordered": 59,
+      "gained_top1": 0,
+      "gained_top3": 0,
+      "gained_top5": 0,
+      "issues": 169,
+      "lost_top1": 0,
+      "lost_top3": 0,
+      "lost_top5": 0,
+      "positive": 0,
+      "reordered": 64
+    }
+  },
+  "manual_changes": [
+    {
+      "after": 1,
+      "after_visible": [
+        10359,
+        12861,
+        12774,
+        12718
+      ],
+      "before": 2,
+      "before_visible": [
+        10359,
+        12774,
+        12861,
+        12718
+      ],
+      "gold": 12861,
+      "id": "pydantic/pydantic#12858",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_visible": [
+        8452,
+        12085,
+        6978,
+        12863
+      ],
+      "before": 4,
+      "before_visible": [
+        8452,
+        6978,
+        12863,
+        11638
+      ],
+      "gold": 12085,
+      "id": "pydantic/pydantic#12876",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_visible": [
+        13325,
+        8509,
+        8619
+      ],
+      "before": 2,
+      "before_visible": [
+        8509,
+        13325,
+        8619
+      ],
+      "gold": 13325,
+      "id": "pydantic/pydantic#13671",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_visible": [
+        18219,
+        14674,
+        21326,
+        21277
+      ],
+      "before": 3,
+      "before_visible": [
+        18219,
+        21326,
+        21277,
+        14674
+      ],
+      "gold": 14674,
+      "id": "vitejs/vite#21394",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        2672,
+        21952,
+        21866,
+        21849
+      ],
+      "before": null,
+      "before_visible": [
+        2672,
+        21866,
+        21849,
+        21908
+      ],
+      "gold": 21948,
+      "id": "vitejs/vite#21920",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        21969,
+        11823,
+        22709,
+        22665
+      ],
+      "before": null,
+      "before_visible": [
+        21969,
+        22709,
+        22665,
+        22583
+      ],
+      "gold": 7439,
+      "id": "vitejs/vite#22834",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_visible": [
+        16155,
+        23182,
+        18676
+      ],
+      "before": 2,
+      "before_visible": [
+        23182,
+        16155,
+        18676
+      ],
+      "gold": 16155,
+      "id": "vitejs/vite#23261",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 2,
+      "after_visible": [
+        9261,
+        12394,
+        8896
+      ],
+      "before": 1,
+      "before_visible": [
+        12394,
+        8896,
+        12697
+      ],
+      "gold": 12394,
+      "id": "pydantic/pydantic#12700",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        7811,
+        11995,
+        12937,
+        10715
+      ],
+      "before": null,
+      "before_visible": [
+        7811,
+        12937,
+        10715,
+        6969
+      ],
+      "gold": 10574,
+      "id": "pydantic/pydantic#13009",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        3208,
+        13579,
+        9204
+      ],
+      "before": null,
+      "before_visible": [
+        13579,
+        9204,
+        3208
+      ],
+      "gold": 11154,
+      "id": "pydantic/pydantic#13602",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        10524,
+        9204,
+        12377
+      ],
+      "before": null,
+      "before_visible": [
+        9204,
+        12377,
+        10524
+      ],
+      "gold": 11709,
+      "id": "pydantic/pydantic#13834",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": null,
+      "after_visible": [
+        21826,
+        22096,
+        21884
+      ],
+      "before": null,
+      "before_visible": [
+        22096,
+        21884,
+        22176
+      ],
+      "gold": 22209,
+      "id": "vitejs/vite#22252",
+      "moved": true,
+      "negative": false
+    },
+    {
+      "after": 1,
+      "after_visible": [
+        20956,
+        23585,
+        22264
+      ],
+      "before": 3,
+      "before_visible": [
+        23585,
+        22264,
+        20956
+      ],
+      "gold": 20956,
+      "id": "vitejs/vite#23670",
+      "moved": true,
+      "negative": false
+    }
+  ],
+  "preview_eligible": true,
+  "preview_sha256": "35c035148f7daa5ae6d539ed5fe93d8546febc47604f621af50e571738e9104e"
+}

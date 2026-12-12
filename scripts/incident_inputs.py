@@ -23,8 +23,8 @@ from similar_reports import ReportIndex
 from study_engine import ROOT
 
 
-def fresh_rows(data):
-    source = load(data / "incident-judge/fresh.json")
+def fresh_rows(folder):
+    source = load(folder / "fresh.json")
     if sha256(canonical(source["rows"])).hexdigest() != source["sha256"]:
         raise ValueError("Fresh cohort changed.")
     return source["rows"]
@@ -40,13 +40,16 @@ def histories(data):
         yield repo, {r["number"]: r for r in read_rows(path)}
 
 
-def fresh_ranks(data):
-    rows = fresh_rows(data)
+def fresh_ranks(data, order_check=False):
+    folder = data / ("incident-judge/order-check" if order_check else "incident-judge")
+    rows = fresh_rows(folder)
     baseline = load(ROOT / "configs/similar-reports.json")["weights"]
     active = load(ROOT / "configs/history-ranking.json")["weights"]
     with closing(Encoder(data / "m2/bge")) as encoder:
         rerank = PairEncoder(data / "m2/issue-reranker")
-        old_judge = QuestionEncoder(data / "m2/duplicate-verifier")
+        old_judge = (
+            None if order_check else QuestionEncoder(data / "m2/duplicate-verifier")
+        )
         for repo, history in histories(data):
             issues = IssueIndex(list(history.values()), encoder)
             body = ReportIndex(issues.rows)
@@ -56,7 +59,7 @@ def fresh_ranks(data):
                 if owner != repo:
                     continue
                 key, when, n = row["id"], row["as_of"], int(n)
-                dest = case_path(data / "incident-judge", "fresh-ranks", key)
+                dest = case_path(folder, "fresh-ranks", key)
                 text = input_text(row["opening"])
                 fingerprint = sha256(
                     canonical([key, when, text, baseline, active])
@@ -82,9 +85,12 @@ def fresh_ranks(data):
                     active,
                     t + 70,
                 )
-                pairs = pair_features(
-                    old_judge, history, repo, n, when, text, rank, active, t + 90
-                )
+                if order_check:
+                    pairs = [{"issue": p["issue"]} for p in rank]
+                else:
+                    pairs = pair_features(
+                        old_judge, history, repo, n, when, text, rank, active, t + 90
+                    )
                 write_json(
                     dest,
                     {
@@ -98,9 +104,28 @@ def fresh_ranks(data):
             print(repo, "independent top-five receipts complete", flush=True)
 
 
+def evaluation_digest(cases):
+    # Commit the comparison population and candidate order without inspecting its verdicts.
+    population = [
+        (
+            key,
+            c["phase"],
+            c["when"],
+            c["gold"],
+            c["negative"],
+            c["pairs"],
+            c["auto"],
+            c["eligible"],
+            c["initial"],
+        )
+        for key, c in sorted(cases.items())
+    ]
+    return sha256(canonical(population)).hexdigest()
+
+
 def samples(data, phases):
     selected = {}
-    known = set(phases) - {"fresh"}
+    known = set(phases) - {"fresh", "order_check"}
     if known:
         groups, _ = read_cases(data, known)
         _, initial, _ = group_data(data, True)
@@ -111,15 +136,18 @@ def samples(data, phases):
                     "phase": phase,
                     "initial": initial.get(r["id"]),
                 }
-    if "fresh" in phases:
-        for r in fresh_rows(data):
+    for phase in sorted(phases & {"fresh", "order_check"}):
+        folder = data / (
+            "incident-judge/order-check" if phase == "order_check" else "incident-judge"
+        )
+        for r in fresh_rows(folder):
             k = r["id"]
-            ranking = load(case_path(data / "incident-judge", "fresh-ranks", k))
-            if ranking["id"] != k or ranking["when"] != r["as_of"]:
+            ranking = load(case_path(folder, "fresh-ranks", k))
+            if k in selected or ranking["id"] != k or ranking["when"] != r["as_of"]:
                 raise ValueError("Missing fresh retrieval.")
             selected[k] = {
                 "id": k,
-                "phase": "fresh",
+                "phase": phase,
                 "when": r["as_of"],
                 "initial": input_text(r["opening"]),
                 "gold": r["gold"],
@@ -135,4 +163,6 @@ def samples(data, phases):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--data", type=Path, required=True)
-    fresh_ranks(p.parse_args().data)
+    p.add_argument("--order-check", action="store_true")
+    a = p.parse_args()
+    fresh_ranks(a.data, a.order_check)

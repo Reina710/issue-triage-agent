@@ -329,6 +329,20 @@ dd {
 .step small {
   margin-left: 10px;
 }
+.incident-comparison {
+  margin: 6px 0 10px;
+  padding: 8px 12px;
+  background: #fff;
+  border-left: 2px solid #81a689;
+  font-size: 14px;
+}
+.incident-comparison summary {
+  color: #23634d;
+}
+.incident-comparison strong {
+  display: block;
+  margin-top: 8px;
+}
 .detail p,
 .step p {
   margin: 4px 0 9px;

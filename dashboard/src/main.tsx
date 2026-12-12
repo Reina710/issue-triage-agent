@@ -168,6 +168,7 @@ function Series({ rows }: { rows: Cost[] }) {
   );
 }
 type SimilarReport = { issue: number; title: string; url: string; title_match: boolean; body_match: boolean;
+  incident_comparison?: { original_position: number; incoming: string; previous: string };
   shared_repro?: boolean; shared_symbol?: boolean; mentioned?: boolean; history_link?: boolean; semantic_scored?: boolean };
 
 function SimilarReports({ id }: { id: number }) {
@@ -201,6 +202,13 @@ function SimilarReports({ id }: { id: number }) {
               row.shared_repro ? " · 共享复现链接" : row.shared_symbol ? " · 共享代码标识符" :
               row.title_match && row.body_match ? " · 标题检索与全文检索" :
               row.body_match ? " · 全文检索" : row.title_match ? " · 标题检索" : row.semantic_scored ? " · 语义检索" : " · 原分诊轨迹"}</small>
+            {row.incident_comparison && (
+              <details className="incident-comparison">
+                <summary>对照报告原文 · 试验排序前第 {row.incident_comparison.original_position} 位</summary>
+                <p><strong>新报告</strong> {row.incident_comparison.incoming}</p>
+                <p><strong>历史报告</strong> {row.incident_comparison.previous}</p>
+              </details>
+            )}
           </li>)}
         </ul>
       ))}
