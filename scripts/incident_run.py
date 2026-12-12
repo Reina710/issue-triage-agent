@@ -25,7 +25,7 @@ from study_transport import StudyBailian, UnavailableResponse
 
 DEV = {"main", "confirmation", "remaining"}
 EVALUATION = DEV | {"fresh", "new_audit", "earlier_test"}
-COMPARISONS = "incident-judge/line-comparisons"
+COMPARISONS = "incident-judge/verdicts"
 
 
 def contract(data):
@@ -147,6 +147,7 @@ def comparison(cfg, client, key, new, olds, tag, stamp, dest, stop):
 
     result = compare(cfg, key, new, olds, ask)
     write_json(dest, {"id": key, "tag": tag, "inputs": stamp, **result})
+    return result["a"]["valid"]
 
 
 def run(data, phases, workers):
@@ -159,9 +160,13 @@ def run(data, phases, workers):
         raise ValueError("Existing shared ledger and model identity required.")
     key = os.environ["DASHSCOPE_API_KEY"]
     tag = contract(data)
+    if phases != {"train"}:
+        policy = load(ROOT / "configs/incident-judge-calibration.json")
+        if policy["contract"] != tag or not policy["rule"]:
+            raise ValueError("A matching, nonempty calibrated rule is required.")
     chosen = samples(data, phases)
     stop = Event()
-    completed = 0
+    completed = valid = 0
     with (
         closing(StudyBailian(cfg, data / "m1", key)) as client,
         ThreadPoolExecutor(max_workers=workers) as pool,
@@ -169,11 +174,15 @@ def run(data, phases, workers):
         pending = set()
 
         def finish_one():
-            nonlocal completed, pending
+            nonlocal completed, pending, valid
             done, pending = wait(pending, return_when=FIRST_COMPLETED)
             for f in done:
-                f.result()
+                valid += int(f.result())
                 completed += 1
+                if completed == 20 and valid < 10:
+                    raise ValueError(
+                        "Most first passes failed validation. Check the provider format."
+                    )
                 if completed % 50 == 0:
                     print("Recorded", completed, "new cases", flush=True)
 

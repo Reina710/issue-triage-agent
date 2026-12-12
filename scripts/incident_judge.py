@@ -25,13 +25,14 @@ A common setting, API, generic exception, or similar symptom alone is insufficie
 request from a failure. Mark concrete conflicts, including regression after a fix. Missing detail alone
 is not a conflict. Grade 4=decisive equivalent behavior or mechanism, 3=strong specific match,
 2=plausible but essential fact missing, 1=topic only, 0=none. Confidence 0-100 is the chance that
-one resolution covers both. Use the candidate letter and the most probative numbered line in EACH
-report, N for incoming and the chosen letter for old. Return line numbers as integers. Use X for
-no choice, both lines zero for no match. Only call compare_incidents."""
+one resolution covers both. best_previous must be the letter of ONE older report, or X for no match.
+Give a different older letter for runner_up, or X. For evidence choose one numbered line from
+incoming_report and one from best_previous. With X use grade 0 and both line numbers 0.
+Only call compare_incidents."""
 
 SLOT = {"type": "string", "enum": list("ABCDEX")}
 FIELDS = {
-    "slot": SLOT,
+    "best_previous": SLOT,
     "runner_up": SLOT,
     "grade": {"type": "integer", "minimum": 0, "maximum": 4},
     "confidence": {"type": "integer", "minimum": 0, "maximum": 100},
@@ -207,10 +208,11 @@ def shown_lines(new, olds, order, stage):
 
 def request(model, new, olds, order, stage):
     shown = shown_lines(new, olds, order, stage)
-    packets = {
+    numbered = {
         key: [f"{i} {s}" for i, s in enumerate(lines, 1)]
         for key, lines in shown.items()
     }
+    packets = {"incoming_report": numbered.pop("N"), "older_reports": numbered}
     return {
         "model": model["api_model"],
         "temperature": model["temperature"],
@@ -265,7 +267,7 @@ def verdict(response, new, olds, order, stage):
     choices = dict(zip("ABCDE", order))
     if answer["conflict"] not in FIELDS["conflict"]["enum"]:
         return no
-    slot, alt = answer["slot"], answer["runner_up"]
+    slot, alt = answer["best_previous"], answer["runner_up"]
     if any(v not in [*choices, "X"] for v in (slot, alt)):
         return no
     i, j = answer["new_line"], answer["old_line"]

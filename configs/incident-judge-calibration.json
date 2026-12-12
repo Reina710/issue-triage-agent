@@ -1,0 +1,42 @@
+{
+  "billing": {
+    "confirmed": 232,
+    "confirmed_cny": 0.0957708,
+    "median_judging_seconds": 2.874,
+    "unconfirmed": 0,
+    "unconfirmed_cny_ceiling": 0.0
+  },
+  "contract": "07db6ff9bf56641495f6db21bf2966e6c2dd128e16d5dd42bf80da945ff29576",
+  "controls_code": "db0f0e32ba06b2d5592b1f379a28597751230066aa33c1b8f11637c5109bcd80",
+  "controls_method": "d5e14a27651af652b440855cacd50fad5864669a67ad908c3595f917df22a9ec",
+  "corroborated": {
+    "flagged": 10,
+    "hits": 9,
+    "negative_flags": 1,
+    "unscored_flags": 0,
+    "wrong_target": 0
+  },
+  "evaluation_inputs": "45170817591e37890eaa9f6f541adefc2971f6c85f55e391591f3a7269a97018",
+  "false_positive": 1,
+  "hits": 2,
+  "issues": 141,
+  "negative": 82,
+  "positive": 59,
+  "review": {
+    "flagged": 21,
+    "hits": 12,
+    "negative_flags": 9,
+    "unscored_flags": 0,
+    "wrong_target": 0
+  },
+  "rule": {
+    "confidence": 98,
+    "max_rank": 2,
+    "sum_grade": 8,
+    "support": "signature"
+  },
+  "second_calls": 91,
+  "training_digest": "db68e384329e0b023ffbdefb46f92160738776a7c365bd0b319fa472b521c3a4",
+  "valid_first": 137,
+  "wrong": 0
+}

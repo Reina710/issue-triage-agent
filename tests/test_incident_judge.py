@@ -54,7 +54,9 @@ def test_blinding_and_temporal_evidence_include_only_previous_text():
     assert (
         "Later" not in text and "Afterwards" not in text and "Simultaneous" not in text
     )
-    assert set(json.loads(text)) == {"N", "A"}
+    packet = json.loads(text)
+    assert set(packet) == {"incoming_report", "older_reports"}
+    assert set(packet["older_reports"]) == {"A"}
     assert ordering("k", 1, [9, 7, 2]) == ordering("k", 1, [2, 9, 7])
 
 
@@ -65,7 +67,7 @@ def test_second_judgment_must_independently_choose_the_same_verified_target():
         13: {"title": "Another parser error", "account": ""},
     }
     args = {
-        "slot": "A",
+        "best_previous": "A",
         "runner_up": "B",
         "grade": 4,
         "confidence": 94,
@@ -100,7 +102,8 @@ def test_second_judgment_must_independently_choose_the_same_verified_target():
     assert decide(a, {**a, "issue": 13}, rule) is None
     assert decide(a, {**a, "conflict": "different_result"}, rule) is None
     assert not read({**args, "old_line": 2})["valid"]
-    assert not read({**args, "slot": True})["valid"]
+    assert not read({**args, "best_previous": True})["valid"]
+    assert not read({**args, "best_previous": "N"})["valid"]
     assert decide(a, a, {**rule, "support": "signature"}) is None
     cases = [{"a": a, "b": a, "negative": False, "gold": 11}] + [
         {"a": a, "b": {**a, "confidence": 70}, "negative": True, "gold": None}
